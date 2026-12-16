@@ -86,13 +86,13 @@
     <!-- 4 전시관 열기 (A) -->
     <fragment
         android:id="@+id/createHallFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.join.CreateHallFragment"
         android:label="@string/title_create_hall" />
 
     <!-- 5 초대 코드로 참여 (A) -->
     <fragment
         android:id="@+id/joinHallFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.join.JoinHallFragment"
         android:label="@string/title_join_hall" />
 
     <!-- 6·7 전시관, 전시품·목소리 탭 (B) -->

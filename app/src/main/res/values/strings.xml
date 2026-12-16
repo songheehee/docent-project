@@ -22,6 +22,32 @@
 
     <string name="title_create_hall">새 전시관 열기</string>
     <string name="title_join_hall">초대 코드로 참여</string>
+    <string name="create_cover">대표 사진 고르기 (선택)</string>
+    <string name="create_name">전시관 이름</string>
+    <string name="create_name_hint">예) 우리 가족의 이야기</string>
+    <string name="create_category">어떤 전시관인가요? (골라도, 직접 써도 돼요)</string>
+    <string name="create_custom">직접 입력</string>
+    <string name="create_category_hint">예) 우리 동네관</string>
+    <string name="create_notice">전시관을 연 사람은 관리자가 되고, 초대 코드가 바로 만들어져요.</string>
+    <string name="create_save">전시관 열기</string>
+    <string name="create_saving">전시관을 여는 중…</string>
+    <string name="create_need_name">전시관 이름을 적어 주세요.</string>
+    <string name="create_need_category">어떤 전시관인지 적어 주세요.</string>
+    <string-array name="hall_categories">
+        <item>기념관</item>
+        <item>추모관</item>
+        <item>우정관</item>
+        <item>가족관</item>
+        <item>사랑관</item>
+    </string-array>
+    <string name="join_body">전시관 관리자에게 받은 6자리 코드를 입력해 주세요.</string>
+    <string name="join_code">초대 코드 6자리</string>
+    <string name="join_profile">이 전시관에서는 이렇게 보여요</string>
+    <string name="join_my_name">%1$s · 내 호칭</string>
+    <string name="join_notice">호칭은 마이 탭에서 한 번만 정하면 내가 참여한 모든 전시관에 똑같이 적용돼요.</string>
+    <string name="join_save">참여하기</string>
+    <string name="join_saving">참여하는 중…</string>
+    <string name="join_open">이미 참여했어요 · 전시관 보기</string>
     <string name="title_hall">전시관</string>
     <string name="title_hall_settings">전시관 설정</string>
     <string name="title_exhibit_register">전시품 등록</string>
