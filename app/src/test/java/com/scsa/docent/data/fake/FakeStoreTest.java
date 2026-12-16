@@ -11,6 +11,9 @@ import com.scsa.docent.data.model.Subject;
 
 import org.junit.Test;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.time.LocalDate;
 
 /** 예시 데이터 저장소가 기획서의 권한 정책대로 동작하는지 확인한다. */
@@ -79,6 +82,16 @@ public class FakeStoreTest {
         assertEquals(1, created.getDaysLeft());
         assertEquals("콩이", created.getSubjects().get(0).getName());
         assertEquals(5, store.getExhibits("hall-family").size());
+    }
+
+    @Test
+    public void recordedAudioIsKeptAfterTheScreenDeletesIt() throws IOException {
+        File recording = File.createTempFile("recording", ".m4a");
+        Files.write(recording.toPath(), new byte[]{1, 2, 3});
+        Memory m = store.addMemory("exhibit-summer", recording, 3000, Memory.TYPE_SOUND, "파도 소리");
+        assertTrue(recording.delete());
+        assertEquals(3, store.getAudio(m.getId()).length());
+        assertEquals("파도 소리", store.getMemories("exhibit-summer").get(0).getTitle());
     }
 
     @Test
