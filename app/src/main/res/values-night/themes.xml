@@ -1,7 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Docent_Project" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
+<resources>
+    <!-- 다크 모드는 지원하지 않는다: 밤에도 낮과 같은 한지 테마 -->
+    <style name="Theme.Docent_Project" parent="Base.Theme.Docent_Project" />
 </resources>

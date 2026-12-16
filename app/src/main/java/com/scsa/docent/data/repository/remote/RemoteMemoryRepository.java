@@ -94,7 +94,7 @@ public class RemoteMemoryRepository implements MemoryRepository {
             public void onResponse(@NonNull Call call, @NonNull Response response) {
                 try (ResponseBody body = response.body()) {
                     if (!response.isSuccessful() || body == null) {
-                        if (response.code() == 401) App.getInstance().logout();
+                        if (response.code() == 401) App.getInstance().expireSession();
                         String message = response.code() == 403
                                 ? "이 추억은 들을 수 없어요." : "추억을 불러오지 못했어요. (" + response.code() + ")";
                         postError(callback, new RemoteCall.ApiException(response.code(), message));

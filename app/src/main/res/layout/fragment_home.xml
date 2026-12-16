@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3 홈. 전시관 목록은 ③·⑩ 단계에서 채운다 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hanji"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            style="@style/Text.Remuse.Logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_logo"
+            android:textSize="@dimen/text_subtitle" />
+
+        <TextView
+            android:id="@+id/text_greeting"
+            style="@style/Text.Remuse.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l" />
+
+        <TextView
+            style="@style/Text.Remuse.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/home_title" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Remuse.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l">
+
+            <TextView
+                android:id="@+id/text_empty"
+                style="@style/Text.Remuse.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_xl"
+                android:text="@string/home_empty" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_create_hall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/home_create_hall" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_join_hall"
+            style="@style/Widget.Remuse.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/home_join_hall" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_nfc"
+            style="@style/Widget.Remuse.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/home_nfc"
+            app:strokeColor="@color/ocher" />
+
+    </LinearLayout>
+</ScrollView>

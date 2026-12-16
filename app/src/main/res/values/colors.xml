@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 리뮤즈 팔레트: 차분하고 따뜻한 옛 종이 박물관 -->
+    <color name="hanji">#EFE5D3</color>            <!-- 한지: 배경 -->
+    <color name="hanji_light">#F7F0E3</color>      <!-- 밝은 한지: 카드·입력칸 -->
+    <color name="border">#DCCDB4</color>           <!-- 테두리 -->
+    <color name="ink">#2E2721</color>              <!-- 먹: 본문 -->
+    <color name="ink_soft">#6B5F52</color>         <!-- 옅은 먹: 보조 글자 -->
+    <color name="jujube">#6E3B2A</color>           <!-- 대추 고동: 주 버튼 -->
+    <color name="mugwort">#6B7150</color>          <!-- 쑥색: 완료·팁 -->
+    <color name="ocher">#B0865A</color>            <!-- 황토: 아이콘·파형 -->
+    <color name="photo_placeholder">#E1D2B8</color><!-- 사진 자리 -->
+    <color name="chestnut">#2A211B</color>         <!-- 밤색: 재생 모드 배경 -->
+    <color name="gold">#D9B488</color>             <!-- 금빛: 재생 모드 강조 -->
+
+    <color name="error">#9A3B2E</color>
+    <color name="ink_disabled">#A89C8D</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
