@@ -3,6 +3,7 @@ package com.scsa.docent.network;
 import com.bumptech.glide.load.model.GlideUrl;
 import com.bumptech.glide.load.model.LazyHeaders;
 import com.scsa.docent.App;
+import com.scsa.docent.BuildConfig;
 
 import java.util.concurrent.TimeUnit;
 
@@ -15,9 +16,10 @@ import retrofit2.converter.gson.GsonConverterFactory;
 /** Retrofit 싱글턴 클라이언트 (remuse-backend 서버). */
 public final class ApiClient {
 
-    // 실제 폰으로 테스트하므로 PC의 사설 IP를 넣는다 (폰과 PC가 같은 와이파이여야 함).
-    // 에뮬레이터라면 10.0.2.2 를 사용. 끝에 / 를 붙이지 않는다 (ApiService 주소가 / 로 시작).
-    public static final String BASE_URL = "http://10.10.0.162:8888";
+    // ~/.gradle/gradle.properties 의 remuse.server 로 정한다 (app/build.gradle.kts).
+    //   USB 로 연결한 폰: http://localhost:8888 + "adb reverse tcp:8888 tcp:8888"
+    //   같은 와이파이의 폰: http://PC의 사설 IP:8888   에뮬레이터: http://10.0.2.2:8888
+    public static final String BASE_URL = BuildConfig.SERVER_URL;
 
     private static OkHttpClient client;
     private static ApiService apiService;
