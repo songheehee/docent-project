@@ -85,7 +85,7 @@ public class HallFragment extends Fragment {
         binding.tagText.setText(getString(R.string.hall_tag, hall.getCategory(), hall.getMemberCount()));
         binding.tagText.setVisibility(View.VISIBLE);
         binding.nameText.setText(hall.getName());
-        binding.settingsButton.setVisibility(hall.isAdmin() ? View.VISIBLE : View.GONE);
+        binding.settingsButton.setVisibility(View.VISIBLE);
     }
 
     private void selectTab(boolean voices) {
