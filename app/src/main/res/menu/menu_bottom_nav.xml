@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- id 는 nav_graph 의 목적지 id 와 같아야 setupWithNavController 가 연결해 준다 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/sel_tab_home"
+        android:title="@string/tab_home" />
+    <item
+        android:id="@+id/galleryFragment"
+        android:icon="@drawable/ic_gallery"
+        android:title="@string/tab_gallery" />
+    <item
+        android:id="@+id/myFragment"
+        android:icon="@drawable/sel_tab_user"
+        android:title="@string/tab_my" />
+</menu>

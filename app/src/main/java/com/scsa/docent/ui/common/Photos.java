@@ -41,9 +41,13 @@ public final class Photos {
         } else {
             view.setImageTintList(null);
             view.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            Object source = url.startsWith("/api/") ? ApiClient.imageUrl(url) : url;
-            Glide.with(view).load(source).into(view);
+            Glide.with(view).load(source(url)).into(view);
         }
+    }
+
+    /** Glide 에 넘길 주소. 서버 사진에는 토큰을 붙이고, 폰에 있는 사진은 그대로 쓴다. */
+    public static Object source(String url) {
+        return url.startsWith("/api/") ? ApiClient.imageUrl(url) : url;
     }
 
     /** 촬영과 업로드에 쓸 새 파일. file_paths.xml 의 photos 폴더와 같아야 한다. */

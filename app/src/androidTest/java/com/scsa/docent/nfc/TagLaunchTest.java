@@ -43,7 +43,7 @@ public class TagLaunchTest {
             while (current.get() != expected && SystemClock.uptimeMillis() < deadline) {
                 SystemClock.sleep(100);
                 scenario.onActivity(a -> {
-                    NavDestination d = Navigation.findNavController(a, R.id.navHost)
+                    NavDestination d = Navigation.findNavController(a, R.id.nav_host)
                             .getCurrentDestination();
                     current.set(d == null ? 0 : d.getId());
                 });

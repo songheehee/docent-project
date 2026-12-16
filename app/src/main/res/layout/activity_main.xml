@@ -7,16 +7,16 @@
     android:orientation="vertical">
 
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/navHost"
+        android:id="@+id/nav_host"
         android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         app:defaultNavHost="true"
-        app:navGraph="@navigation/nav_main" />
+        app:navGraph="@navigation/nav_graph" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/tabBar"
+        android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_tabbar"
@@ -30,5 +30,5 @@
         app:itemTextAppearanceInactive="@style/Text.Remuse.Tab"
         app:itemTextColor="@color/tab_item"
         app:labelVisibilityMode="labeled"
-        app:menu="@menu/menu_tabs" />
+        app:menu="@menu/menu_bottom_nav" />
 </LinearLayout>

@@ -5,12 +5,18 @@
         <item name="colorOnPrimary">@color/on_daechu</item>
         <item name="colorSecondary">@color/ssuk</item>
         <item name="colorOnSecondary">@color/on_daechu</item>
+        <item name="colorPrimaryContainer">@color/photo</item>
+        <item name="colorOnPrimaryContainer">@color/muk</item>
+        <item name="colorSecondaryContainer">@color/photo</item>
+        <item name="colorOnSecondaryContainer">@color/muk</item>
+        <item name="colorError">@color/error</item>
         <item name="colorTertiary">@color/hwangto</item>
         <item name="colorSurface">@color/hanji</item>
         <item name="colorOnSurface">@color/muk</item>
         <item name="colorOnSurfaceVariant">@color/muk_light</item>
         <item name="colorSurfaceContainer">@color/hanji_light</item>
         <item name="colorOutline">@color/line</item>
+        <item name="colorOutlineVariant">@color/line</item>
         <item name="colorControlNormal">@color/muk</item>
         <item name="android:colorBackground">@color/hanji</item>
         <item name="android:windowBackground">@drawable/bg_hanji</item>
@@ -23,6 +29,8 @@
         <item name="textAppearanceBodyMedium">@style/Text.Remuse.Body</item>
         <item name="textAppearanceLabelLarge">@style/Text.Remuse.Button</item>
         <item name="textAppearanceHeadlineSmall">@style/Text.Remuse.DialogTitle</item>
+        <item name="materialButtonStyle">@style/Widget.Remuse.Button</item>
+        <item name="textInputStyle">@style/Widget.Remuse.TextInput</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
     </style>

@@ -40,7 +40,7 @@ final class RemoteCall {
                 if (response.isSuccessful()) {
                     callback.onSuccess(response.body());
                 } else {
-                    if (response.code() == 401) App.getInstance().logout();
+                    if (response.code() == 401) App.getInstance().expireSession();
                     callback.onError(new ApiException(response.code(), errorMessage(response)));
                 }
             }
