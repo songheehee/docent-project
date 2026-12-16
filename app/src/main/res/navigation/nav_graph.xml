@@ -106,7 +106,7 @@
     <!-- 8 전시관 설정 (A) -->
     <fragment
         android:id="@+id/hallSettingsFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.hall.HallSettingsFragment"
         android:label="@string/title_hall_settings">
         <argument android:name="hallId" app:argType="string" />
     </fragment>

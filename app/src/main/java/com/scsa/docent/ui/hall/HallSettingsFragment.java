@@ -1,0 +1,221 @@
+package com.scsa.docent.ui.hall;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+import androidx.appcompat.widget.PopupMenu;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.scsa.docent.R;
+import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.data.model.Member;
+import com.scsa.docent.data.model.Memory;
+import com.scsa.docent.databinding.FragmentHallSettingsBinding;
+import com.scsa.docent.databinding.ItemMemberBinding;
+import com.scsa.docent.databinding.ItemVisitorMemoryBinding;
+import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.util.UiUtil;
+
+import java.util.Collections;
+import java.util.List;
+
+/** 8. 전시관 설정. 일반 구성원에게는 구성원 목록과 나가기만 보인다. */
+public class HallSettingsFragment extends Fragment {
+    private FragmentHallSettingsBinding binding;
+    private HallSettingsViewModel viewModel;
+    private NavController nav;
+
+    public HallSettingsFragment() {
+        super(R.layout.fragment_hall_settings);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        binding = FragmentHallSettingsBinding.bind(view);
+        viewModel = new ViewModelProvider(this).get(HallSettingsViewModel.class);
+        nav = NavHostFragment.findNavController(this);
+
+        binding.backButton.setOnClickListener(v -> nav.popBackStack());
+        binding.copyButton.setOnClickListener(v -> copyCode());
+        binding.redoButton.setOnClickListener(v -> confirm(R.string.settings_redo_title,
+                getString(R.string.settings_redo_body), R.string.settings_redo, viewModel::regenerateCode));
+        binding.visitorRow.setOnClickListener(v -> {
+            viewModel.visitorsExpanded = !viewModel.visitorsExpanded;
+            showVisitorMemories();
+        });
+        binding.infoRow.setOnClickListener(v -> HallInfoDialog.show(
+                requireContext(), viewModel.getHall().getValue(), viewModel::updateInfo));
+        binding.leaveButton.setOnClickListener(v -> confirm(R.string.settings_leave_title,
+                getString(R.string.settings_leave_body), R.string.settings_leave_confirm, viewModel::leave));
+
+        viewModel.getHall().observe(getViewLifecycleOwner(), this::showHall);
+        viewModel.getMembers().observe(getViewLifecycleOwner(), members -> showMembers());
+        viewModel.getVisitorMemories().observe(getViewLifecycleOwner(), memories -> showVisitorMemories());
+        viewModel.getBusy().observe(getViewLifecycleOwner(), busy ->
+                binding.progress.setVisibility(busy ? View.VISIBLE : View.INVISIBLE));
+        viewModel.getLeft().observe(getViewLifecycleOwner(), left -> {
+            UiUtil.toast(requireContext(), R.string.settings_left);
+            nav.popBackStack(R.id.homeFragment, false);
+        });
+        viewModel.getError().observe(getViewLifecycleOwner(), message -> {
+            if (message == null) return;
+            UiUtil.toast(requireContext(), message);
+            viewModel.errorShown();
+        });
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        viewModel.load(requireArguments().getString("hallId"));
+    }
+
+    @Override
+    public void onDestroyView() {
+        binding = null;
+        super.onDestroyView();
+    }
+
+    private boolean isAdmin() {
+        Hall hall = viewModel.getHall().getValue();
+        return hall != null && hall.isAdmin();
+    }
+
+    private void showHall(Hall hall) {
+        int adminOnly = hall.isAdmin() ? View.VISIBLE : View.GONE;
+        binding.codeCard.setVisibility(adminOnly);
+        binding.infoRow.setVisibility(adminOnly);
+        binding.leaveButton.setVisibility(View.VISIBLE);
+        String code = hall.getInviteCode();
+        binding.codeText.setText(code == null ? null : code.substring(0, 3) + " " + code.substring(3));
+        showMembers();
+        showVisitorMemories();
+    }
+
+    // ---- 초대 코드 ----
+
+    private void copyCode() {
+        Hall hall = viewModel.getHall().getValue();
+        if (hall == null || hall.getInviteCode() == null) return;
+        ClipboardManager clipboard = (ClipboardManager)
+                requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        clipboard.setPrimaryClip(ClipData.newPlainText(
+                getString(R.string.settings_code), hall.getInviteCode()));
+        // 안드로이드 13부터는 복사했다는 안내를 시스템이 보여준다
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            UiUtil.toast(requireContext(), R.string.settings_copied);
+        }
+    }
+
+    // ---- 구성원 ----
+
+    /** 관리자인지 알아야 버튼을 정할 수 있어 전시관과 구성원이 모두 도착해야 그린다. */
+    private void showMembers() {
+        List<Member> members = viewModel.getMembers().getValue();
+        if (members == null || viewModel.getHall().getValue() == null) return;
+
+        binding.memberCount.setText(getString(R.string.settings_members, members.size()));
+        binding.members.removeAllViews();
+        for (Member m : members) {
+            bindMember(ItemMemberBinding.inflate(getLayoutInflater(), binding.members, true), m);
+        }
+    }
+
+    private void bindMember(ItemMemberBinding item, Member m) {
+        Context context = requireContext();
+        item.initialText.setText(Formats.initial(m.getNickname()));
+        item.initialText.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(
+                context, m.isMe() ? R.color.ssuk_bg : R.color.photo)));
+        item.initialText.setTextColor(ContextCompat.getColor(
+                context, m.isMe() ? R.color.ssuk_text : R.color.avatar_text));
+        item.nameText.setText(m.isMe()
+                ? m.getNickname() + " " + getString(R.string.voice_me) : m.getNickname());
+        item.adminTag.setVisibility(m.isAdmin() ? View.VISIBLE : View.GONE);
+
+        boolean canManage = isAdmin() && !m.isMe();
+        item.promoteButton.setVisibility(canManage && !m.isAdmin() ? View.VISIBLE : View.GONE);
+        item.promoteButton.setOnClickListener(v -> confirmPromote(m));
+        item.moreButton.setVisibility(canManage ? View.VISIBLE : View.GONE);
+        item.moreButton.setContentDescription(getString(R.string.settings_member_more, m.getNickname()));
+        item.moreButton.setOnClickListener(v -> showMemberMenu(v, m));
+    }
+
+    private void showMemberMenu(View anchor, Member m) {
+        PopupMenu menu = new PopupMenu(requireContext(), anchor);
+        if (m.isAdmin()) {
+            menu.getMenu().add(R.string.settings_demote).setOnMenuItemClickListener(item -> {
+                viewModel.setAdmin(m, false);
+                return true;
+            });
+        }
+        menu.getMenu().add(R.string.settings_remove).setOnMenuItemClickListener(item -> {
+            confirm(R.string.settings_remove_title, getString(R.string.settings_remove_body, m.getNickname()),
+                    R.string.settings_remove, () -> viewModel.remove(m));
+            return true;
+        });
+        menu.show();
+    }
+
+    private void confirmPromote(Member m) {
+        confirm(R.string.settings_promote_title, getString(R.string.settings_promote_body, m.getNickname()),
+                R.string.settings_promote_confirm, () -> viewModel.setAdmin(m, true));
+    }
+
+    // ---- 방문자 추억 ----
+
+    private void showVisitorMemories() {
+        binding.visitorRow.setVisibility(isAdmin() ? View.VISIBLE : View.GONE);
+        List<Memory> memories = viewModel.getVisitorMemories().getValue();
+        if (memories == null) memories = Collections.emptyList();
+        boolean expanded = isAdmin() && viewModel.visitorsExpanded;
+
+        binding.visitorCount.setText(getString(R.string.settings_visitor_count, memories.size()));
+        binding.visitorArrow.setRotation(expanded ? 90 : 0);
+        binding.visitorMemories.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        binding.visitorEmpty.setVisibility(expanded && memories.isEmpty() ? View.VISIBLE : View.GONE);
+        binding.visitorMemories.removeAllViews();
+        if (!expanded) return;
+        for (Memory m : memories) {
+            ItemVisitorMemoryBinding item = ItemVisitorMemoryBinding.inflate(
+                    getLayoutInflater(), binding.visitorMemories, true);
+            item.nameText.setText(m.getAuthorNickname());
+            item.infoText.setText(getString(R.string.settings_visitor_info, m.getExhibitTitle(),
+                    Formats.date(m.getCreatedAt()), Formats.duration(m.getDurationMs())));
+            item.playArea.setOnClickListener(v -> play(m));
+            item.deleteButton.setContentDescription(
+                    getString(R.string.settings_visitor_delete, m.getAuthorNickname()));
+            item.deleteButton.setOnClickListener(v -> confirm(R.string.settings_visitor_delete_title,
+                    getString(R.string.settings_visitor_delete_body, m.getAuthorNickname()),
+                    R.string.delete, () -> viewModel.deleteMemory(m)));
+        }
+    }
+
+    private void play(Memory m) {
+        Bundle args = new Bundle();
+        args.putString("exhibitId", m.getExhibitId());
+        args.putString("memoryId", m.getId());
+        nav.navigate(R.id.playerFragment, args);
+    }
+
+    private void confirm(@StringRes int title, String body, @StringRes int action, Runnable onConfirm) {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(title)
+                .setMessage(body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(action, (dialog, which) -> onConfirm.run())
+                .show();
+    }
+}
