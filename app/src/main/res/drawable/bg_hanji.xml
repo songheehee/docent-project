@@ -1,0 +1,8 @@
+<!-- 한지 바탕: 오른쪽 위의 빛과 왼쪽 아래의 황토 기운 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/hanji" /></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.9" android:centerY="0.1"
+        android:gradientRadius="70%p" android:startColor="#59FFFFFF" android:endColor="#00FFFFFF" /></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0" android:centerY="1"
+        android:gradientRadius="60%p" android:startColor="#1AB0865A" android:endColor="#00B0865A" /></shape></item>
+</layer-list>

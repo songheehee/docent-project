@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/night">
+
+    <ImageView
+        android:id="@+id/photoImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/register_photo_desc"
+        android:scaleType="centerCrop"
+        tools:src="@drawable/sample_summer" />
+
+    <View
+        android:id="@+id/dim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="#1A140F" />
+
+    <FrameLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            style="@style/Widget.Remuse.RoundButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <ImageButton
+            android:id="@+id/moreButton"
+            style="@style/Widget.Remuse.RoundButton"
+            android:layout_gravity="end"
+            android:contentDescription="@string/exhibit_more"
+            android:src="@drawable/ic_more"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/pills"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginHorizontal="16dp"
+        android:visibility="invisible">
+
+        <TextView
+            android:id="@+id/datePill"
+            style="@style/Widget.Remuse.NightPill"
+            tools:text="2022년 8월 15일" />
+
+        <TextView
+            android:id="@+id/countPill"
+            style="@style/Widget.Remuse.NightPill"
+            android:layout_gravity="end"
+            app:drawableStartCompat="@drawable/ic_wave_small"
+            app:drawableTint="@color/gold"
+            tools:text="추억 4" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_sheet"
+        android:clickable="true"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        app:behavior_hideable="false"
+        app:gestureInsetBottomIgnored="true"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="4dp">
+
+            <FrameLayout
+                android:id="@+id/handle"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:contentDescription="@string/exhibit_expand"
+                android:focusable="true">
+
+                <View
+                    android:layout_width="42dp"
+                    android:layout_height="5dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_handle" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="@style/Text.Remuse.Title"
+                android:textColor="@color/night_ink"
+                android:textSize="28sp"
+                tools:text="우리의 여름날" />
+
+            <TextView
+                android:id="@+id/kindText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/Text.Remuse.Sub"
+                android:textColor="@color/night_sub"
+                tools:text="사진" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/subjects"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:chipSpacing="8dp" />
+
+            <TextView
+                android:id="@+id/peekText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:textAppearance="@style/Text.Remuse.Body"
+                android:textColor="@color/night_sub"
+                android:textSize="12sp"
+                app:drawableTopCompat="@drawable/ic_up_small"
+                app:drawableTint="@color/night_sub"
+                tools:text="위로 밀어 추억 4개 보기" />
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/scrollContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="4dp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/night_line" />
+
+                <TextView
+                    android:id="@+id/descriptionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:lineSpacingMultiplier="1.35"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textColor="@color/night_text"
+                    android:textSize="13.5sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="2dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/exhibit_stories"
+                        android:textAppearance="@style/Text.Remuse.CardTitle"
+                        android:textColor="@color/night_ink" />
+
+                    <TextView
+                        android:id="@+id/storiesHint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/exhibit_stories_hint"
+                        android:textAppearance="@style/Text.Remuse.Caption"
+                        android:textColor="@color/night_sub" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/memoryList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_memory" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_foot"
+        android:elevation="16dp"
+        android:outlineProvider="none"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="24dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/recordButton"
+            style="@style/Widget.Remuse.Button.Gold"
+            android:layout_marginBottom="16dp"
+            android:text="@string/exhibit_leave_memory"
+            app:icon="@drawable/ic_mic" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

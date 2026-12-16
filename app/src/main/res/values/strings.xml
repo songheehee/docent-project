@@ -1,4 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">리뮤즈</string>
+    <string name="logo" translatable="false">REMUSE</string>
+    <string name="logo_sub" translatable="false">A Personal Memory Museum</string>
+    <string name="catchphrase">모든 사진에는\n들려줄 이야기가 있다.</string>
+
+    <string name="tab_home">홈</string>
+    <string name="tab_gallery">갤러리</string>
+    <string name="tab_my">마이</string>
+
+    <string name="home_greeting">안녕하세요, %1$s님.</string>
+    <string name="home_question">오늘은 어떤 기억을 만나볼까요?</string>
+    <string name="home_hall_counts">전시품 %1$d · 구성원 %2$d</string>
+    <string name="home_empty">아직 전시관이 없어요.\n첫 전시관을 열어 보세요.</string>
+    <string name="home_new_hall">새 전시관 열기</string>
+    <string name="home_join">초대 코드로 참여</string>
+    <string name="home_nfc">NFC 태그하기</string>
+
+    <string name="placeholder_body">준비 중인 화면이에요</string>
+    <string name="back">뒤로</string>
+
+    <string name="title_start">시작</string>
+    <string name="title_login">로그인</string>
+    <string name="title_create_hall">새 전시관 열기</string>
+    <string name="title_join_hall">초대 코드로 참여</string>
+    <string name="title_hall">전시관</string>
+    <string name="title_hall_settings">전시관 설정</string>
+    <string name="title_nickname">내 호칭</string>
+    <string name="title_exhibit_register">전시품 등록</string>
+    <string name="title_nfc_write">태그 연결하기</string>
+    <string name="title_nfc_read">NFC 읽기</string>
+    <string name="title_exhibit">전시품</string>
+    <string name="title_player">재생 모드</string>
+    <string name="title_capsule">타임캡슐</string>
+    <string name="title_record">추억 남기기</string>
+    <string name="title_record_confirm">추억 확인하기</string>
+    <string name="title_visitor">추억 남기기 (방문자)</string>
+
+    <string name="hall_tag">%1$s · 구성원 %2$d</string>
+    <string name="hall_tab_exhibits">전시품 %1$d</string>
+    <string name="hall_tab_voices">목소리 %1$d</string>
+    <string name="hall_add_exhibit">전시품 추가</string>
+    <string name="hall_private">나만보기</string>
+    <string name="hall_days_left">D-%1$,d</string>
+    <string name="hall_exhibit_info">추억 %1$d · %2$s</string>
+    <string name="hall_capsule_info">타임캡슐 · %1$s년 공개</string>
+    <string name="hall_exhibits_empty">아직 전시품이 없어요.\n+ 버튼을 눌러 첫 전시품을 올려 보세요.</string>
+    <string name="hall_voices_empty">아직 들을 수 있는 추억이 없어요.</string>
+    <string name="voice_me">(나)</string>
+    <string name="voice_counts">추억 %1$d · 전시품 %2$d</string>
+    <string name="voice_visitor_title">방문자가 남긴 추억</string>
+    <string name="voice_visitor_hint">구성원만 들을 수 있어요</string>
+    <string name="voice_visitor_count">방문자 추억 %1$d개</string>
+    <string name="voice_visitor_more">%1$s 외 %2$d명</string>
+    <string name="voice_footer">호칭은 각자 마이 탭에서 정한 이름으로 보여요</string>
+    <string name="memory_untitled">제목 없는 추억</string>
+
+    <string name="close">닫기</string>
+    <string name="cancel">취소</string>
+    <string name="confirm">확인</string>
+    <string name="register_gallery">갤러리에서</string>
+    <string name="register_camera">액자 촬영</string>
+    <string name="register_photo_desc">고른 사진</string>
+    <string name="register_kind_photo">사진</string>
+    <string name="register_kind_frame">액자</string>
+    <string name="register_title">제목</string>
+    <string name="register_title_hint">우리의 여름날</string>
+    <string name="register_description">설명 (선택)</string>
+    <string name="register_description_hint">사진에 담긴 이야기를 적어 주세요.</string>
+    <string name="register_subjects">주인공</string>
+    <string name="register_subjects_none">고르기</string>
+    <string name="register_private_hint">나만 보고 들을 수 있어요</string>
+    <string name="register_capsule_hint">정한 날까지 추억이 잠겨요</string>
+    <string name="register_open_date">공개일 고르기</string>
+    <string name="register_recipient">받는 사람 · %1$s</string>
+    <string name="register_everyone">모두</string>
+    <string name="register_next">다음: 태그 연결하기</string>
+    <string name="register_saving">등록하는 중…</string>
+    <string name="register_need_photo">사진을 먼저 골라 주세요.</string>
+    <string name="register_need_title">제목을 적어 주세요.</string>
+    <string name="register_need_date">타임캡슐이 열릴 날을 골라 주세요.</string>
+    <string name="register_photo_failed">사진을 불러오지 못했어요. 다른 사진을 골라 주세요.</string>
+    <string name="register_no_camera">사진을 찍을 카메라 앱이 없어요.</string>
+    <string name="subject_add">새 주인공</string>
+    <string name="subject_add_title">앱을 쓰지 않는 주인공</string>
+    <string name="subject_add_hint">떠나보낸 분이나 반려동물처럼 앱을 쓰지 않는 대상을 추가해요.</string>
+    <string name="subject_name">이름</string>
+    <string name="subject_period">함께한 기간 (선택)</string>
+    <string name="subject_start">시작한 날</string>
+    <string name="subject_end">마지막 날</string>
+    <string name="subject_need_name">이름을 적어 주세요.</string>
+    <string name="subject_bad_period">마지막 날이 시작한 날보다 빨라요.</string>
+
+    <string name="nfc_write_title">빈 태그에 폰을 대주세요</string>
+    <string name="nfc_write_body">\'%1$s\' 정보를 태그에 기록해요.\n개인 정보는 태그에 담기지 않아요.</string>
+    <string name="nfc_write_step1">액자 뒷면에 NFC 스티커를 붙여요</string>
+    <string name="nfc_write_step2">휴대폰 뒷면을 스티커에 대요</string>
+    <string name="nfc_write_step3">\"연결됐어요\"가 뜰 때까지 기다려요</string>
+    <string name="nfc_write_tip">금속 액자는 잘 읽히지 않아요. 나무나 플라스틱 액자를 권해요.</string>
+    <string name="nfc_write_later">나중에 연결하기</string>
+    <string name="nfc_write_done_title">연결됐어요</string>
+    <string name="nfc_write_done_body">이제 액자에 폰을 대면\n\'%1$s\'의 추억이 열려요.</string>
+    <string name="nfc_write_done">완료</string>
+    <string name="nfc_write_overwrite_title">이미 연결된 태그예요</string>
+    <string name="nfc_write_overwrite_body">다른 전시품이 연결되어 있어요. \'%1$s\'(으)로 바꾸면 원래 전시품은 이 태그로 열 수 없어요.</string>
+    <string name="nfc_write_overwrite">바꾸기</string>
+    <string name="nfc_write_again">같은 태그에 폰을 한 번 더 대주세요.</string>
+    <string name="nfc_error_read_only">잠긴 태그라 기록할 수 없어요. 다른 태그를 써 주세요.</string>
+    <string name="nfc_error_too_small">저장 공간이 부족한 태그예요. NTAG213 이상을 써 주세요.</string>
+    <string name="nfc_error_unsupported">기록할 수 없는 종류의 태그예요. 다른 태그를 써 주세요.</string>
+    <string name="nfc_error_lost">기록이 끝나기 전에 떨어졌어요. 잠시 그대로 대주세요.</string>
+    <string name="nfc_read_title">기억을 불러오는 중</string>
+    <string name="nfc_read_body">휴대폰 뒷면을 NFC 태그에\n가까이 대주세요.</string>
+    <string name="nfc_read_bar" translatable="false">REMUSE NFC</string>
+    <string name="nfc_read_tip_title" translatable="false">TIP</string>
+    <string name="nfc_read_tip">구성원은 추억 목록이, 처음 온 분은\n추억 남기기 화면이 열려요.</string>
+    <string name="nfc_read_unknown">리뮤즈에 연결된 태그가 아니에요.</string>
+    <string name="nfc_off">폰의 NFC가 꺼져 있어요.</string>
+    <string name="nfc_turn_on">NFC 켜기</string>
+    <string name="nfc_none">이 폰은 NFC를 지원하지 않아요.</string>
+
+    <string name="exhibit_more">태그 연결, 삭제</string>
+    <string name="exhibit_memory_count">추억 %1$d</string>
+    <string name="exhibit_peek">위로 밀어 추억 %1$d개 보기</string>
+    <string name="exhibit_peek_empty">아직 남겨진 추억이 없어요</string>
+    <string name="exhibit_expand">추억 목록 펼치기</string>
+    <string name="exhibit_collapse">추억 목록 접기</string>
+    <string name="exhibit_years">함께한 %1$d년</string>
+    <string name="exhibit_stories">이 사진의 이야기</string>
+    <string name="exhibit_stories_hint">골라서 들어요</string>
+    <string name="exhibit_stories_empty">첫 번째 이야기를 남겨 보세요.</string>
+    <string name="exhibit_leave_memory">나의 이야기 남기기</string>
+    <string name="exhibit_delete">전시품 삭제</string>
+    <string name="exhibit_delete_title">전시품을 삭제할까요?</string>
+    <string name="exhibit_delete_body">\'%1$s\'에 남겨진 추억도 모두 함께 사라지고, 되돌릴 수 없어요.</string>
+    <string name="delete">삭제</string>
+    <string name="visitor">방문자</string>
+    <string name="memory_info">%1$s · %2$s</string>
+    <string name="memory_play">%1$s 추억 재생</string>
+
+    <string name="player_close">추억 목록으로</string>
+    <string name="player_position">추억 %1$d / %2$d</string>
+    <string name="player_previous">이전 추억</string>
+    <string name="player_next">다음 추억</string>
+    <string name="player_next_name">다음 추억 · %1$s</string>
+    <string name="player_play">재생</string>
+    <string name="player_pause">일시정지</string>
+    <string name="player_failed">이 추억을 재생하지 못했어요.</string>
     <string name="app_catchphrase">모든 사진에는 들려줄 이야기가 있다</string>
 </resources>

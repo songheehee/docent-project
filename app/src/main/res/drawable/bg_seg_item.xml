@@ -1,0 +1,3 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true"><shape><solid android:color="@color/hanji_light" /><corners android:radius="@dimen/radius_pill" /></shape></item>
+</selector>

@@ -1,0 +1,127 @@
+package com.scsa.docent.ui.player;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+
+import com.scsa.docent.R;
+import com.scsa.docent.data.model.Memory;
+import com.scsa.docent.databinding.FragmentPlayerBinding;
+import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.Photos;
+import com.scsa.docent.ui.common.Screens;
+
+import java.util.List;
+
+/** 14. 재생 모드. */
+public class PlayerFragment extends Fragment {
+    private static final long TICK_MS = 200;
+
+    private final Runnable tick = this::tick;
+    private FragmentPlayerBinding binding;
+    private PlayerViewModel viewModel;
+
+    public PlayerFragment() {
+        super(R.layout.fragment_player);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        binding = FragmentPlayerBinding.bind(view);
+        viewModel = new ViewModelProvider(this).get(PlayerViewModel.class);
+        NavController nav = NavHostFragment.findNavController(this);
+
+        Screens.onBars(view, bars -> view.setPadding(bars.left, bars.top, bars.right, bars.bottom));
+        binding.closeButton.setOnClickListener(v -> nav.popBackStack());
+        binding.previousButton.setOnClickListener(v -> viewModel.move(-1));
+        binding.nextButton.setOnClickListener(v -> viewModel.move(1));
+        binding.nextText.setOnClickListener(v -> viewModel.move(1));
+        binding.playButton.setOnClickListener(v -> viewModel.toggle());
+        binding.waveform.setOnSeek(fraction -> {
+            viewModel.seekTo(fraction);
+            showTime();
+        });
+
+        viewModel.getExhibit().observe(getViewLifecycleOwner(), exhibit -> {
+            Photos.show(binding.photoImage, exhibit.getPhotoUrl(), R.drawable.ic_picture);
+            binding.titleText.setText(exhibit.getTitle());
+        });
+        viewModel.getIndex().observe(getViewLifecycleOwner(), this::showMemory);
+        viewModel.getPlaying().observe(getViewLifecycleOwner(), this::showPlaying);
+        viewModel.getError().observe(getViewLifecycleOwner(), message -> {
+            binding.errorText.setText(message);
+            binding.errorText.setVisibility(message == null ? View.GONE : View.VISIBLE);
+        });
+        viewModel.open(requireArguments().getString("exhibitId"),
+                requireArguments().getString("memoryId"));
+    }
+
+    /** 화면을 돌리는 중이면 이어서 재생하고, 앱을 벗어나면 멈춘다. */
+    @Override
+    public void onStop() {
+        if (!requireActivity().isChangingConfigurations()) viewModel.pause();
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroyView() {
+        binding.getRoot().removeCallbacks(tick);
+        binding = null;
+        super.onDestroyView();
+    }
+
+    private void showMemory(int index) {
+        List<Memory> memories = viewModel.getMemories();
+        Memory memory = memories.get(index);
+        boolean hasNext = index < memories.size() - 1;
+
+        binding.positionText.setText(
+                getString(R.string.player_position, index + 1, memories.size()));
+        binding.nameText.setText(memory.getAuthorNickname());
+        binding.waveform.setSeed(memory.getId().hashCode());
+        setEnabled(binding.previousButton, index > 0);
+        setEnabled(binding.nextButton, hasNext);
+        binding.nextText.setVisibility(hasNext ? View.VISIBLE : View.INVISIBLE);
+        if (hasNext) {
+            binding.nextText.setText(getString(
+                    R.string.player_next_name, memories.get(index + 1).getAuthorNickname()));
+        }
+        showTime();
+    }
+
+    private void showPlaying(boolean playing) {
+        binding.playButton.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play);
+        binding.playButton.setContentDescription(
+                getString(playing ? R.string.player_pause : R.string.player_play));
+        binding.getRoot().setKeepScreenOn(playing);
+        binding.getRoot().removeCallbacks(tick);
+        if (playing) tick();
+        else showTime();
+    }
+
+    private void tick() {
+        // 파형을 끄는 동안에는 손가락 위치를 그대로 둔다
+        if (!binding.waveform.isSeeking()) showTime();
+        binding.getRoot().postDelayed(tick, TICK_MS);
+    }
+
+    private void showTime() {
+        long duration = viewModel.getDuration();
+        int position = viewModel.getPosition();
+        binding.elapsedText.setText(Formats.duration(position));
+        binding.durationText.setText(Formats.duration(duration));
+        binding.waveform.setProgress(duration == 0 ? 0 : position / (float) duration);
+    }
+
+    private static void setEnabled(ImageButton button, boolean enabled) {
+        button.setEnabled(enabled);
+        button.setAlpha(enabled ? 1f : 0.35f);
+    }
+}

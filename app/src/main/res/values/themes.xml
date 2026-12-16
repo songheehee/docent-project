@@ -1,9 +1,31 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Docent_Project" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- 옛 종이 박물관 컨셉이라 기기의 다크 모드와 관계없이 한지색을 유지한다 -->
+    <style name="Base.Theme.Remuse" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/daechu</item>
+        <item name="colorOnPrimary">@color/on_daechu</item>
+        <item name="colorSecondary">@color/ssuk</item>
+        <item name="colorOnSecondary">@color/on_daechu</item>
+        <item name="colorTertiary">@color/hwangto</item>
+        <item name="colorSurface">@color/hanji</item>
+        <item name="colorOnSurface">@color/muk</item>
+        <item name="colorOnSurfaceVariant">@color/muk_light</item>
+        <item name="colorSurfaceContainer">@color/hanji_light</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="colorControlNormal">@color/muk</item>
+        <item name="android:colorBackground">@color/hanji</item>
+        <item name="android:windowBackground">@drawable/bg_hanji</item>
+        <item name="android:textColorPrimary">@color/muk</item>
+        <item name="android:textColorSecondary">@color/muk_light</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <!-- 글씨체는 여기에 fontFamily 로 두면 각 화면의 textAppearance 를 덮어쓰므로 기본 글씨 모양으로만 정한다 -->
+        <item name="android:textAppearance">@style/Text.Remuse.Body</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Remuse.Body</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Remuse.Body</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Remuse.Button</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.Remuse.DialogTitle</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
     </style>
 
-    <style name="Theme.Docent_Project" parent="Base.Theme.Docent_Project" />
+    <style name="Theme.Remuse" parent="Base.Theme.Remuse" />
 </resources>

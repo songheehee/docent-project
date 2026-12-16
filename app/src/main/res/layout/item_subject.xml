@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="34dp"
+    android:background="@drawable/bg_night_chip"
+    android:gravity="center_vertical"
+    android:paddingStart="4dp"
+    android:paddingEnd="14dp">
+
+    <TextView
+        android:id="@+id/initialText"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_marginEnd="7dp"
+        android:background="@drawable/bg_gold_circle"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:includeFontPadding="false"
+        android:textAppearance="@style/Text.Remuse.CardTitle"
+        android:textColor="@color/night"
+        android:textSize="12sp"
+        tools:text="엄" />
+
+    <TextView
+        android:id="@+id/nameText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="200dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/Text.Remuse.Sub"
+        android:textColor="@color/night_ink"
+        tools:text="엄마" />
+</LinearLayout>

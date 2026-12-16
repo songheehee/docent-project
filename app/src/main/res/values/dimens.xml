@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">22dp</dimen>
+    <dimen name="gap">14dp</dimen>
+    <dimen name="touch_min">44dp</dimen>
+    <dimen name="btn_height">50dp</dimen>
+    <dimen name="btn_height_small">44dp</dimen>
+    <dimen name="radius_card">18dp</dimen>
+    <dimen name="radius_photo">16dp</dimen>
+    <dimen name="radius_input">12dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+</resources>

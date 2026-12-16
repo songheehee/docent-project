@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Remuse" parent="Base.Theme.Remuse">
+        <item name="android:windowSplashScreenBackground">@color/hanji</item>
+    </style>
+</resources>
