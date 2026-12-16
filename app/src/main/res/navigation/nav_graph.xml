@@ -82,6 +82,27 @@
         android:name="com.scsa.docent.ui.my.NicknameFragment"
         tools:layout="@layout/fragment_nickname" />
 
+    <!-- 19 마이에서 여는 화면 -->
+    <fragment
+        android:id="@+id/myHallsFragment"
+        android:name="com.scsa.docent.ui.my.MyHallsFragment"
+        android:label="@string/my_halls" />
+
+    <fragment
+        android:id="@+id/myMemoriesFragment"
+        android:name="com.scsa.docent.ui.my.MyMemoriesFragment"
+        android:label="@string/my_memories" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.scsa.docent.ui.my.SettingsFragment"
+        android:label="@string/my_settings" />
+
+    <fragment
+        android:id="@+id/supportFragment"
+        android:name="com.scsa.docent.ui.my.SupportFragment"
+        android:label="@string/my_support" />
+
 
     <!-- 4 전시관 열기 (A) -->
     <fragment
@@ -156,7 +177,7 @@
     <!-- 15 타임캡슐 잠금 (B) -->
     <fragment
         android:id="@+id/capsuleFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.exhibit.CapsuleFragment"
         android:label="@string/title_capsule">
         <argument android:name="exhibitId" app:argType="string" />
     </fragment>

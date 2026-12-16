@@ -32,4 +32,6 @@
     <dimen name="text_body">15sp</dimen>
     <dimen name="text_caption">13sp</dimen>
     <dimen name="text_small">12sp</dimen>
+    <!-- 갤러리에서 전시관 이름이 길 때 -->
+    <dimen name="hall_chip_max">180dp</dimen>
 </resources>

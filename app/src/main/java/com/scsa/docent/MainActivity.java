@@ -37,7 +37,8 @@ public class MainActivity extends AppCompatActivity {
     /** 태그를 대면 바로 전시품으로 이동하는 화면. 입력이나 녹음 중에는 이동하지 않는다. */
     private static final List<Integer> TAG_OPENS_FROM = Arrays.asList(
             R.id.splashFragment, R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
-            R.id.hallFragment, R.id.exhibitFragment, R.id.capsuleFragment);
+            R.id.hallFragment, R.id.exhibitFragment, R.id.capsuleFragment,
+            R.id.myHallsFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
 
     /** 어두운 배경이나 사진이 상태바 뒤까지 이어지는 화면. 여백은 화면이 직접 정한다. */
     private static final List<Integer> NIGHT_SCREENS =

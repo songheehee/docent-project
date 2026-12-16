@@ -20,16 +20,16 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /** 전시관 카드 목록. 첫 번째 전시관만 대표 사진을 크게 보여준다. */
-class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
+public class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
     private final Consumer<Hall> onClick;
     private List<Hall> halls = Collections.emptyList();
 
-    HallAdapter(Consumer<Hall> onClick) {
+    public HallAdapter(Consumer<Hall> onClick) {
         this.onClick = onClick;
     }
 
     @SuppressLint("NotifyDataSetChanged") // 전시관은 몇 개 되지 않아 통째로 다시 그린다
-    void submit(List<Hall> newHalls) {
+    public void submit(List<Hall> newHalls) {
         halls = newHalls;
         notifyDataSetChanged();
     }
@@ -66,7 +66,7 @@ class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
         return halls.size();
     }
 
-    static class Holder extends RecyclerView.ViewHolder {
+    public static class Holder extends RecyclerView.ViewHolder {
         final ItemHallBinding binding;
 
         Holder(ItemHallBinding binding) {

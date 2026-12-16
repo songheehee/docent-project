@@ -1,23 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 갤러리: 참여한 모든 전시관의 전시품 모아 보기 (⑩ 단계에서 채운다) -->
+<!-- 갤러리: 참여한 모든 전시관의 전시품 모아 보기 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hanji"
     android:orientation="vertical"
-    android:padding="@dimen/screen_padding">
+    android:paddingTop="@dimen/screen_padding">
 
     <TextView
         style="@style/Text.Remuse.Display"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
         android:text="@string/gallery_title" />
 
-    <TextView
-        style="@style/Text.Remuse.Caption"
+    <HorizontalScrollView
+        android:id="@+id/hallFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:scrollbars="none"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/hallChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="@string/gallery_empty" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/exhibitList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="20dp"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2"
+            tools:listitem="@layout/item_exhibit" />
+
+        <TextView
+            android:id="@+id/messageText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="@dimen/screen_padding"
+            android:textAppearance="@style/Text.Remuse.Sub"
+            android:visibility="gone" />
+    </FrameLayout>
 </LinearLayout>

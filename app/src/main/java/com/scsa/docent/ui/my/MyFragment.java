@@ -17,13 +17,14 @@ import com.scsa.docent.R;
 import com.scsa.docent.databinding.FragmentMyBinding;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.util.ImageUtil;
-import com.scsa.docent.util.UiUtil;
 
-/** 19 마이. 내 전시관·녹음한 추억·설정은 뒤 단계에서 연결한다 */
+/** 19 마이 */
 public class MyFragment extends Fragment {
 
     private FragmentMyBinding binding;
     private MeViewModel meViewModel;
+    private MyHallsViewModel hallsViewModel;
+    private MyMemoriesViewModel memoriesViewModel;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -48,17 +49,35 @@ public class MyFragment extends Fragment {
         binding.cardProfile.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_my_to_nickname));
 
-        View.OnClickListener comingSoon = v -> UiUtil.toast(requireContext(), R.string.coming_soon);
-        binding.rowHalls.setOnClickListener(comingSoon);
-        binding.rowMemories.setOnClickListener(comingSoon);
-        binding.rowSettings.setOnClickListener(comingSoon);
-        binding.rowSupport.setOnClickListener(comingSoon);
+        ViewModelProvider models = new ViewModelProvider(this);
+        hallsViewModel = models.get(MyHallsViewModel.class);
+        memoriesViewModel = models.get(MyMemoriesViewModel.class);
+        hallsViewModel.getHalls().observe(getViewLifecycleOwner(), halls ->
+                binding.rowHalls.setText(getString(R.string.my_halls_count, halls.size())));
+        memoriesViewModel.getMemories().observe(getViewLifecycleOwner(), memories ->
+                binding.rowMemories.setText(getString(R.string.my_memories_count, memories.size())));
+        openOnClick(binding.rowHalls, R.id.myHallsFragment);
+        openOnClick(binding.rowMemories, R.id.myMemoriesFragment);
+        openOnClick(binding.rowSettings, R.id.settingsFragment);
+        openOnClick(binding.rowSupport, R.id.supportFragment);
 
         binding.buttonLogout.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
                 .setMessage(R.string.my_logout_confirm)
                 .setNegativeButton(R.string.action_cancel, null)
                 .setPositiveButton(R.string.my_logout, (d, w) -> ((MainActivity) requireActivity()).goToLogin())
                 .show());
+    }
+
+    private void openOnClick(View row, int destination) {
+        row.setOnClickListener(v -> NavHostFragment.findNavController(this).navigate(destination));
+    }
+
+    /** 다른 화면에서 개수가 바뀌었을 수 있어 돌아올 때마다 다시 불러온다. */
+    @Override
+    public void onStart() {
+        super.onStart();
+        hallsViewModel.load();
+        memoriesViewModel.load();
     }
 
     @Override
