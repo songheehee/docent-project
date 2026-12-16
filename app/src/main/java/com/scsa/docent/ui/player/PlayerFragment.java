@@ -1,6 +1,8 @@
 package com.scsa.docent.ui.player;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.ImageButton;
 
@@ -24,6 +26,8 @@ import java.util.List;
 public class PlayerFragment extends Fragment {
     private static final long TICK_MS = 200;
 
+    /** 뷰의 postDelayed 는 뷰가 떼어진 뒤에 취소할 수 없어 따로 둔다. */
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = this::tick;
     private FragmentPlayerBinding binding;
     private PlayerViewModel viewModel;
@@ -72,7 +76,7 @@ public class PlayerFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        binding.getRoot().removeCallbacks(tick);
+        handler.removeCallbacks(tick);
         binding = null;
         super.onDestroyView();
     }
@@ -101,7 +105,7 @@ public class PlayerFragment extends Fragment {
         binding.playButton.setContentDescription(
                 getString(playing ? R.string.player_pause : R.string.player_play));
         binding.getRoot().setKeepScreenOn(playing);
-        binding.getRoot().removeCallbacks(tick);
+        handler.removeCallbacks(tick);
         if (playing) tick();
         else showTime();
     }
@@ -109,7 +113,7 @@ public class PlayerFragment extends Fragment {
     private void tick() {
         // 파형을 끄는 동안에는 손가락 위치를 그대로 둔다
         if (!binding.waveform.isSeeking()) showTime();
-        binding.getRoot().postDelayed(tick, TICK_MS);
+        handler.postDelayed(tick, TICK_MS);
     }
 
     private void showTime() {
