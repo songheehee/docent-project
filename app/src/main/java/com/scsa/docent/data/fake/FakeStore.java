@@ -426,7 +426,8 @@ public class FakeStore {
                 "hallId", e.hallId, "authorId", m.authorId,
                 "authorNickname", visitor ? m.visitorName : nicknames.get(m.authorId),
                 "visitor", visitor, "title", m.title, "durationMs", m.durationMs, "type", m.type,
-                "mine", ME.equals(m.authorId), "createdAt", m.createdAt);
+                "audioUrl", isLocked(e) ? null : "fake", "mine", ME.equals(m.authorId),
+                "createdAt", m.createdAt);
     }
 
     private List<Memory> newestFirst(List<ExhibitRow> from) {
