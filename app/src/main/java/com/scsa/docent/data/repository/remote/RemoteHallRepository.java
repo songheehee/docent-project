@@ -1,0 +1,108 @@
+package com.scsa.docent.data.repository.remote;
+
+import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
+import com.scsa.docent.data.model.HallRequests.InvitePreview;
+import com.scsa.docent.data.model.HallRequests.RoleRequest;
+import com.scsa.docent.data.model.Member;
+import com.scsa.docent.data.model.Subject;
+import com.scsa.docent.data.repository.HallRepository;
+import com.scsa.docent.data.repository.ResultCallback;
+import com.scsa.docent.network.ApiService;
+
+import java.util.List;
+
+public class RemoteHallRepository implements HallRepository {
+
+    private final ApiService api;
+
+    public RemoteHallRepository(ApiService api) {
+        this.api = api;
+    }
+
+    // ── 전시관 ──
+
+    @Override
+    public void createHall(String name, String category, byte[] coverJpeg, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.createHall(RemoteCall.text(name), RemoteCall.text(category),
+                RemoteCall.jpeg("cover", coverJpeg)), callback);
+    }
+
+    @Override
+    public void getMyHalls(ResultCallback<List<Hall>> callback) {
+        RemoteCall.enqueue(api.getMyHalls(), callback);
+    }
+
+    @Override
+    public void getHall(String hallId, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.getHall(hallId), callback);
+    }
+
+    @Override
+    public void updateHallInfo(String hallId, String name, String category, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.updateHall(hallId, new HallInfoRequest(name, category)), callback);
+    }
+
+    @Override
+    public void updateCover(String hallId, byte[] coverJpeg, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.updateCover(hallId, RemoteCall.jpeg("cover", coverJpeg)), callback);
+    }
+
+    // ── 초대 코드 ──
+
+    @Override
+    public void regenerateInviteCode(String hallId, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.regenerateInviteCode(hallId), callback);
+    }
+
+    @Override
+    public void findInvite(String code, ResultCallback<InvitePreview> callback) {
+        RemoteCall.enqueue(api.findInvite(code.trim()), callback);
+    }
+
+    @Override
+    public void joinHall(String code, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.joinHall(code.trim()), callback);
+    }
+
+    // ── 구성원 ──
+
+    @Override
+    public void getMembers(String hallId, ResultCallback<List<Member>> callback) {
+        RemoteCall.enqueue(api.getMembers(hallId), callback);
+    }
+
+    @Override
+    public void setRole(String hallId, String userId, String role, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.setRole(hallId, userId, new RoleRequest(role)), callback);
+    }
+
+    @Override
+    public void removeMember(String hallId, String userId, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.removeMember(hallId, userId), callback);
+    }
+
+    @Override
+    public void leaveHall(String hallId, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.leaveHall(hallId), callback);
+    }
+
+    // ── 주인공 ──
+
+    @Override
+    public void getSubjects(String hallId, ResultCallback<List<Subject>> callback) {
+        RemoteCall.enqueue(api.getSubjects(hallId), callback);
+    }
+
+    @Override
+    public void addSubject(String hallId, String name, String periodStart, String periodEnd,
+                           byte[] photoJpeg, ResultCallback<Subject> callback) {
+        RemoteCall.enqueue(api.addSubject(hallId, RemoteCall.text(name), RemoteCall.text(periodStart),
+                RemoteCall.text(periodEnd), RemoteCall.jpeg("photo", photoJpeg)), callback);
+    }
+
+    @Override
+    public void deleteSubject(String subjectId, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.deleteSubject(subjectId), callback);
+    }
+}

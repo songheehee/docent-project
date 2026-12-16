@@ -2,7 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- remuse-backend 서버 통신 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- NFC(⑤), 녹음(⑥), 액자 촬영(④) 권한은 해당 단계에서 추가 -->
+
+    <!-- usesCleartextTraffic: PC 서버(http://10.10.0.162:8888)는 https 가 아니라서 필요 -->
     <application
+        android:name=".App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -10,7 +16,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Docent_Project">
+        android:theme="@style/Theme.Docent_Project"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

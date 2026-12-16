@@ -1,0 +1,52 @@
+package com.scsa.docent.data.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** 전시품 관련 요청/응답 */
+public final class ExhibitRequests {
+
+    private ExhibitRequests() {
+    }
+
+    /**
+     * 전시품 등록·수정에 쓰는 값 (등록은 사진과 함께 multipart 로 보낸다).
+     * openDate 가 있으면 타임캡슐, recipientId 가 있으면 그 사람에게만 잠긴다.
+     */
+    public static class ExhibitForm {
+        public String title;
+        public String description;
+        public String kind = Exhibit.KIND_PHOTO;
+        public boolean privateExhibit;
+        public String openDate;       // "yyyy-MM-dd" 또는 null
+        public String recipientId;    // 또는 null
+        public List<String> subjectUserIds = new ArrayList<>();  // 주인공 중 구성원
+        public List<String> subjectIds = new ArrayList<>();      // 주인공 중 subjects
+    }
+
+    /**
+     * NFC 태그로 들어왔을 때 어느 화면을 열지 (서버 EntryResponse).
+     *   MEMBER  → 전시품 화면 (locked 면 타임캡슐 잠금 화면)
+     *   VISITOR → 추억 남기기(방문자) 화면. 제목만 내려온다
+     */
+    public static class ExhibitEntry {
+        public static final String MODE_MEMBER = "MEMBER";
+        public static final String MODE_VISITOR = "VISITOR";
+
+        private String mode;
+        private String hallId;
+        private String exhibitId;
+        private String title;
+        private boolean locked;
+
+        public String getMode() { return mode; }
+        public String getHallId() { return hallId; }
+        public String getExhibitId() { return exhibitId; }
+        public String getTitle() { return title; }
+        public boolean isLocked() { return locked; }
+
+        public boolean isMember() {
+            return MODE_MEMBER.equals(mode);
+        }
+    }
+}

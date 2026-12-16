@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">Docent_Project</string>
+    <string name="app_name">리뮤즈</string>
+    <string name="app_catchphrase">모든 사진에는 들려줄 이야기가 있다</string>
 </resources>
