@@ -37,7 +37,10 @@ public final class TagNavigation {
     public static void openEntry(NavController nav, ExhibitEntry entry) {
         int destination = !entry.isMember() ? R.id.visitorFragment
                 : entry.isLocked() ? R.id.capsuleFragment : R.id.exhibitFragment;
-        nav.navigate(destination, args(entry.getExhibitId()), replacing(R.id.nfcReadFragment));
+        Bundle args = args(entry.getExhibitId());
+        // 방문자는 전시품을 조회할 수 없어 여기서 받은 제목만 보여준다
+        if (!entry.isMember()) args.putString("title", entry.getTitle());
+        nav.navigate(destination, args, replacing(R.id.nfcReadFragment));
     }
 
     private static Bundle args(String exhibitId) {

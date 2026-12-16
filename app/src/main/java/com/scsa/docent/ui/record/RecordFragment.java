@@ -1,13 +1,8 @@
 package com.scsa.docent.ui.record;
 
-import android.Manifest;
 import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
@@ -31,8 +26,8 @@ import com.scsa.docent.ui.common.MeViewModel;
 
 /** 16. 추억 남기기 (구성원). 직접 녹음하거나 오디오 파일을 가져온다. */
 public class RecordFragment extends Fragment {
-    private final ActivityResultLauncher<String> permission = registerForActivityResult(
-            new ActivityResultContracts.RequestPermission(), this::onPermission);
+    private final MicPermission mic = new MicPermission(this, () -> viewModel().start(),
+            () -> viewModel().showError(R.string.record_need_permission));
     private final ActivityResultLauncher<String> filePicker = registerForActivityResult(
             new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null) viewModel().importFile(uri);
@@ -122,34 +117,8 @@ public class RecordFragment extends Fragment {
         switch (viewModel.recorder.getState().getValue()) {
             case RECORDING -> viewModel.recorder.pause();
             case PAUSED -> viewModel.recorder.resume();
-            case IDLE -> {
-                boolean granted = ContextCompat.checkSelfPermission(requireContext(),
-                        Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
-                if (granted) viewModel.start();
-                else permission.launch(Manifest.permission.RECORD_AUDIO);
-            }
+            case IDLE -> mic.request();
         }
-    }
-
-    private void onPermission(boolean granted) {
-        if (granted) {
-            viewModel().start();
-        } else if (shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) {
-            viewModel().showError(R.string.record_need_permission);
-        } else {
-            // 다시 묻지 않도록 거절한 상태라 설정에서만 켤 수 있다
-            new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.record_need_permission)
-                    .setMessage(R.string.record_permission_settings)
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.record_open_settings, (dialog, which) -> openSettings())
-                    .show();
-        }
-    }
-
-    private void openSettings() {
-        Uri app = Uri.fromParts("package", requireContext().getPackageName(), null);
-        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app));
     }
 
     private void pickFile() {

@@ -182,6 +182,20 @@
     <string name="confirm_redo">다시</string>
     <string name="confirm_save">등록하기</string>
     <string name="confirm_saved">추억을 남겼어요.</string>
+    <string name="visitor_frame">이 액자의 이름은</string>
+    <string name="visitor_body">이 사진에 얽힌 당신의 기억을 목소리로 남겨주세요.</string>
+    <string name="visitor_name">어떻게 불러드릴까요?</string>
+    <string name="visitor_name_hint">예) 이모, 대학 동기 수진</string>
+    <string name="visitor_need_name">어떻게 불러드릴지 먼저 적어 주세요.</string>
+    <string name="visitor_send">녹음을 마치고 전달하기</string>
+    <string name="visitor_hint_recording">한 번 더 누르면 녹음을 마치고 보내요</string>
+    <string name="visitor_hint_paused">녹음이 멈췄어요 · 누르면 여기까지 보내요</string>
+    <string name="visitor_hint_sending">추억을 전달하는 중이에요</string>
+    <string name="visitor_hint_unsent">아직 전달하지 못했어요 · 누르면 다시 보내요</string>
+    <string name="visitor_notice">남긴 추억은 이 전시관의 구성원에게만 전달돼요. 사진과 다른 추억은 구성원만 볼 수 있어요.</string>
+    <string name="visitor_done_title">추억이 전달되었어요</string>
+    <string name="visitor_done_body">소중한 기억을 남겨주셔서 고마워요.\n이 추억은 구성원만 들을 수 있어요.</string>
+    <string name="visitor_home">처음으로</string>
     <string name="player_failed">이 추억을 재생하지 못했어요.</string>
     <string name="app_catchphrase">모든 사진에는 들려줄 이야기가 있다</string>
 
