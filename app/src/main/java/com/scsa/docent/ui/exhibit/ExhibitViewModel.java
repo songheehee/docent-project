@@ -1,0 +1,78 @@
+package com.scsa.docent.ui.exhibit;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import com.scsa.docent.data.model.Exhibit;
+import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.data.model.Memory;
+import com.scsa.docent.data.repository.ResultCallback;
+import com.scsa.docent.di.ServiceLocator;
+import com.scsa.docent.ui.common.LiveDataCallback;
+
+import java.util.List;
+
+public class ExhibitViewModel extends ViewModel {
+    private final MutableLiveData<Exhibit> exhibit = new MutableLiveData<>();
+    private final MutableLiveData<List<Memory>> memories = new MutableLiveData<>();
+    private final MutableLiveData<Hall> hall = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> deleted = new MutableLiveData<>();
+    private final MutableLiveData<String> error = new MutableLiveData<>();
+
+    LiveData<Exhibit> getExhibit() {
+        return exhibit;
+    }
+
+    LiveData<List<Memory>> getMemories() {
+        return memories;
+    }
+
+    LiveData<Boolean> getDeleted() {
+        return deleted;
+    }
+
+    LiveData<String> getError() {
+        return error;
+    }
+
+    void load(String exhibitId) {
+        ServiceLocator.exhibitRepository().getExhibit(exhibitId, new ResultCallback<>() {
+            @Override
+            public void onSuccess(Exhibit data) {
+                exhibit.setValue(data);
+                ServiceLocator.memoryRepository().getMemories(
+                        exhibitId, new LiveDataCallback<>(memories, error));
+                ServiceLocator.hallRepository().getHall(
+                        data.getHallId(), new LiveDataCallback<>(hall, error));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                error.setValue(e.getMessage());
+            }
+        });
+    }
+
+    /** 삭제 메뉴를 보여줄지. 실제 권한은 서버가 다시 검사한다. */
+    boolean canDelete() {
+        return exhibit.getValue() != null && (exhibit.getValue().isMine()
+                || (hall.getValue() != null && hall.getValue().isAdmin()));
+    }
+
+    void delete() {
+        if (exhibit.getValue() == null) return;
+        ServiceLocator.exhibitRepository().deleteExhibit(
+                exhibit.getValue().getId(), new ResultCallback<>() {
+            @Override
+            public void onSuccess(Void data) {
+                deleted.setValue(true);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                error.setValue(e.getMessage());
+            }
+        });
+    }
+}

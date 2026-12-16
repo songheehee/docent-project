@@ -9,7 +9,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy;
 import com.scsa.docent.R;
-import com.scsa.docent.network.ApiClient;
+import com.scsa.docent.ui.common.Photos;
 
 import java.io.ByteArrayOutputStream;
 import java.util.concurrent.ExecutorService;
@@ -37,7 +37,7 @@ public final class ImageUtil {
             return;
         }
         Glide.with(view)
-                .load(ApiClient.imageUrl(photoUrl))
+                .load(Photos.source(photoUrl))
                 .circleCrop()
                 .placeholder(R.drawable.bg_avatar)
                 .error(R.drawable.bg_avatar)

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/subject_add_hint"
+        android:textAppearance="@style/Text.Remuse.Sub" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:labelFor="@id/nameInput"
+                android:text="@string/subject_name"
+                android:textAppearance="@style/Text.Remuse.Label" />
+
+    <EditText
+        android:id="@+id/nameInput"
+        style="@style/Widget.Remuse.Input"
+        android:inputType="text"
+        android:maxLength="20" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp"
+        android:text="@string/subject_period"
+        android:textAppearance="@style/Text.Remuse.Label" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp">
+
+        <TextView
+            android:id="@+id/startButton"
+            style="@style/Widget.Remuse.Chip"
+            android:layout_width="0dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/subject_start" />
+
+        <TextView
+            android:id="@+id/endButton"
+            style="@style/Widget.Remuse.Chip"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/subject_end" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/errorText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:paddingTop="8dp"
+        android:textAppearance="@style/Text.Remuse.Sub"
+        android:textColor="@color/daechu" />
+</LinearLayout>

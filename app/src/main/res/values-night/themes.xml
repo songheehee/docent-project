@@ -1,4 +1,0 @@
-<resources>
-    <!-- 다크 모드는 지원하지 않는다: 밤에도 낮과 같은 한지 테마 -->
-    <style name="Theme.Docent_Project" parent="Base.Theme.Docent_Project" />
-</resources>

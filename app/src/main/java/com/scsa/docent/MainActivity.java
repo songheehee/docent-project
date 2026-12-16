@@ -1,39 +1,60 @@
 package com.scsa.docent;
 
+import android.content.Intent;
+import android.nfc.NfcAdapter;
+import android.nfc.Tag;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.scsa.docent.databinding.ActivityMainBinding;
 import com.scsa.docent.di.ServiceLocator;
+import com.scsa.docent.nfc.NfcTags;
+import com.scsa.docent.nfc.TagNavigation;
 import com.scsa.docent.ui.common.MeViewModel;
 
-import java.util.Set;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
 
-/**
- * 단일 Activity. 화면 이동은 Navigation Component(nav_graph.xml)가 맡는다.
- * NFC 태그 수신은 ⑤ 단계에서 여기에 추가한다.
- */
 public class MainActivity extends AppCompatActivity {
+    private static final List<Integer> TAB_SCREENS =
+            Arrays.asList(R.id.homeFragment, R.id.galleryFragment, R.id.myFragment);
 
-    /** 하단 탭이 보이는 화면 */
-    private static final Set<Integer> TAB_DESTINATIONS =
-            Set.of(R.id.homeFragment, R.id.galleryFragment, R.id.myFragment);
+    /** 태그를 대면 바로 전시품으로 이동하는 화면. 입력이나 녹음 중에는 이동하지 않는다. */
+    private static final List<Integer> TAG_OPENS_FROM = Arrays.asList(
+            R.id.splashFragment, R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
+            R.id.hallFragment, R.id.exhibitFragment, R.id.capsuleFragment);
+
+    /** 어두운 배경이나 사진이 상태바 뒤까지 이어지는 화면. 여백은 화면이 직접 정한다. */
+    private static final List<Integer> NIGHT_SCREENS =
+            Arrays.asList(R.id.exhibitFragment, R.id.playerFragment);
+
     /** 로그인 없이 보는 화면 */
-    private static final Set<Integer> AUTH_DESTINATIONS =
-            Set.of(R.id.splashFragment, R.id.loginFragment, R.id.signupFragment);
+    private static final List<Integer> AUTH_SCREENS =
+            Arrays.asList(R.id.splashFragment, R.id.loginFragment, R.id.signupFragment);
+    private static final String PENDING_EXHIBIT = "pendingExhibit";
 
     private ActivityMainBinding binding;
-    private NavController navController;
+    /** 로그인하기 전에 읽은 태그의 전시품. 로그인해서 홈에 오면 이어서 연다. */
+    private String pendingExhibitId;
+    private boolean night;
+    private NavController nav;
+    private NfcAdapter nfcAdapter;
+    private volatile Consumer<Tag> tagHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,37 +64,129 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
+            applyInsets(insets);
+            return night ? insets : WindowInsetsCompat.CONSUMED;
         });
 
-        NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host);
-        navController = navHost.getNavController();
-        NavigationUI.setupWithNavController(binding.bottomNav, navController);
-
-        navController.addOnDestinationChangedListener((controller, destination, args) -> {
-            int visibility = TAB_DESTINATIONS.contains(destination.getId()) ? View.VISIBLE : View.GONE;
-            binding.bottomNav.setVisibility(visibility);
-            binding.bottomNavDivider.setVisibility(visibility);
-        });
-
-        // 로그인이 만료되면(서버 401) 로그인 화면으로. 이미 로그인·가입 화면이면 그대로 둔다
-        App.getInstance().getSessionExpired().observe(this, expired -> {
-            if (!Boolean.TRUE.equals(expired)) return;
-            App.getInstance().clearSessionExpired();
-            new ViewModelProvider(this).get(MeViewModel.class).clear();
-            if (navController.getCurrentDestination() != null
-                    && !AUTH_DESTINATIONS.contains(navController.getCurrentDestination().getId())) {
-                navController.navigate(R.id.action_global_login);
+        NavHostFragment host = binding.navHost.getFragment();
+        nav = host.getNavController();
+        NavigationUI.setupWithNavController(binding.bottomNav, nav);
+        nav.addOnDestinationChangedListener((controller, destination, args) -> {
+            boolean isTab = TAB_SCREENS.contains(destination.getId());
+            binding.bottomNav.setVisibility(isTab ? View.VISIBLE : View.GONE);
+            night = NIGHT_SCREENS.contains(destination.getId());
+            WindowInsetsControllerCompat bars =
+                    WindowCompat.getInsetsController(getWindow(), binding.main);
+            bars.setAppearanceLightStatusBars(!night);
+            bars.setAppearanceLightNavigationBars(!night);
+            ViewCompat.requestApplyInsets(binding.main);
+            if (destination.getId() == R.id.homeFragment && pendingExhibitId != null) {
+                String exhibitId = pendingExhibitId;
+                pendingExhibitId = null;
+                // 홈으로 옮기는 중이라 끝난 다음에 연다
+                binding.main.post(() -> openTag(exhibitId));
             }
         });
+        App.getInstance().getSessionExpired().observe(this, expired -> {
+            if (Boolean.TRUE.equals(expired)) onSessionExpired();
+        });
+
+        nfcAdapter = NfcAdapter.getDefaultAdapter(this);
+        if (savedInstanceState == null) openTagFrom(getIntent());
+        else pendingExhibitId = savedInstanceState.getString(PENDING_EXHIBIT);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(PENDING_EXHIBIT, pendingExhibitId);
     }
 
     /** 로그아웃하거나 로그인이 만료되었을 때: 모든 화면을 지우고 로그인 화면으로 */
     public void goToLogin() {
         ServiceLocator.authRepository().logout();
         new ViewModelProvider(this).get(MeViewModel.class).clear();
-        navController.navigate(R.id.action_global_login);
+        nav.navigate(R.id.action_global_login);
+    }
+
+    /** 서버가 로그인 만료(401)를 알렸을 때. 이미 로그인·가입 화면이면 그대로 둔다. */
+    private void onSessionExpired() {
+        App.getInstance().clearSessionExpired();
+        NavBackStackEntry entry = nav.getCurrentBackStackEntry();
+        if (entry == null || AUTH_SCREENS.contains(entry.getDestination().getId())) return;
+        // 태그를 확인하던 중이었으면 다시 로그인한 뒤 이어서 연다
+        if (entry.getDestination().getId() == R.id.nfcReadFragment && entry.getArguments() != null) {
+            pendingExhibitId = entry.getArguments().getString("exhibitId");
+        }
+        goToLogin();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        openTagFrom(intent);
+    }
+
+    /** 앱이 켜져 있는 동안에는 다른 앱 대신 리뮤즈가 태그를 직접 읽는다. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (nfcAdapter == null) return;
+        nfcAdapter.enableReaderMode(this, this::onTag,
+                NfcAdapter.FLAG_READER_NFC_A | NfcAdapter.FLAG_READER_NFC_B
+                        | NfcAdapter.FLAG_READER_NFC_F | NfcAdapter.FLAG_READER_NFC_V, null);
+    }
+
+    @Override
+    protected void onPause() {
+        if (nfcAdapter != null) nfcAdapter.disableReaderMode(this);
+        super.onPause();
+    }
+
+    /** 태그를 직접 다루는 화면이 등록한다. handler 는 NFC 스레드에서 불린다. */
+    public void setTagHandler(@Nullable Consumer<Tag> handler) {
+        tagHandler = handler;
+    }
+
+    private void onTag(Tag tag) {
+        Consumer<Tag> handler = tagHandler;
+        if (handler != null) {
+            handler.accept(tag);
+            return;
+        }
+        String exhibitId = NfcTags.readExhibitId(tag);
+        if (exhibitId != null) runOnUiThread(() -> openTag(exhibitId));
+    }
+
+    private void openTagFrom(Intent intent) {
+        String exhibitId = NfcTags.readExhibitId(intent);
+        if (exhibitId != null) openTag(exhibitId);
+    }
+
+    private void openTag(String exhibitId) {
+        if (!ServiceLocator.authRepository().isLoggedIn()) {
+            pendingExhibitId = exhibitId;
+            return;
+        }
+        NavDestination current = nav.getCurrentDestination();
+        if (current != null && TAG_OPENS_FROM.contains(current.getId())) {
+            TagNavigation.open(nav, exhibitId);
+        }
+    }
+
+    /** 아래 여백은 탭바가 보이면 탭바가, 아니면 화면 전체가 갖는다. */
+    private void applyInsets(WindowInsetsCompat insets) {
+        if (night) {
+            binding.main.setPadding(0, 0, 0, 0);
+            return;
+        }
+        Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                | WindowInsetsCompat.Type.displayCutout());
+        int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+        boolean tabs = binding.bottomNav.getVisibility() == View.VISIBLE;
+        binding.bottomNav.setPadding(0, 0, 0, tabs ? bars.bottom : 0);
+        binding.main.setPadding(bars.left, bars.top, bars.right,
+                tabs ? 0 : Math.max(bars.bottom, ime));
     }
 }

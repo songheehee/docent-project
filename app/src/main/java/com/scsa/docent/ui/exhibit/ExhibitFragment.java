@@ -1,0 +1,261 @@
+package com.scsa.docent.ui.exhibit;
+
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.PopupMenu;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.scsa.docent.R;
+import com.scsa.docent.data.model.Exhibit;
+import com.scsa.docent.data.model.Memory;
+import com.scsa.docent.databinding.FragmentExhibitBinding;
+import com.scsa.docent.databinding.ItemSubjectBinding;
+import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.Photos;
+import com.scsa.docent.ui.common.Screens;
+
+import java.time.LocalDate;
+import java.util.List;
+
+/** 13. 전시품 · 추억 고르기. 사진 위에 끌어올리는 시트가 놓인다. */
+public class ExhibitFragment extends Fragment {
+    private FragmentExhibitBinding binding;
+    private ExhibitViewModel viewModel;
+    private NavController nav;
+    private BottomSheetBehavior<View> sheet;
+    private MemoryAdapter adapter;
+    private String exhibitId;
+    private Insets bars = Insets.NONE;
+
+    /** 시트가 펼쳐져 있으면 뒤로 가기로 먼저 접는다. */
+    private final OnBackPressedCallback collapseOnBack = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            sheet.setState(BottomSheetBehavior.STATE_COLLAPSED);
+        }
+    };
+
+    public ExhibitFragment() {
+        super(R.layout.fragment_exhibit);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        binding = FragmentExhibitBinding.bind(view);
+        viewModel = new ViewModelProvider(this).get(ExhibitViewModel.class);
+        nav = NavHostFragment.findNavController(this);
+        exhibitId = requireArguments().getString("exhibitId");
+
+        adapter = new MemoryAdapter(this::openPlayer);
+        binding.memoryList.setAdapter(adapter);
+        binding.backButton.setOnClickListener(v -> nav.popBackStack());
+        binding.moreButton.setOnClickListener(v -> showMenu());
+        binding.recordButton.setOnClickListener(v -> open(R.id.recordFragment));
+        setUpSheet();
+
+        viewModel.getExhibit().observe(getViewLifecycleOwner(), this::showExhibit);
+        viewModel.getMemories().observe(getViewLifecycleOwner(), this::showMemories);
+        viewModel.getDeleted().observe(getViewLifecycleOwner(), done -> nav.popBackStack());
+        viewModel.getError().observe(getViewLifecycleOwner(), message ->
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show());
+    }
+
+    /** 추억을 남기고 돌아왔을 수 있어 다시 불러온다. */
+    @Override
+    public void onStart() {
+        super.onStart();
+        viewModel.load(exhibitId);
+    }
+
+    @Override
+    public void onDestroyView() {
+        binding = null;
+        super.onDestroyView();
+    }
+
+    // ---- 시트 ----
+
+    private void setUpSheet() {
+        sheet = BottomSheetBehavior.from(binding.sheet);
+        sheet.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
+            public void onStateChanged(@NonNull View view, int state) {
+                if (binding == null) return;
+                boolean expanded = state == BottomSheetBehavior.STATE_EXPANDED;
+                collapseOnBack.setEnabled(expanded);
+                binding.handle.setContentDescription(getString(
+                        expanded ? R.string.exhibit_collapse : R.string.exhibit_expand));
+                if (state == BottomSheetBehavior.STATE_COLLAPSED) binding.scroll.scrollTo(0, 0);
+            }
+
+            @Override
+            public void onSlide(@NonNull View view, float offset) {
+                if (binding != null) followSheet(offset);
+            }
+        });
+        binding.header.setOnClickListener(v -> toggleSheet());
+        binding.handle.setOnClickListener(v -> toggleSheet());
+        requireActivity().getOnBackPressedDispatcher()
+                .addCallback(getViewLifecycleOwner(), collapseOnBack);
+
+        Screens.onBars(binding.getRoot(), insets -> {
+            if (binding == null) return;
+            bars = insets;
+            binding.topBar.setPadding(binding.topBar.getPaddingLeft(), bars.top + dp(8),
+                    binding.topBar.getPaddingRight(), 0);
+            binding.footer.setPadding(binding.footer.getPaddingLeft(),
+                    binding.footer.getPaddingTop(), binding.footer.getPaddingRight(), bars.bottom);
+        });
+        View.OnLayoutChangeListener relayout = (v, l, t, r, b, ol, ot, or, ob) -> {
+            if (b - t != ob - ot) v.post(this::sizeSheet);
+        };
+        binding.getRoot().addOnLayoutChangeListener(relayout);
+        binding.header.addOnLayoutChangeListener(relayout);
+        binding.footer.addOnLayoutChangeListener(relayout);
+    }
+
+    private void toggleSheet() {
+        sheet.setState(sheet.getState() == BottomSheetBehavior.STATE_EXPANDED
+                ? BottomSheetBehavior.STATE_COLLAPSED : BottomSheetBehavior.STATE_EXPANDED);
+    }
+
+    /** 접으면 제목과 주인공까지만, 펼치면 위쪽 버튼 바로 아래까지 올라온다. */
+    private void sizeSheet() {
+        if (binding == null) return;
+        int height = binding.getRoot().getHeight();
+        int expanded = height - bars.top - dp(60);
+        int peek = Math.min(expanded, binding.header.getHeight() + binding.footer.getHeight());
+        setHeight(binding.sheet, expanded);
+        // 시트의 둥근 모서리 뒤까지 사진이 이어지게 조금 겹친다
+        setHeight(binding.photoImage, height - peek + dp(30));
+        sheet.setPeekHeight(peek);
+        binding.scrollContent.setPadding(binding.scrollContent.getPaddingLeft(),
+                binding.scrollContent.getPaddingTop(), binding.scrollContent.getPaddingRight(),
+                binding.footer.getHeight() + binding.peekText.getHeight());
+        binding.sheet.post(() -> {
+            if (binding == null) return;
+            followSheet(sheet.getState() == BottomSheetBehavior.STATE_EXPANDED ? 1 : 0);
+            binding.pills.setVisibility(View.VISIBLE);
+        });
+    }
+
+    /** @param offset 접힘 0, 펼침 1 */
+    private void followSheet(float offset) {
+        float open = Math.max(0, Math.min(1, offset));
+        binding.dim.setAlpha(open * 0.45f);
+        binding.pills.setY(binding.sheet.getTop() - dp(44));
+        binding.pills.setAlpha(1 - open);
+        // 안내 문구는 사라지고 그 자리까지 본문이 올라온다
+        binding.peekText.setAlpha(1 - open);
+        binding.scroll.setTranslationY(-open * binding.peekText.getHeight());
+    }
+
+    private static void setHeight(View view, int height) {
+        ViewGroup.LayoutParams params = view.getLayoutParams();
+        if (params.height == height) return;
+        params.height = height;
+        view.setLayoutParams(params);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    // ---- 내용 ----
+
+    private void showExhibit(Exhibit e) {
+        Photos.show(binding.photoImage, e.getPhotoUrl(), R.drawable.ic_picture);
+        binding.titleText.setText(e.getTitle());
+        binding.kindText.setText(Exhibit.KIND_FRAME.equals(e.getKind())
+                ? R.string.register_kind_frame : R.string.register_kind_photo);
+        binding.datePill.setText(Formats.longDate(e.getCreatedAt()));
+        binding.descriptionText.setText(e.getDescription());
+        binding.descriptionText.setVisibility(
+                e.getDescription() == null || e.getDescription().isEmpty() ? View.GONE : View.VISIBLE);
+        binding.moreButton.setVisibility(View.VISIBLE);
+        showSubjects(e);
+    }
+
+    private void showMemories(List<Memory> memories) {
+        int count = memories.size();
+        binding.countPill.setText(getString(R.string.exhibit_memory_count, count));
+        binding.peekText.setText(count == 0 ? getString(R.string.exhibit_peek_empty)
+                : getString(R.string.exhibit_peek, count));
+        binding.storiesHint.setText(count == 0
+                ? R.string.exhibit_stories_empty : R.string.exhibit_stories_hint);
+        adapter.submit(memories);
+    }
+
+    private void showSubjects(Exhibit e) {
+        binding.subjects.removeAllViews();
+        binding.subjects.setVisibility(e.getSubjects().isEmpty() ? View.GONE : View.VISIBLE);
+        int years = 0;
+        for (Exhibit.SubjectRef s : e.getSubjects()) {
+            ItemSubjectBinding item = ItemSubjectBinding.inflate(
+                    getLayoutInflater(), binding.subjects, true);
+            item.initialText.setText(Formats.initial(s.getName()));
+            item.nameText.setText(s.getName());
+            if (years == 0 && s.getPeriodStart() != null) {
+                years = Formats.years(s.getPeriodStart(), s.getPeriodEnd(), LocalDate.now());
+            }
+        }
+        // 떠나보낸 분이라는 표시 없이 함께한 기간만 조용히 보여준다
+        if (years > 0) {
+            TextView text = new TextView(requireContext());
+            text.setTextAppearance(R.style.Text_Remuse_Sub);
+            text.setTextColor(ContextCompat.getColor(requireContext(), R.color.night_sub));
+            text.setText(getString(R.string.exhibit_years, years));
+            text.setGravity(Gravity.CENTER_VERTICAL);
+            binding.subjects.addView(text, ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+        }
+    }
+
+    private void showMenu() {
+        PopupMenu menu = new PopupMenu(requireContext(), binding.moreButton);
+        menu.inflate(R.menu.menu_exhibit);
+        menu.getMenu().findItem(R.id.delete).setVisible(viewModel.canDelete());
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment);
+            else confirmDelete();
+            return true;
+        });
+        menu.show();
+    }
+
+    private void confirmDelete() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.exhibit_delete_title)
+                .setMessage(getString(R.string.exhibit_delete_body, binding.titleText.getText()))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (dialog, which) -> viewModel.delete())
+                .show();
+    }
+
+    private void openPlayer(Memory memory) {
+        Bundle args = new Bundle();
+        args.putString("exhibitId", exhibitId);
+        args.putString("memoryId", memory.getId());
+        nav.navigate(R.id.playerFragment, args);
+    }
+
+    private void open(int destination) {
+        Bundle args = new Bundle();
+        args.putString("exhibitId", exhibitId);
+        nav.navigate(destination, args);
+    }
+}

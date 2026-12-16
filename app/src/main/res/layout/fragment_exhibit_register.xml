@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="10dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_min"
+        android:layout_marginHorizontal="12dp">
+
+        <ImageButton
+            android:id="@+id/closeButton"
+            style="@style/Widget.Remuse.IconButton"
+            android:contentDescription="@string/close"
+            android:src="@drawable/ic_close" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/title_exhibit_register"
+            android:textAppearance="@style/Text.Remuse.Bar" />
+    </FrameLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingVertical="11dp">
+
+            <FrameLayout
+                android:id="@+id/photoBox"
+                android:layout_width="match_parent"
+                android:layout_height="104dp"
+                android:background="@drawable/bg_photo"
+                android:clipToOutline="true">
+
+                <ImageView
+                    android:id="@+id/photoImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/register_photo_desc"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/photoProgress"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/photoButtons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center">
+
+                    <TextView
+                        android:id="@+id/galleryButton"
+                        style="@style/Widget.Remuse.Chip"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/register_gallery"
+                        app:drawableStartCompat="@drawable/ic_gallery_small" />
+
+                    <TextView
+                        android:id="@+id/cameraButton"
+                        style="@style/Widget.Remuse.Chip"
+                        android:text="@string/register_camera"
+                        app:drawableStartCompat="@drawable/ic_camera_small" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:background="@drawable/bg_tag"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/kindPhoto"
+                    style="@style/Widget.Remuse.Seg"
+                    android:text="@string/register_kind_photo" />
+
+                <TextView
+                    android:id="@+id/kindFrame"
+                    style="@style/Widget.Remuse.Seg"
+                    android:text="@string/register_kind_frame" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:labelFor="@id/titleInput"
+                android:text="@string/register_title"
+                android:textAppearance="@style/Text.Remuse.Label" />
+
+            <EditText
+                android:id="@+id/titleInput"
+                style="@style/Widget.Remuse.Input"
+                android:hint="@string/register_title_hint"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:maxLength="50" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:labelFor="@id/descriptionInput"
+                android:text="@string/register_description"
+                android:textAppearance="@style/Text.Remuse.Label" />
+
+            <EditText
+                android:id="@+id/descriptionInput"
+                style="@style/Widget.Remuse.Input"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:hint="@string/register_description_hint"
+                android:inputType="textMultiLine"
+                android:maxLength="1000"
+                android:minHeight="64dp"
+                android:paddingVertical="10dp" />
+
+            <LinearLayout
+                android:id="@+id/subjectsRow"
+                style="@style/Widget.Remuse.Row">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_subjects"
+                    android:textAppearance="@style/Text.Remuse.Label" />
+
+                <TextView
+                    android:id="@+id/subjectsText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/Text.Remuse.Sub"
+                    tools:text="엄마, 아빠" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.Remuse.Row">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/hall_private"
+                            android:textAppearance="@style/Text.Remuse.Label" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/register_private_hint"
+                            android:textAppearance="@style/Text.Remuse.Caption" />
+                    </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/privateSwitch"
+                    style="@style/Widget.Remuse.Switch"
+                    android:contentDescription="@string/hall_private" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.Remuse.Row"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/title_capsule"
+                            android:textAppearance="@style/Text.Remuse.Label" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/register_capsule_hint"
+                            android:textAppearance="@style/Text.Remuse.Caption" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/capsuleSwitch"
+                        style="@style/Widget.Remuse.Switch"
+                        android:contentDescription="@string/title_capsule" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/capsuleOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="4dp">
+
+                    <TextView
+                        android:id="@+id/openDateButton"
+                        style="@style/Widget.Remuse.Chip"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        app:drawableStartCompat="@drawable/ic_calendar_small"
+                        tools:text="2046.03.02" />
+
+                    <TextView
+                        android:id="@+id/recipientButton"
+                        style="@style/Widget.Remuse.Chip"
+                        android:layout_width="0dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        tools:text="받는 사람 · 송희" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <TextView
+        android:id="@+id/errorText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingVertical="6dp"
+        android:textAppearance="@style/Text.Remuse.Sub"
+        android:textColor="@color/daechu"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/nextButton"
+        style="@style/Widget.Remuse.Button"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/register_next" />
+</LinearLayout>

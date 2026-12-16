@@ -1,0 +1,112 @@
+package com.scsa.docent.data.fake;
+
+import static org.junit.Assert.*;
+
+import com.scsa.docent.data.model.Exhibit;
+import com.scsa.docent.data.model.ExhibitRequests.ExhibitEntry;
+import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
+import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.data.model.Memory;
+import com.scsa.docent.data.model.Subject;
+
+import org.junit.Test;
+
+import java.time.LocalDate;
+
+/** 예시 데이터 저장소가 기획서의 권한 정책대로 동작하는지 확인한다. */
+public class FakeStoreTest {
+    private final FakeStore store = new FakeStore(LocalDate.of(2026, 12, 16));
+
+    private static void assertEntry(FakeStore store, String id, boolean member, boolean locked) {
+        ExhibitEntry entry = store.getEntry(id);
+        assertEquals(id, member, entry.isMember());
+        assertEquals(id, locked, entry.isLocked());
+    }
+
+    @Test
+    public void entryFollowsAccessRules() {
+        assertEntry(store, "exhibit-summer", true, false);
+        assertEntry(store, "exhibit-first", true, false);
+        assertEntry(store, "exhibit-secret", false, false);
+        assertEntry(store, "exhibit-graduation", false, false);
+        assertEntry(store, "exhibit-letter", true, true);
+        assertEquals(7016, store.getExhibit("exhibit-letter").getDaysLeft());
+    }
+
+    @Test
+    public void capsuleOpensOnOpenDate() {
+        FakeStore later = new FakeStore(LocalDate.of(2046, 3, 2));
+        assertEntry(later, "exhibit-letter", true, false);
+        assertEquals(1, later.getMemories("exhibit-letter").size());
+    }
+
+    @Test
+    public void lockedCapsuleHidesMemoriesAndAudio() {
+        assertThrows(IllegalStateException.class, () -> store.getMemories("exhibit-letter"));
+        assertThrows(IllegalStateException.class, () -> store.getAudio("letter-mom"));
+        for (Memory m : store.getHallMemories("hall-family")) {
+            assertNotEquals("exhibit-letter", m.getExhibitId());
+        }
+    }
+
+    @Test
+    public void othersPrivateExhibitIsNotListedOrReadable() {
+        for (Exhibit e : store.getExhibits("hall-family")) {
+            assertNotEquals("exhibit-secret", e.getId());
+        }
+        assertThrows(IllegalStateException.class, () -> store.getExhibit("exhibit-secret"));
+    }
+
+    @Test
+    public void visitorCanLeaveMemoryButNotListen() {
+        store.addVisitorMemory("exhibit-graduation", null, 1000, "송희");
+        assertThrows(IllegalStateException.class, () -> store.getMemories("exhibit-graduation"));
+        store.joinHall("220815");
+        Memory m = store.getMemories("exhibit-graduation").get(0);
+        assertTrue(m.isVisitor());
+        assertEquals("송희", m.getAuthorNickname());
+    }
+
+    @Test
+    public void newExhibitAppearsInHallWithAddedSubject() {
+        Subject dog = store.addSubject("hall-family", "콩이", "2012-05-01", null, null);
+        ExhibitForm form = new ExhibitForm();
+        form.title = "산책";
+        form.openDate = "2026-12-17";
+        form.subjectIds.add(dog.getId());
+        Exhibit created = store.createExhibit("hall-family", form, null);
+        assertTrue(created.isLocked());
+        assertEquals(1, created.getDaysLeft());
+        assertEquals("콩이", created.getSubjects().get(0).getName());
+        assertEquals(5, store.getExhibits("hall-family").size());
+    }
+
+    @Test
+    public void joiningByCodeMakesMeMember() {
+        assertFalse(store.findInvite("220815").isAlreadyMember());
+        assertEquals(Hall.ROLE_MEMBER, store.joinHall("220815").getMyRole());
+        assertEntry(store, "exhibit-graduation", true, false);
+    }
+
+    @Test
+    public void lastAdminCannotLeave() {
+        assertThrows(IllegalStateException.class, () -> store.leaveHall("hall-family"));
+        store.setRole("hall-family", "user-mom", Hall.ROLE_ADMIN);
+        store.leaveHall("hall-family");
+        assertEquals(1, store.getMyHalls().size());
+    }
+
+    @Test
+    public void nicknameChangeAppliesToExistingMemories() {
+        store.updateProfile("막둥이", "송희");
+        for (Memory m : store.getMyMemories()) assertEquals("막둥이", m.getAuthorNickname());
+    }
+
+    @Test
+    public void onlyAuthorOrAdminCanDelete() {
+        assertThrows(IllegalStateException.class, () -> store.deleteMemory("grandma-mom"));
+        store.deleteMemory("grandma-me");
+        store.deleteMemory("summer-mom");
+        assertEquals(3, store.getMemories("exhibit-summer").size());
+    }
+}

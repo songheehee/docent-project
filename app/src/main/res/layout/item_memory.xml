@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:background="@drawable/bg_night_item"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp">
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_gold_ring"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        android:src="@drawable/ic_play_small"
+        app:tint="@color/gold" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/nameText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="180dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/Text.Remuse.CardTitle"
+                android:textColor="@color/night_ink"
+                android:textSize="13.5sp"
+                tools:text="이모" />
+
+            <TextView
+                android:id="@+id/visitorTag"
+                style="@style/Widget.Remuse.Tag"
+                android:layout_marginStart="6dp"
+                android:backgroundTint="@color/night_line"
+                android:text="@string/visitor"
+                android:textColor="@color/night_tag_text" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/infoText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/Text.Remuse.Caption"
+            android:textColor="@color/night_sub"
+            tools:text="집들이 날 남긴 추억 · 04.20" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/durationText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/Text.Remuse.Caption"
+        android:textColor="@color/night_sub"
+        tools:text="00:32" />
+</LinearLayout>

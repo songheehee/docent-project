@@ -3,7 +3,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/homeFragment"
-        android:icon="@drawable/ic_home"
+        android:icon="@drawable/sel_tab_home"
         android:title="@string/tab_home" />
     <item
         android:id="@+id/galleryFragment"
@@ -11,6 +11,6 @@
         android:title="@string/tab_gallery" />
     <item
         android:id="@+id/myFragment"
-        android:icon="@drawable/ic_person"
+        android:icon="@drawable/sel_tab_user"
         android:title="@string/tab_my" />
 </menu>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="6dp"
+    android:paddingTop="12dp">
+
+    <ImageView
+        android:id="@+id/photoImage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_photo"
+        android:clipToOutline="true"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        android:src="@drawable/ic_picture_small"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/hwangto" />
+
+    <TextView
+        android:id="@+id/privateTag"
+        style="@style/Widget.Remuse.Tag"
+        android:layout_margin="8dp"
+        android:backgroundTint="@color/hanji_light"
+        android:drawablePadding="4dp"
+        android:gravity="center_vertical"
+        android:text="@string/hall_private"
+        app:drawableStartCompat="@drawable/ic_lock_small"
+        app:layout_constraintStart_toStartOf="@id/photoImage"
+        app:layout_constraintTop_toTopOf="@id/photoImage" />
+
+    <LinearLayout
+        android:id="@+id/capsuleTile"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_capsule_tile"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/photoImage"
+        app:layout_constraintEnd_toEndOf="@id/photoImage"
+        app:layout_constraintStart_toStartOf="@id/photoImage"
+        app:layout_constraintTop_toTopOf="@id/photoImage">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_lock"
+            app:tint="@color/daechu" />
+
+        <TextView
+            android:id="@+id/daysLeftText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/Text.Remuse.Title"
+            android:textColor="@color/daechu"
+            android:textSize="18sp"
+            tools:text="D-7,016" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/Text.Remuse.CardTitle"
+        android:textSize="13.5sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/photoImage"
+        tools:text="우리의 여름날" />
+
+    <TextView
+        android:id="@+id/infoText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/Text.Remuse.Caption"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleText"
+        tools:text="추억 3 · 2022.08.15" />
+</androidx.constraintlayout.widget.ConstraintLayout>

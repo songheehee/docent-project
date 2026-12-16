@@ -1,78 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 3 홈. 전시관 목록은 ③·⑩ 단계에서 채운다 -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hanji"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_padding"
+    android:paddingTop="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_padding">
+        android:gravity="center_vertical">
 
         <TextView
-            style="@style/Text.Remuse.Logo"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/app_logo"
-            android:textSize="@dimen/text_subtitle" />
+            android:layout_weight="1"
+            android:text="@string/logo"
+            android:textAppearance="@style/Text.Remuse.Logo" />
 
-        <TextView
-            android:id="@+id/text_greeting"
-            style="@style/Text.Remuse.Caption"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l" />
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_avatar"
+            android:importantForAccessibility="no"
+            android:padding="9dp"
+            android:src="@drawable/ic_user_filled"
+            app:tint="@color/avatar_icon" />
+    </LinearLayout>
 
-        <TextView
-            style="@style/Text.Remuse.Display"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xs"
-            android:text="@string/home_title" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
 
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Remuse.Card"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l">
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/gap">
 
             <TextView
-                android:id="@+id/text_empty"
-                style="@style/Text.Remuse.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:id="@+id/greetingText"
+                android:minHeight="34dp"
+                android:textSize="25sp"
+                android:textAppearance="@style/Text.Remuse.Title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/home_question"
+                android:textColor="@color/muk"
+                android:textAppearance="@style/Text.Remuse.Sub" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/messageText"
                 android:gravity="center"
-                android:padding="@dimen/space_xl"
-                android:text="@string/home_empty" />
-        </com.google.android.material.card.MaterialCardView>
+                android:paddingVertical="40dp"
+                android:visibility="gone"
+                android:textAppearance="@style/Text.Remuse.Sub" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_create_hall"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
-            android:text="@string/home_create_hall" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/hallList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_hall" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_join_hall"
-            style="@style/Widget.Remuse.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:text="@string/home_join_hall" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap"
+                android:baselineAligned="false">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_nfc"
-            style="@style/Widget.Remuse.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:text="@string/home_nfc"
-            app:strokeColor="@color/ocher" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/createHallButton"
+                    style="@style/Widget.Remuse.Button.Ghost.Small"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/home_new_hall"
+                    app:icon="@drawable/ic_plus" />
 
-    </LinearLayout>
-</ScrollView>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/joinHallButton"
+                    style="@style/Widget.Remuse.Button.Ghost.Small"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/home_join" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/nfcButton"
+        style="@style/Widget.Remuse.Button"
+        android:layout_marginBottom="12dp"
+        android:text="@string/home_nfc"
+        app:icon="@drawable/ic_nfc" />
+</LinearLayout>

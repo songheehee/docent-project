@@ -10,10 +10,15 @@ android {
 
     defaultConfig {
         applicationId = "com.scsa.docent"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+
+        // 서버 없이 예시 데이터로 실행할지. 서버에 연결하려면 ~/.gradle/gradle.properties 에
+        // remuse.fake=false 를 적는다 (사람마다 다르게 쓸 수 있도록 저장소에는 올리지 않는다)
+        val fake = providers.gradleProperty("remuse.fake").getOrElse("true").toBoolean()
+        buildConfigField("boolean", "USE_FAKE", fake.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -31,8 +36,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    viewBinding {
-        enable = true
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -43,6 +49,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.fragment)
     implementation(libs.viewpager2)
+    implementation(libs.recyclerview)
 
     // MVVM
     implementation(libs.lifecycle.viewmodel)

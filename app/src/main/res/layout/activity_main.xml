@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 단일 Activity: 화면(Fragment)이 바뀌는 NavHost + 하단 탭(홈·갤러리·마이에서만 보임) -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hanji"
-    android:orientation="vertical"
-    tools:context=".MainActivity">
+    android:orientation="vertical">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host"
@@ -19,24 +15,20 @@
         app:defaultNavHost="true"
         app:navGraph="@navigation/nav_graph" />
 
-    <View
-        android:id="@+id/bottom_nav_divider"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/stroke"
-        android:background="@color/border"
-        android:visibility="gone" />
-
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/hanji_light"
+        android:background="@drawable/bg_tabbar"
         android:visibility="gone"
+        app:backgroundTint="@null"
         app:elevation="0dp"
         app:itemActiveIndicatorStyle="@null"
-        app:itemIconTint="@color/selector_bottom_nav"
-        app:itemTextColor="@color/selector_bottom_nav"
+        app:itemIconTint="@color/tab_item"
+        app:itemRippleColor="@android:color/transparent"
+        app:itemTextAppearanceActive="@style/Text.Remuse.Tab"
+        app:itemTextAppearanceInactive="@style/Text.Remuse.Tab"
+        app:itemTextColor="@color/tab_item"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_bottom_nav" />
-
 </LinearLayout>

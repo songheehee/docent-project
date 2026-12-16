@@ -1,20 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 리뮤즈 팔레트: 차분하고 따뜻한 옛 종이 박물관 -->
-    <color name="hanji">#EFE5D3</color>            <!-- 한지: 배경 -->
-    <color name="hanji_light">#F7F0E3</color>      <!-- 밝은 한지: 카드·입력칸 -->
-    <color name="border">#DCCDB4</color>           <!-- 테두리 -->
-    <color name="ink">#2E2721</color>              <!-- 먹: 본문 -->
-    <color name="ink_soft">#6B5F52</color>         <!-- 옅은 먹: 보조 글자 -->
-    <color name="jujube">#6E3B2A</color>           <!-- 대추 고동: 주 버튼 -->
-    <color name="mugwort">#6B7150</color>          <!-- 쑥색: 완료·팁 -->
-    <color name="ocher">#B0865A</color>            <!-- 황토: 아이콘·파형 -->
-    <color name="photo_placeholder">#E1D2B8</color><!-- 사진 자리 -->
-    <color name="chestnut">#2A211B</color>         <!-- 밤색: 재생 모드 배경 -->
-    <color name="gold">#D9B488</color>             <!-- 금빛: 재생 모드 강조 -->
+    <!-- 바탕과 종이 -->
+    <color name="hanji">#EFE5D3</color>
+    <color name="hanji_light">#F7F0E3</color>
+    <color name="line">#DCCDB4</color>
+    <color name="line_dash">#C6B190</color>
+    <color name="sand">#E6D8C1</color>
+    <color name="photo">#E1D2B8</color>
+    <!-- 글씨 -->
+    <color name="muk">#2E2721</color>
+    <color name="muk_light">#6B5F52</color>
+    <color name="text_hint">#9A8C7C</color>
+    <color name="on_daechu">#F7EEDF</color>
+    <!-- 강조 -->
+    <color name="daechu">#6E3B2A</color>
+    <color name="daechu_light">#8C5440</color>
+    <color name="daechu_shadow">#4F2A1E</color>
+    <color name="ssuk">#6B7150</color>
+    <color name="ssuk_bg">#E3E4D2</color>
+    <color name="ssuk_text">#4E5339</color>
+    <color name="hwangto">#B0865A</color>
+    <color name="avatar_icon">#9A7A57</color>
+    <!-- 밤 (재생 모드, 전시품 시트) -->
+    <color name="night">#2A211B</color>
+    <color name="night_card">#352A22</color>
+    <color name="night_chip">#3D3128</color>
+    <color name="night_ink">#F3E8D6</color>
+    <color name="night_sub">#C9B9A2</color>
+    <color name="gold">#D9B488</color>
+    <color name="visitor_card">#EDE6D3</color>
+    <color name="avatar_text">#7A5A3A</color>
+    <color name="night_line">#45382E</color>
+    <color name="night_text">#E4D6C1</color>
+    <color name="night_tag_text">#D9C7AE</color>
+    <color name="night_photo">#3A2E25</color>
+    <color name="night_pill">#B82A211B</color>
+    <color name="gold_shadow">#9E7B52</color>
+    <color name="wave_off">#5A4A3E</color>
 
-    <color name="error">#9A3B2E</color>
+    <!-- 로그인·마이 화면에서 쓰는 이름. 값은 위 색을 그대로 따른다 -->
+    <color name="border">@color/line</color>
+    <color name="ink">@color/muk</color>
+    <color name="ink_soft">@color/muk_light</color>
     <color name="ink_disabled">#A89C8D</color>
+    <color name="jujube">@color/daechu</color>
+    <color name="mugwort">@color/ssuk</color>
+    <color name="ocher">@color/hwangto</color>
+    <color name="photo_placeholder">@color/photo</color>
+    <color name="chestnut">@color/night</color>
+    <color name="error">#9A3B2E</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/muk" />
+    <item android:color="@color/muk_light" />
+</selector>

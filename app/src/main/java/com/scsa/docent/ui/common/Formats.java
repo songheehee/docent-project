@@ -1,0 +1,52 @@
+package com.scsa.docent.ui.common;
+
+import com.scsa.docent.data.model.User;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Locale;
+
+/** 화면에 보여줄 날짜, 시간, 이름 표기. 날짜는 yyyy-MM-dd 로 받고, 뒤에 시각이 붙어 있으면 무시한다. */
+public final class Formats {
+    private Formats() {
+    }
+
+    /** 2022-08-15 → 2022.08.15 */
+    public static String date(String isoDate) {
+        return isoDate.substring(0, 10).replace('-', '.');
+    }
+
+    /** 2022-08-15 → 2022년 8월 15일 */
+    public static String longDate(String isoDate) {
+        LocalDate d = LocalDate.parse(isoDate.substring(0, 10));
+        return String.format(Locale.ROOT, "%d년 %d월 %d일",
+                d.getYear(), d.getMonthValue(), d.getDayOfMonth());
+    }
+
+    /** 2022-08-15 → 08.15 */
+    public static String monthDay(String isoDate) {
+        return date(isoDate).substring(5);
+    }
+
+    /** 84000 → 01:24 */
+    public static String duration(long millis) {
+        long seconds = millis / 1000;
+        return String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60);
+    }
+
+    /** 함께한 햇수. 마지막 날이 없으면 오늘까지 센다. */
+    public static int years(String start, String end, LocalDate today) {
+        LocalDate last = end == null ? today : LocalDate.parse(end);
+        return (int) ChronoUnit.YEARS.between(LocalDate.parse(start), last);
+    }
+
+    /** 나를 부를 이름. 이름을 정하지 않았으면 호칭을 쓴다. */
+    public static String displayName(User me) {
+        return me.getName() == null || me.getName().isEmpty() ? me.getNickname() : me.getName();
+    }
+
+    /** 이름의 첫 글자. 이모지로 시작해도 깨지지 않게 코드 포인트 단위로 자른다. */
+    public static String initial(String name) {
+        return name.isEmpty() ? "" : name.substring(0, name.offsetByCodePoints(0, 1));
+    }
+}

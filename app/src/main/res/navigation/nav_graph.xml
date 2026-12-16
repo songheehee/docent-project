@@ -82,4 +82,106 @@
         android:name="com.scsa.docent.ui.my.NicknameFragment"
         tools:layout="@layout/fragment_nickname" />
 
+
+    <!-- 4 전시관 열기 (A) -->
+    <fragment
+        android:id="@+id/createHallFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_create_hall" />
+
+    <!-- 5 초대 코드로 참여 (A) -->
+    <fragment
+        android:id="@+id/joinHallFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_join_hall" />
+
+    <!-- 6·7 전시관, 전시품·목소리 탭 (B) -->
+    <fragment
+        android:id="@+id/hallFragment"
+        android:name="com.scsa.docent.ui.hall.HallFragment"
+        android:label="@string/title_hall">
+        <argument android:name="hallId" app:argType="string" />
+    </fragment>
+
+    <!-- 8 전시관 설정 (A) -->
+    <fragment
+        android:id="@+id/hallSettingsFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_hall_settings">
+        <argument android:name="hallId" app:argType="string" />
+    </fragment>
+
+    <!-- 10 전시품 등록 (B) -->
+    <fragment
+        android:id="@+id/exhibitRegisterFragment"
+        android:name="com.scsa.docent.ui.register.ExhibitRegisterFragment"
+        android:label="@string/title_exhibit_register">
+        <argument android:name="hallId" app:argType="string" />
+    </fragment>
+
+    <!-- 11 NFC 쓰기 (B) -->
+    <fragment
+        android:id="@+id/nfcWriteFragment"
+        android:name="com.scsa.docent.ui.nfc.NfcWriteFragment"
+        android:label="@string/title_nfc_write">
+        <argument android:name="exhibitId" app:argType="string" />
+    </fragment>
+
+    <!-- 12 NFC 읽기 (B) -->
+    <fragment
+        android:id="@+id/nfcReadFragment"
+        android:name="com.scsa.docent.ui.nfc.NfcReadFragment"
+        android:label="@string/title_nfc_read">
+        <!-- 값이 있으면 태그를 이미 읽고 들어온 것 -->
+        <argument android:name="exhibitId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+
+    <!-- 13 전시품 · 추억 고르기 (B) -->
+    <fragment
+        android:id="@+id/exhibitFragment"
+        android:name="com.scsa.docent.ui.exhibit.ExhibitFragment"
+        android:label="@string/title_exhibit">
+        <argument android:name="exhibitId" app:argType="string" />
+    </fragment>
+
+    <!-- 14 재생 모드 (B) -->
+    <fragment
+        android:id="@+id/playerFragment"
+        android:name="com.scsa.docent.ui.player.PlayerFragment"
+        android:label="@string/title_player">
+        <argument android:name="exhibitId" app:argType="string" />
+        <argument android:name="memoryId" app:argType="string" />
+    </fragment>
+
+    <!-- 15 타임캡슐 잠금 (B) -->
+    <fragment
+        android:id="@+id/capsuleFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_capsule">
+        <argument android:name="exhibitId" app:argType="string" />
+    </fragment>
+
+    <!-- 16 추억 남기기, 구성원 (B) -->
+    <fragment
+        android:id="@+id/recordFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_record">
+        <argument android:name="exhibitId" app:argType="string" />
+    </fragment>
+
+    <!-- 17 추억 확인 · 등록 (B) -->
+    <fragment
+        android:id="@+id/recordConfirmFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_record_confirm">
+        <argument android:name="exhibitId" app:argType="string" />
+    </fragment>
+
+    <!-- 18 추억 남기기, 방문자 (B) -->
+    <fragment
+        android:id="@+id/visitorFragment"
+        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:label="@string/title_visitor">
+        <argument android:name="exhibitId" app:argType="string" />
+    </fragment>
 </navigation>
