@@ -1,6 +1,8 @@
 package com.scsa.docent.ui.record;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Toast;
 
@@ -27,6 +29,8 @@ import java.io.File;
 public class RecordConfirmFragment extends Fragment {
     private static final long TICK_MS = 100;
 
+    /** 뷰의 postDelayed 는 뷰가 떼어진 뒤에 취소할 수 없어 따로 둔다. */
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = this::tick;
     /** 올리는 도중에는 화면을 닫지 않는다. */
     private final OnBackPressedCallback blockBack = new OnBackPressedCallback(false) {
@@ -109,7 +113,7 @@ public class RecordConfirmFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        binding.getRoot().removeCallbacks(tick);
+        handler.removeCallbacks(tick);
         binding = null;
         super.onDestroyView();
     }
@@ -127,14 +131,14 @@ public class RecordConfirmFragment extends Fragment {
         binding.playButton.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play);
         binding.playButton.setContentDescription(
                 getString(playing ? R.string.player_pause : R.string.confirm_preview));
-        binding.getRoot().removeCallbacks(tick);
+        handler.removeCallbacks(tick);
         if (playing) tick();
         else showTime();
     }
 
     private void tick() {
         if (!binding.waveform.isSeeking()) showTime();
-        binding.getRoot().postDelayed(tick, TICK_MS);
+        handler.postDelayed(tick, TICK_MS);
     }
 
     /** 듣기 전에는 전체 길이를, 듣는 동안에는 지금 위치를 보여준다. */

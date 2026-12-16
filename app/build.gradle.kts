@@ -20,6 +20,10 @@ android {
         val fake = providers.gradleProperty("remuse.fake").getOrElse("true").toBoolean()
         buildConfigField("boolean", "USE_FAKE", fake.toString())
 
+        // 서버 주소. 같은 파일에 remuse.server=http://localhost:8888 처럼 적어 바꾼다. 끝에 / 를 붙이지 않는다
+        val server = providers.gradleProperty("remuse.server").getOrElse("http://10.10.0.162:8888")
+        buildConfigField("String", "SERVER_URL", "\"$server\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
