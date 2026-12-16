@@ -25,7 +25,7 @@ public class WaveformView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float[] heights = new float[BAR_COUNT];
     private final int playedColor;
-    private final int restColor;
+    private int restColor;
     private float progress;
     private boolean seeking;
     private Consumer<Float> onSeek;
@@ -41,6 +41,12 @@ public class WaveformView extends View {
     public void setSeed(long seed) {
         Random random = new Random(seed);
         for (int i = 0; i < BAR_COUNT; i++) heights[i] = 0.3f + 0.7f * random.nextFloat();
+        invalidate();
+    }
+
+    /** 아직 재생하지 않은 부분의 색. 처음에는 밤 화면에 맞춰져 있다. */
+    public void setRestColor(int color) {
+        restColor = color;
         invalidate();
     }
 

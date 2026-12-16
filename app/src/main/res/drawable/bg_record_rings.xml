@@ -1,0 +1,6 @@
+<!-- 녹음 버튼을 감싸는 두 겹의 원과 버튼 아래 그림자 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="@color/sand" /></shape></item>
+    <item android:bottom="18dp" android:left="18dp" android:right="18dp" android:top="18dp"><shape android:shape="oval"><solid android:color="@color/record_ring" /></shape></item>
+    <item android:bottom="32dp" android:left="36dp" android:right="36dp" android:top="40dp"><shape android:shape="oval"><solid android:color="@color/daechu_shadow" /></shape></item>
+</layer-list>

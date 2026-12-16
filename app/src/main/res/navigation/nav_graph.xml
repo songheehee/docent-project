@@ -164,7 +164,7 @@
     <!-- 16 추억 남기기, 구성원 (B) -->
     <fragment
         android:id="@+id/recordFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.record.RecordFragment"
         android:label="@string/title_record">
         <argument android:name="exhibitId" app:argType="string" />
     </fragment>
@@ -172,9 +172,13 @@
     <!-- 17 추억 확인 · 등록 (B) -->
     <fragment
         android:id="@+id/recordConfirmFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.record.RecordConfirmFragment"
         android:label="@string/title_record_confirm">
         <argument android:name="exhibitId" app:argType="string" />
+        <argument android:name="audioPath" app:argType="string" />
+        <argument android:name="durationMs" app:argType="long" />
+        <!-- 폰에 있던 파일을 가져온 것인지 -->
+        <argument android:name="imported" app:argType="boolean" />
     </fragment>
 
     <!-- 18 추억 남기기, 방문자 (B) -->

@@ -14,6 +14,8 @@ import com.scsa.docent.data.model.User;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -232,13 +234,13 @@ public class FakeStore {
     Memory addMemory(String exhibitId, File audio, long durationMs, String type, String title) {
         requireReadable(exhibitId);
         return toMemory(putMemory(newId("memory"), exhibitId, ME, null, title, type, durationMs,
-                today.toString(), audio));
+                today.toString(), keep(audio)));
     }
 
     void addVisitorMemory(String exhibitId, File audio, long durationMs, String visitorName) {
         requireExhibit(exhibitId);
         putMemory(newId("memory"), exhibitId, null, visitorName, null, Memory.TYPE_VOICE,
-                durationMs, today.toString(), audio);
+                durationMs, today.toString(), keep(audio));
     }
 
     List<Memory> getMemories(String exhibitId) {
@@ -449,6 +451,18 @@ public class FakeStore {
 
     private static String newInviteCode() {
         return String.format(Locale.ROOT, "%06d", new Random().nextInt(1_000_000));
+    }
+
+    /** 화면은 등록이 끝나면 녹음 파일을 지우므로 서버처럼 따로 보관한다. */
+    private static File keep(File audio) {
+        if (audio == null) return null;
+        try {
+            File copy = File.createTempFile("fake-audio", ".m4a");
+            Files.copy(audio.toPath(), copy.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            return copy;
+        } catch (IOException e) {
+            throw new IllegalStateException("추억을 저장하지 못했어요.");
+        }
     }
 
     /** 올린 사진을 앱 캐시에 저장하고 그 경로를 주소로 쓴다. */

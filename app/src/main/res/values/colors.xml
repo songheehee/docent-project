@@ -6,6 +6,7 @@
     <color name="line">#DCCDB4</color>
     <color name="line_dash">#C6B190</color>
     <color name="sand">#E6D8C1</color>
+    <color name="record_ring">#DCCAAE</color>
     <color name="photo">#E1D2B8</color>
     <!-- 글씨 -->
     <color name="muk">#2E2721</color>

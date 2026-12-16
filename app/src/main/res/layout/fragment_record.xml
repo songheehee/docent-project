@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="10dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_min"
+        android:layout_marginHorizontal="12dp">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            style="@style/Widget.Remuse.IconButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/title_record"
+            android:textAppearance="@style/Text.Remuse.Bar" />
+    </FrameLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingTop="12dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag"
+                android:padding="4dp">
+
+                <FrameLayout
+                    android:id="@+id/recordTab"
+                    style="@style/Widget.Remuse.Seg">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="4dp"
+                        android:duplicateParentState="true"
+                        android:text="@string/record_tab_voice"
+                        android:textAppearance="@style/Text.Remuse.Sub"
+                        android:textColor="@color/hall_tab_text"
+                        app:drawableStartCompat="@drawable/ic_mic_small"
+                        app:drawableTint="@color/hall_tab_text" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/importTab"
+                    style="@style/Widget.Remuse.Seg">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="4dp"
+                        android:duplicateParentState="true"
+                        android:text="@string/record_tab_import"
+                        android:textAppearance="@style/Text.Remuse.Sub"
+                        android:textColor="@color/hall_tab_text"
+                        app:drawableStartCompat="@drawable/ic_upload_small"
+                        app:drawableTint="@color/hall_tab_text" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.Remuse.Row"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/initialText"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_avatar"
+                    android:backgroundTint="@color/ssuk_bg"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/Text.Remuse.Title"
+                    android:textColor="@color/ssuk_text"
+                    android:textSize="13sp"
+                    tools:text="송" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/record_author_hint"
+                        android:textAppearance="@style/Text.Remuse.Caption" />
+
+                    <TextView
+                        android:id="@+id/nameText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Remuse.CardTitle"
+                        tools:text="막내딸" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Widget.Remuse.Tag"
+                    android:text="@string/record_self" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="168dp"
+                android:layout_height="168dp"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_record_rings">
+
+                <ImageButton
+                    android:id="@+id/mainButton"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_record_button"
+                    android:contentDescription="@string/record_start"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_mic_large"
+                    app:tint="@color/on_daechu" />
+
+                <ProgressBar
+                    android:id="@+id/importProgress"
+                    android:layout_width="132dp"
+                    android:layout_height="132dp"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="@color/daechu"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/timeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="0.04"
+                android:textAppearance="@style/Text.Remuse.Body"
+                android:textSize="28sp"
+                tools:text="00:00" />
+
+            <TextView
+                android:id="@+id/hintText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:textAppearance="@style/Text.Remuse.Caption"
+                tools:text="@string/record_hint_idle" />
+
+            <TextView
+                android:id="@+id/errorText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:accessibilityLiveRegion="assertive"
+                android:gravity="center"
+                android:textAppearance="@style/Text.Remuse.Sub"
+                android:textColor="@color/daechu"
+                android:visibility="gone" />
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="20dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:minWidth="72dp"
+                    android:orientation="vertical">
+
+                    <ImageButton
+                        android:id="@+id/redoButton"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_circle_line"
+                        android:contentDescription="@string/record_redo"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_redo" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:importantForAccessibility="no"
+                        android:text="@string/record_redo"
+                        android:textAppearance="@style/Text.Remuse.Body"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:minWidth="72dp"
+                    android:orientation="vertical">
+
+                    <ImageButton
+                        android:id="@+id/pauseButton"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_avatar"
+                        android:backgroundTint="@color/sand"
+                        android:contentDescription="@string/record_pause"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_pause" />
+
+                    <TextView
+                        android:id="@+id/pauseLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:importantForAccessibility="no"
+                        android:text="@string/record_pause"
+                        android:textAppearance="@style/Text.Remuse.Body"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:minWidth="72dp"
+                    android:orientation="vertical">
+
+                    <ImageButton
+                        android:id="@+id/doneButton"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_avatar"
+                        android:backgroundTint="@color/ssuk"
+                        android:contentDescription="@string/record_done"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_check"
+                        app:tint="@color/on_daechu" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:importantForAccessibility="no"
+                        android:text="@string/record_done"
+                        android:textAppearance="@style/Text.Remuse.Body"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
