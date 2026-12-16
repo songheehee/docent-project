@@ -19,6 +19,8 @@
     <color name="daechu_shadow">#4F2A1E</color>
     <color name="ssuk">#6B7150</color>
     <color name="ssuk_bg">#E3E4D2</color>
+    <color name="ssuk_line">#D2D4BC</color>
+    <color name="ssuk_ink">#3F4430</color>
     <color name="ssuk_text">#4E5339</color>
     <color name="hwangto">#B0865A</color>
     <color name="avatar_icon">#9A7A57</color>

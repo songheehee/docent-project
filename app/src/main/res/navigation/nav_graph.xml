@@ -184,8 +184,9 @@
     <!-- 18 추억 남기기, 방문자 (B) -->
     <fragment
         android:id="@+id/visitorFragment"
-        android:name="com.scsa.docent.ui.common.PlaceholderFragment"
+        android:name="com.scsa.docent.ui.record.VisitorFragment"
         android:label="@string/title_visitor">
         <argument android:name="exhibitId" app:argType="string" />
+        <argument android:name="title" app:argType="string" />
     </fragment>
 </navigation>
