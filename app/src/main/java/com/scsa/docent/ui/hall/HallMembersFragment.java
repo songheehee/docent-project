@@ -1,7 +1,6 @@
 package com.scsa.docent.ui.hall;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 
@@ -9,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.widget.PopupMenu;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -22,6 +20,7 @@ import com.scsa.docent.data.model.Member;
 import com.scsa.docent.databinding.FragmentHallMembersBinding;
 import com.scsa.docent.databinding.ItemMemberBinding;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.util.UiUtil;
 import com.scsa.docent.util.ImageUtil;
 
@@ -31,6 +30,7 @@ public class HallMembersFragment extends Fragment {
     private FragmentHallMembersBinding binding;
     private HallSettingsViewModel viewModel;
     private NavController nav;
+    private MeViewModel me;
 
     public HallMembersFragment() {
         super(R.layout.fragment_hall_members);
@@ -41,9 +41,11 @@ public class HallMembersFragment extends Fragment {
         binding = FragmentHallMembersBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(HallSettingsViewModel.class);
         nav = NavHostFragment.findNavController(this);
+        me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
+        me.getMe().observe(getViewLifecycleOwner(), user -> showMembers());
+        me.loadIfNeeded();
 
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
-        HallInviteCard.bind(binding.inviteCard, getViewLifecycleOwner(), viewModel);
         viewModel.getHall().observe(getViewLifecycleOwner(), hall -> showMembers());
         viewModel.getMembers().observe(getViewLifecycleOwner(), members -> showMembers());
         viewModel.getBusy().observe(getViewLifecycleOwner(), busy ->
@@ -87,15 +89,7 @@ public class HallMembersFragment extends Fragment {
 
     private void bindMember(ItemMemberBinding item, Member m) {
         Context context = requireContext();
-        item.initialText.setText(Formats.initial(m.getNickname()));
-        item.initialText.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(
-                context, m.isMe() ? R.color.ssuk_bg : R.color.photo)));
-        item.initialText.setTextColor(ContextCompat.getColor(
-                context, m.isMe() ? R.color.ssuk_text : R.color.avatar_text));
-        boolean photo = m.getPhotoUrl() != null && !m.getPhotoUrl().isEmpty();
-        item.initialText.setVisibility(photo ? View.GONE : View.VISIBLE);
-        item.avatar.setVisibility(photo ? View.VISIBLE : View.GONE);
-        if (photo) ImageUtil.loadAvatar(item.avatar, m.getPhotoUrl());
+        ImageUtil.loadAvatar(item.avatar, me.memberPhoto(m));
         item.nameText.setText(Formats.nickname(context, m.getNickname(), m.isMe()));
         item.adminTag.setVisibility(m.isAdmin() ? View.VISIBLE : View.GONE);
 

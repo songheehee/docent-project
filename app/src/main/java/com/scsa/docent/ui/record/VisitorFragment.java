@@ -68,6 +68,9 @@ public class VisitorFragment extends Fragment {
         binding.titleText.setText(requireArguments().getString("title"));
         binding.mainButton.setOnClickListener(v -> onMainButton());
         binding.redoButton.setOnClickListener(v -> confirmDiscard(viewModel::redo));
+        binding.previewButton.setOnClickListener(v -> viewModel.playDraft());
+        // 큰 체크 버튼과 같은 일을 한다. 체크만 보고는 보낸다는 걸 알기 어려워 글자로도 둔다
+        binding.sendButton.setOnClickListener(v -> onMainButton());
         binding.homeButton.setOnClickListener(v -> nav.popBackStack());
 
         viewModel.getVisit().observe(getViewLifecycleOwner(), this::showVisit);
@@ -118,9 +121,11 @@ public class VisitorFragment extends Fragment {
             ItemVisitorSentBinding item = ItemVisitorSentBinding.inflate(
                     getLayoutInflater(), binding.myMemories, true);
             item.getRoot().setTag(m.getId());
-            item.nameText.setText(m.getAuthorNickname());
-            item.infoText.setText(getString(R.string.visitor_sent_info,
-                    Formats.dateTime(m.getCreatedAt()), Formats.duration(m.getDurationMs())));
+            // 제목을 적었으면 제목, 없으면 남긴 이름
+            String title = m.getTitle();
+            item.nameText.setText(title == null || title.isEmpty() ? m.getAuthorNickname() : title);
+            item.infoText.setText(Formats.shortDate(m.getCreatedAt()));
+            item.durationText.setText(Formats.duration(m.getDurationMs()));
             item.getRoot().setOnClickListener(v -> viewModel.play(m));
         }
         showPlaying();
@@ -128,6 +133,9 @@ public class VisitorFragment extends Fragment {
 
     private void showPlaying() {
         boolean playing = Boolean.TRUE.equals(viewModel.player.getPlaying().getValue());
+        boolean draft = playing && VisitorViewModel.DRAFT_ID.equals(viewModel.getPlayingId().getValue());
+        binding.previewButton.setText(draft ? R.string.visitor_preview_pause : R.string.visitor_preview);
+        binding.previewButton.setIconResource(draft ? R.drawable.ic_pause : R.drawable.ic_play);
         for (int i = 0; i < binding.myMemories.getChildCount(); i++) {
             View row = binding.myMemories.getChildAt(i);
             boolean on = playing && row.getTag().equals(viewModel.getPlayingId().getValue());
@@ -136,20 +144,37 @@ public class VisitorFragment extends Fragment {
         }
     }
 
-    /** 처음 누르면 녹음을 시작하고, 다시 누르면 마치고 바로 전달한다. */
+    /**
+     * 처음 누르면 녹음을 시작하고, 녹음 중에 누르면 마친다.
+     * 마친 뒤에는 들어 보거나 다시 녹음할 수 있고, 한 번 더 눌러야 보낸다.
+     */
     private void onMainButton() {
         UiUtil.hideKeyboard(binding.nameInput);
+        UiUtil.hideKeyboard(binding.titleInput);
+        VisitorViewModel.Step step = viewModel.getStep().getValue();
+        VoiceRecorder.State state = viewModel.recorder.getState().getValue();
+        if (step == VisitorViewModel.Step.RECORD && state != VoiceRecorder.State.IDLE) {
+            viewModel.finishRecording();
+            return;
+        }
         String name = UiUtil.text(binding.nameInput);
         if (name.isEmpty()) {
-            viewModel.recorder.pause();
             viewModel.showError(R.string.visitor_need_name);
             binding.nameInput.requestFocus();
             return;
         }
-        boolean nothingRecorded = viewModel.getStep().getValue() == VisitorViewModel.Step.RECORD
-                && viewModel.recorder.getState().getValue() == VoiceRecorder.State.IDLE;
-        if (nothingRecorded) mic.request();
-        else viewModel.send(requireArguments().getString("exhibitId"), name);
+        if (step == VisitorViewModel.Step.RECORD) {
+            mic.request();
+            return;
+        }
+        // 제목은 녹음하면서 떠올리기도 하니 보낼 때 확인한다
+        String title = UiUtil.text(binding.titleInput);
+        if (title.isEmpty()) {
+            viewModel.showError(R.string.register_need_title);
+            binding.titleInput.requestFocus();
+            return;
+        }
+        viewModel.send(requireArguments().getString("exhibitId"), name, title);
     }
 
     private void confirmDiscard(Runnable onDiscard) {
@@ -175,30 +200,34 @@ public class VisitorFragment extends Fragment {
         boolean done = step == VisitorViewModel.Step.DONE;
         boolean sending = step == VisitorViewModel.Step.SENDING;
         boolean unsent = step == VisitorViewModel.Step.UNSENT;
+        boolean review = step == VisitorViewModel.Step.REVIEW;
         boolean recording = state == VoiceRecorder.State.RECORDING;
         boolean paused = state == VoiceRecorder.State.PAUSED;
+        boolean recorded = review || unsent;
 
-        confirmBack.setEnabled(recording || paused || sending || unsent);
+        confirmBack.setEnabled(recording || paused || recorded || sending);
         binding.getRoot().setKeepScreenOn(recording);
         binding.form.setVisibility(done ? View.GONE : View.VISIBLE);
         binding.done.setVisibility(done ? View.VISIBLE : View.GONE);
 
         int hint = sending ? R.string.visitor_hint_sending
                 : unsent ? R.string.visitor_hint_unsent
+                : review ? R.string.visitor_hint_review
                 : recording ? R.string.visitor_hint_recording
                 : paused ? R.string.visitor_hint_paused : R.string.record_hint_idle;
-        int action = recording || paused || unsent ? R.string.visitor_send : R.string.record_start;
+        int action = recorded ? R.string.visitor_send
+                : recording || paused ? R.string.visitor_finish : R.string.record_start;
         showTime();
         binding.hintText.setText(hint);
         binding.mainButton.setContentDescription(getString(action));
-        binding.mainButton.setImageResource(recording ? R.drawable.ic_pause_large
-                : paused || unsent || sending
-                ? R.drawable.ic_check_large : R.drawable.ic_mic_large);
+        binding.mainButton.setImageResource(recording || paused ? R.drawable.ic_stop_large
+                : recorded || sending ? R.drawable.ic_check_large : R.drawable.ic_mic_large);
         binding.mainButton.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(
                 requireContext(), recording ? R.color.daechu_light : R.color.daechu)));
         binding.mainButton.setEnabled(!sending);
         binding.nameInput.setEnabled(!sending);
+        binding.titleInput.setEnabled(!sending);
         binding.sendProgress.setVisibility(sending ? View.VISIBLE : View.GONE);
-        binding.redoButton.setVisibility(paused || unsent ? View.VISIBLE : View.INVISIBLE);
+        binding.reviewActions.setVisibility(recorded ? View.VISIBLE : View.INVISIBLE);
     }
 }

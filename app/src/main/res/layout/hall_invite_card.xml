@@ -61,11 +61,16 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/errorText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="@string/settings_code_hint"
-        android:textAppearance="@style/Text.Remuse.Caption" />
+        android:layout_marginTop="6dp"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="@style/Text.Remuse.Caption"
+        android:textColor="@color/error"
+        android:visibility="gone"
+        tools:text="코드를 새로 만들지 못했어요"
+        tools:visibility="visible" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/shareButton"

@@ -45,16 +45,39 @@ public class ExhibitViewModel extends ViewModel {
         return hall;
     }
 
-    private boolean deletingGuest;
+    private boolean deleting;
 
-    void deleteGuest(Memory memory) {
+    /** 내가 남긴 추억은 내가, 큐레이터는 모든 추억을 지울 수 있다. 실제 권한은 서버가 다시 검사한다. */
+    boolean canDelete(Memory memory) {
         Hall current = hall.getValue();
-        if (deletingGuest || !memory.isVisitor() || current == null || !current.isAdmin()) return;
-        deletingGuest = true;
+        return memory.isMine() || (current != null && current.isAdmin());
+    }
+
+    void rename(Memory memory, String title) {
+        if (!memory.isMine()) return;
+        ServiceLocator.memoryRepository().updateTitle(memory.getId(), title, new ResultCallback<>() {
+            @Override
+            public void onSuccess(Memory updated) {
+                Exhibit current = exhibit.getValue();
+                if (current == null) return;
+                ServiceLocator.memoryRepository().getMemories(
+                        current.getId(), new LiveDataCallback<>(memories, error));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                error.setValue(e.getMessage());
+            }
+        });
+    }
+
+    void deleteMemory(Memory memory) {
+        if (deleting || !canDelete(memory)) return;
+        deleting = true;
         ServiceLocator.memoryRepository().deleteMemory(memory.getId(), new ResultCallback<>() {
             @Override
             public void onSuccess(Void unused) {
-                deletingGuest = false;
+                deleting = false;
                 Playback.get().removeMemory(memory.getId());
                 List<Memory> items = memories.getValue();
                 if (items != null) {
@@ -66,7 +89,7 @@ public class ExhibitViewModel extends ViewModel {
 
             @Override
             public void onError(Exception e) {
-                deletingGuest = false;
+                deleting = false;
                 error.setValue(e.getMessage());
             }
         });

@@ -66,7 +66,7 @@ public class FakeStoreTest {
 
     @Test
     public void visitorHearsOnlyOwnMemory() throws IOException {
-        store.addVisitorMemory("exhibit-graduation", null, 1000, "송희");
+        store.addVisitorMemory("exhibit-graduation", null, 1000, "송희", null);
         assertThrows(IllegalStateException.class, () -> store.getMemories("exhibit-graduation"));
         assertThrows(IllegalStateException.class, () -> store.getAudio("graduation-owner"));
         Visit visit = store.getVisit("exhibit-graduation");

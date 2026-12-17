@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hanji"
+    android:background="@drawable/bg_hanji"
     android:orientation="vertical">
 
     <ImageButton
@@ -20,23 +20,38 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingTop="6dp"
             android:paddingStart="@dimen/screen_padding"
             android:paddingEnd="@dimen/screen_padding"
             android:paddingBottom="@dimen/screen_padding">
 
+            <ImageView
+                android:layout_width="68dp"
+                android:layout_height="82dp"
+                android:layout_gravity="center_horizontal"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_logo" />
+
             <TextView
-                style="@style/Text.Remuse.Display"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/signup_title" />
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="@string/signup_title"
+                android:textAppearance="@style/Text.Remuse.Title"
+                android:textSize="21sp" />
 
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Remuse.TextInput.Signup"
                 android:id="@+id/layout_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -47,16 +62,19 @@
                     android:id="@+id/edit_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textSize="@dimen/text_body"
                     android:autofillHints="emailAddress"
                     android:imeOptions="actionNext"
                     android:inputType="textEmailAddress" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Remuse.TextInput.Signup"
                 android:id="@+id/layout_password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginTop="12dp"
                 android:hint="@string/password"
                 app:endIconMode="password_toggle">
 
@@ -64,16 +82,19 @@
                     android:id="@+id/edit_password"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textSize="@dimen/text_body"
                     android:autofillHints="newPassword"
                     android:imeOptions="actionNext"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Remuse.TextInput.Signup"
                 android:id="@+id/layout_password_confirm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginTop="12dp"
                 android:hint="@string/password_confirm"
                 app:endIconMode="password_toggle">
 
@@ -81,22 +102,27 @@
                     android:id="@+id/edit_password_confirm"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textSize="@dimen/text_body"
                     android:autofillHints="newPassword"
                     android:imeOptions="actionNext"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Remuse.TextInput.Signup"
                 android:id="@+id/layout_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginTop="12dp"
                 android:hint="@string/name_label">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edit_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textSize="@dimen/text_body"
                     android:autofillHints="name"
                     android:imeOptions="actionDone"
                     android:inputType="textPersonName"
@@ -105,7 +131,8 @@
 
             <TextView
                 android:id="@+id/text_error"
-                style="@style/Text.Remuse.Caption"
+                android:textAppearance="@style/Text.Remuse.Sub"
+                android:accessibilityLiveRegion="polite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
@@ -121,6 +148,7 @@
                     android:id="@+id/button_signup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="@dimen/btn_height"
                     android:text="@string/signup" />
 
                 <ProgressBar
@@ -139,7 +167,8 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="@dimen/space_s"
-                android:text="@string/go_login" />
+                android:text="@string/go_login"
+                android:textColor="@color/daechu" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

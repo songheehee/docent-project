@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.fragment.app.Fragment;
@@ -26,14 +27,17 @@ import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.User;
+import com.scsa.docent.databinding.DialogMemoryTitleBinding;
 import com.scsa.docent.databinding.FragmentExhibitBinding;
 import com.scsa.docent.databinding.ItemSubjectBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.MeViewModel;
+import com.scsa.docent.ui.common.MiniPlayer;
 import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.ui.common.Screens;
+import com.scsa.docent.util.UiUtil;
 
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -73,11 +77,13 @@ public class ExhibitFragment extends Fragment {
 
         // 누른 추억부터 이 전시품의 추억을 차례로 듣는다
         adapter = new MemoryAdapter(memory -> Playback.get().play(adapter.getMemories(), memory),
-                this::showGuestMenu);
+                this::showMemoryMenu);
+        adapter.setEditable(!GuideSample.is(exhibitId));
         viewModel.getHall().observe(getViewLifecycleOwner(), hall ->
                 adapter.setCurator(hall != null && hall.isAdmin()));
         binding.memoryList.setAdapter(adapter);
         Playback.get().getState().observe(getViewLifecycleOwner(), adapter::setNowPlaying);
+        setUpMiniPlayer();
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.moreButton.setOnClickListener(v -> showMenu());
         binding.recordButton.setOnClickListener(v -> open(R.id.recordFragment));
@@ -111,6 +117,25 @@ public class ExhibitFragment extends Fragment {
         super.onDestroyView();
     }
 
+    /** 다른 사진의 추억을 듣는 중에도 여기서 멈출 수 있게, 다른 화면처럼 맨 아래에 재생 바를 둔다 */
+    private void setUpMiniPlayer() {
+        MiniPlayer.attach(binding.mini, getViewLifecycleOwner(), playing -> {
+            if (binding == null) return;
+            binding.mini.getRoot().setVisibility(playing ? View.VISIBLE : View.GONE);
+            padBottom();
+        });
+    }
+
+    /** 화면 아래 내비게이션 막대 자리는 맨 아래에 있는 것이 채운다 (재생 바 또는 버튼 아래 여백) */
+    private void padBottom() {
+        View mini = binding.mini.getRoot();
+        boolean showing = mini.getVisibility() == View.VISIBLE;
+        mini.setPadding(mini.getPaddingLeft(), mini.getPaddingTop(),
+                mini.getPaddingRight(), showing ? bars.bottom : 0);
+        binding.footer.setPadding(binding.footer.getPaddingLeft(), binding.footer.getPaddingTop(),
+                binding.footer.getPaddingRight(), showing ? 0 : bars.bottom);
+    }
+
     // ---- 시트 ----
 
     private void setUpSheet() {
@@ -142,8 +167,7 @@ public class ExhibitFragment extends Fragment {
             bars = insets;
             binding.topBar.setPadding(binding.topBar.getPaddingLeft(), bars.top + dp(8),
                     binding.topBar.getPaddingRight(), 0);
-            binding.footer.setPadding(binding.footer.getPaddingLeft(),
-                    binding.footer.getPaddingTop(), binding.footer.getPaddingRight(), bars.bottom);
+            padBottom();
         });
         View.OnLayoutChangeListener relayout = (v, l, t, r, b, ol, ot, or, ob) -> {
             if (b - t != ob - ot) v.post(this::sizeSheet);
@@ -273,18 +297,58 @@ public class ExhibitFragment extends Fragment {
         }
     }
 
-    private void showGuestMenu(View anchor, Memory memory) {
+    /** 내 추억은 제목 수정·삭제, 큐레이터는 다른 사람의 추억도 삭제 */
+    private void showMemoryMenu(View anchor, Memory memory) {
         PopupMenu menu = new PopupMenu(requireContext(), anchor);
+        if (memory.isMine()) {
+            menu.getMenu().add(R.string.my_memory_rename).setOnMenuItemClickListener(item -> {
+                renameMemory(memory);
+                return true;
+            });
+        }
         menu.getMenu().add(R.string.delete).setOnMenuItemClickListener(item -> {
-            new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.settings_visitor_delete_title)
-                    .setMessage(getString(R.string.settings_visitor_delete_body, memory.getAuthorNickname()))
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.delete, (dialog, which) -> viewModel.deleteGuest(memory))
-                    .show();
+            confirmDeleteMemory(memory);
             return true;
         });
         menu.show();
+    }
+
+    private void renameMemory(Memory memory) {
+        DialogMemoryTitleBinding content = DialogMemoryTitleBinding.inflate(getLayoutInflater());
+        content.titleInput.setText(memory.getTitle());
+        content.titleInput.setSelection(content.titleInput.length());
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.my_memory_rename)
+                .setView(content.getRoot())
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.action_save, null)
+                .show();
+        // 제목이 비어 있으면 창을 닫지 않기 위해 버튼 동작을 직접 정한다
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String title = UiUtil.text(content.titleInput);
+            if (title.isEmpty()) {
+                UiUtil.toast(requireContext(), R.string.register_need_title);
+                return;
+            }
+            viewModel.rename(memory, title);
+            dialog.dismiss();
+        });
+    }
+
+    private void confirmDeleteMemory(Memory memory) {
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+        if (memory.isMine()) {
+            String title = memory.getTitle() == null || memory.getTitle().isEmpty()
+                    ? getString(R.string.memory_untitled) : memory.getTitle();
+            builder.setTitle(R.string.my_memory_delete_title)
+                    .setMessage(getString(R.string.my_memory_delete_body, title));
+        } else {
+            builder.setTitle(R.string.settings_visitor_delete_title)
+                    .setMessage(getString(R.string.settings_visitor_delete_body, memory.getAuthorNickname()));
+        }
+        builder.setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (dialog, which) -> viewModel.deleteMemory(memory))
+                .show();
     }
 
     private void showMenu() {

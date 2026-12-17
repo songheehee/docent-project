@@ -23,8 +23,14 @@ import java.io.File;
 import java.io.IOException;
 
 public class VisitorViewModel extends AndroidViewModel {
-    /** UNSENT 는 녹음을 마쳤지만 전달하지 못해 다시 보낼 수 있는 상태. */
-    enum Step { RECORD, SENDING, UNSENT, DONE }
+    /**
+     * REVIEW 는 녹음을 마치고 들어 본 뒤 보낼지 다시 할지 고르는 상태.
+     * UNSENT 는 보내지 못해 다시 보낼 수 있는 상태.
+     */
+    enum Step { RECORD, REVIEW, SENDING, UNSENT, DONE }
+
+    /** 보내기 전에 들어 보는 내 녹음. 내가 남긴 추억 목록의 id 와 겹치지 않는다 */
+    static final String DRAFT_ID = "draft";
 
     final VoiceRecorder recorder;
     private final MutableLiveData<Step> step = new MutableLiveData<>(Step.RECORD);
@@ -132,17 +138,37 @@ public class VisitorViewModel extends AndroidViewModel {
         }
     }
 
-    /** 녹음을 마치고 전달한다. 전달하지 못한 녹음이 있으면 그것을 다시 보낸다. */
-    void send(String exhibitId, String visitorName) {
-        if (recording == null) recording = recorder.finish();
+    /** 녹음을 마치고 보내기 전에 확인하는 단계로 넘어간다. */
+    void finishRecording() {
+        recording = recorder.finish();
         if (recording == null) {
             showError(R.string.record_too_short);
             return;
         }
         error.setValue(null);
+        step.setValue(Step.REVIEW);
+    }
+
+    /** 보내기 전에 방금 녹음한 것을 듣거나 멈춘다. */
+    void playDraft() {
+        if (recording == null) return;
+        if (DRAFT_ID.equals(playingId.getValue()) && player.isOpen()) {
+            player.toggle();
+            return;
+        }
+        playingId.setValue(DRAFT_ID);
+        player.open(recording.file, true);
+    }
+
+    /** 확인한 녹음을 전달한다. 전달하지 못한 녹음이 있으면 그것을 다시 보낸다. */
+    void send(String exhibitId, String visitorName, String title) {
+        if (recording == null) return;
+        player.release();
+        playingId.setValue(null);
+        error.setValue(null);
         step.setValue(Step.SENDING);
         ServiceLocator.memoryRepository().addVisitorMemory(exhibitId, recording.file,
-                recording.durationMs, visitorName, new ResultCallback<>() {
+                recording.durationMs, visitorName, title, new ResultCallback<>() {
                     @Override
                     public void onSuccess(Void result) {
                         deleteRecording();
@@ -161,6 +187,10 @@ public class VisitorViewModel extends AndroidViewModel {
 
     /** 녹음을 버리고 처음부터 다시 한다. */
     void redo() {
+        if (DRAFT_ID.equals(playingId.getValue())) {
+            player.release();
+            playingId.setValue(null);
+        }
         recorder.discard();
         deleteRecording();
         error.setValue(null);

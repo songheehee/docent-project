@@ -24,8 +24,8 @@ public class FakeMemoryRepository implements MemoryRepository {
 
     @Override
     public void addVisitorMemory(String exhibitId, File audioFile, long durationMs,
-                                 String visitorName, ResultCallback<Void> callback) {
-        executor.runVoid(() -> store.addVisitorMemory(exhibitId, audioFile, durationMs, visitorName),
+                                 String visitorName, String title, ResultCallback<Void> callback) {
+        executor.runVoid(() -> store.addVisitorMemory(exhibitId, audioFile, durationMs, visitorName, title),
                 callback);
     }
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 전시관 하나에서 쓰는 내 호칭. 누르면 바꾼다 -->
+<!-- 전시관 하나에서 쓰는 내 호칭. "전시관 이름  호칭" 한 줄. 누르면 바꾼다 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Widget.Remuse.Card"
@@ -10,59 +10,36 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/space_m">
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/touch_min"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/space_m"
+        android:paddingVertical="@dimen/space_s">
 
         <TextView
             android:id="@+id/text_hall"
             style="@style/Text.Remuse.Label"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxWidth="160dp"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/text_nickname"
+            style="@style/Text.Remuse.Body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_s"
+            android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/image_avatar"
-                android:layout_width="@dimen/avatar_s"
-                android:layout_height="@dimen/avatar_s"
-                android:importantForAccessibility="no"
-                android:src="@drawable/bg_avatar" />
-
-            <TextView
-                android:id="@+id/text_nickname"
-                style="@style/Text.Remuse.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/space_s"
-                android:ellipsize="end"
-                android:maxWidth="180dp"
-                android:maxLines="1"
-                android:textSize="@dimen/text_body" />
-
-            <TextView
-                android:id="@+id/text_name"
-                style="@style/Text.Remuse.Caption"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/space_s"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textSize="@dimen/text_small" />
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_edit"
-                app:tint="@color/muk_light" />
-        </LinearLayout>
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_edit"
+            app:tint="@color/muk_light" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

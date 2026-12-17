@@ -2,6 +2,9 @@ package com.scsa.docent.ui.common;
 
 import android.app.DatePickerDialog;
 import android.content.Context;
+import android.content.DialogInterface;
+
+import com.scsa.docent.R;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -30,5 +33,8 @@ public final class Dates {
                     min.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
         }
         dialog.show();
+        // 달력의 표지 색과 관계없이 밝은 배경에서 버튼 글자가 잘 보이도록 한다.
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(context.getColor(R.color.daechu));
+        dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(context.getColor(R.color.muk_light));
     }
 }

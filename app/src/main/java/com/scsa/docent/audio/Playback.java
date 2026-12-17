@@ -184,6 +184,10 @@ public final class Playback {
         return index >= 0 && index + 1 < queue.size();
     }
 
+    public boolean hasPrevious() {
+        return index > 0;
+    }
+
     public void removeMemory(String id) {
         for (int i = 0; i < queue.size(); i++) {
             if (!id.equals(queue.get(i).getId())) continue;

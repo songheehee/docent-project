@@ -153,16 +153,13 @@ public class NicknameFragment extends Fragment {
                 .show();
     }
 
-    /** 입력 중인 이름을 바로 보여 준다 (사진은 저장된 사진) */
+    /** 입력 중인 이름을 바로 보여 준다. 프로필 사진은 전시관마다 같아서 위에만 둔다 */
     private void updatePreviews() {
         if (binding == null) return;
         String name = UiUtil.text(binding.editName);
-        User me = meViewModel.getMe().getValue();
         for (ItemNicknamePreviewBinding item : previews) {
             String own = ((Hall) item.getRoot().getTag()).getMyNickname();
             item.textNickname.setText(own != null ? own : name);
-            item.textName.setText(own != null ? name : getString(R.string.nickname_base_used));
-            ImageUtil.loadAvatar(item.imageAvatar, me == null ? null : me.getPhotoUrl());
         }
     }
 

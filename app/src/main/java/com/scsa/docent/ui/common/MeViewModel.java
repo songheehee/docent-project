@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.data.repository.UserRepository;
@@ -22,6 +23,14 @@ public class MeViewModel extends ViewModel {
 
     public LiveData<User> getMe() {
         return me;
+    }
+
+    public String memberPhoto(Member member) {
+        User user = me.getValue();
+        if (user != null && (member.isMe() || user.getId().equals(member.getUserId()))) {
+            return user.getPhotoUrl();
+        }
+        return member.getPhotoUrl();
     }
 
     /** 처음 한 번 또는 다시 불러올 때 */

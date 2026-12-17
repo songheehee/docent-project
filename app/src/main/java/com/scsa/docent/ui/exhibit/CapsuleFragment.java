@@ -89,7 +89,7 @@ public class CapsuleFragment extends Fragment {
             String title = m.getTitle() == null || m.getTitle().isEmpty()
                     ? getString(R.string.memory_untitled) : m.getTitle();
             item.infoText.setText(getString(
-                    R.string.memory_info, title, Formats.monthDay(m.getCreatedAt())));
+                    R.string.memory_info, title, Formats.shortDate(m.getCreatedAt())));
             item.durationText.setText(Formats.duration(m.getDurationMs()));
         }
     }

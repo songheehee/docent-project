@@ -168,6 +168,11 @@
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="android:textColor">@color/muk_light</item>
     </style>
+    <style name="Widget.Remuse.TextInput.Signup" parent="Widget.Remuse.TextInput">
+        <item name="boxStrokeColor">@color/signup_stroke</item>
+        <item name="endIconTint">@color/muk_light</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+    </style>
     <style name="Widget.Remuse.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/hanji_light</item>
         <item name="boxStrokeColor">@color/daechu</item>

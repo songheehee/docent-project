@@ -48,14 +48,16 @@
         <ImageView
             android:id="@+id/photoImage"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
+            android:layout_height="180dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/bg_photo"
             android:clipToOutline="true"
+            android:scaleType="centerCrop"
             android:contentDescription="@string/visitor_photo"
             android:visibility="gone"
             tools:visibility="visible" />
 
+        <!-- 남는 자리는 녹음 칸이 차지한다 -->
         <LinearLayout
             android:id="@+id/form"
             android:layout_width="match_parent"
@@ -67,7 +69,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="20dp"
                 android:labelFor="@id/nameInput"
                 android:text="@string/visitor_name"
                 android:textAppearance="@style/Text.Remuse.Label" />
@@ -76,15 +78,41 @@
                 android:id="@+id/nameInput"
                 style="@style/Widget.Remuse.Input"
                 android:hint="@string/visitor_name_hint"
-                android:imeOptions="actionDone"
+                android:imeOptions="actionNext"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:maxLength="20" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:labelFor="@+id/titleInput"
+                android:text="@string/visitor_title"
+                android:textAppearance="@style/Text.Remuse.Label" />
+
+            <EditText
+                android:id="@+id/titleInput"
+                style="@style/Widget.Remuse.Input"
+                android:hint="@string/visitor_title_hint"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="100" />
+
+            <!-- 녹음 버튼은 이름 칸과 아래 '내가 남긴 추억'(또는 화면 끝) 사이 가운데에 둔다 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="36dp"
+                android:paddingBottom="4dp">
+
             <FrameLayout
                 android:layout_width="108dp"
                 android:layout_height="112dp"
-                android:layout_marginTop="32dp"
                 android:background="@drawable/bg_visitor_ring">
 
                 <ImageButton
@@ -138,13 +166,59 @@
                 android:textColor="@color/daechu"
                 android:visibility="gone" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/redoButton"
-                style="@style/Widget.Remuse.Button.Text"
+            <!-- 녹음을 마친 뒤: 들어 보고, 마음에 안 들면 다시 녹음하고, 괜찮으면 보낸다 -->
+            <LinearLayout
+                android:id="@+id/reviewActions"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/record_redo"
-                android:visibility="invisible" />
+                android:orientation="horizontal"
+                android:visibility="invisible"
+                tools:visibility="visible">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/previewButton"
+                    style="@style/Widget.Remuse.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/visitor_preview"
+                    android:textColor="@color/muk"
+                    android:textSize="@dimen/text_body"
+                    app:icon="@drawable/ic_play"
+                    app:iconPadding="4dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/muk" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/redoButton"
+                    style="@style/Widget.Remuse.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/record_redo"
+                    android:textColor="@color/muk"
+                    android:textSize="@dimen/text_body"
+                    app:icon="@drawable/ic_redo"
+                    app:iconPadding="4dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/muk" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/sendButton"
+                    style="@style/Widget.Remuse.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/visitor_send"
+                    android:textColor="@color/daechu"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold"
+                    app:icon="@drawable/ic_check"
+                    app:iconPadding="4dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/daechu" />
+            </LinearLayout>
+            </LinearLayout>
 
         </LinearLayout>
 
@@ -197,7 +271,7 @@
             android:id="@+id/mySection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="8dp"
             android:orientation="vertical"
             android:visibility="gone"
             tools:visibility="visible">

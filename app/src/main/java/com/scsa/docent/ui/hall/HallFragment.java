@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,7 +18,7 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.databinding.FragmentHallBinding;
 import com.scsa.docent.ui.common.CoachMarks;
-import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.util.ImageUtil;
 
@@ -34,6 +33,7 @@ public class HallFragment extends Fragment {
     private NavController nav;
     private ExhibitAdapter exhibitAdapter;
     private String hallId;
+    private MeViewModel me;
 
     public HallFragment() {
         super(R.layout.fragment_hall);
@@ -52,6 +52,10 @@ public class HallFragment extends Fragment {
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.settingsButton.setOnClickListener(v -> openWithHall(R.id.hallSettingsFragment));
         binding.memberRow.setOnClickListener(v -> openWithHall(R.id.hallMembersFragment));
+        binding.inviteButton.setOnClickListener(v -> showInvite(false));
+        me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
+        me.getMe().observe(getViewLifecycleOwner(), user -> showMembers(viewModel.getMembers().getValue()));
+        if (!GuideSample.is(hallId)) me.loadIfNeeded();
         viewModel.getMembers().observe(getViewLifecycleOwner(), this::showMembers);
         binding.addButton.setOnClickListener(v -> openWithHall(R.id.exhibitRegisterFragment));
 
@@ -93,9 +97,22 @@ public class HallFragment extends Fragment {
         binding.memberRow.setContentDescription(getString(R.string.members_title) + ", " + binding.tagText.getText());
         binding.nameText.setText(hall.getName());
         binding.settingsButton.setVisibility(View.VISIBLE);
+        boolean canInvite = !GuideSample.is(hallId) && hall.isAdmin()
+                && hall.getInviteCode() != null && !hall.getInviteCode().isEmpty();
+        binding.inviteButton.setVisibility(canInvite ? View.VISIBLE : View.GONE);
+        if (canInvite && !getChildFragmentManager().isStateSaved() && viewModel.takeInviteRequest()) {
+            showInvite(true);
+        }
+    }
+
+    private void showInvite(boolean created) {
+        if (getChildFragmentManager().isStateSaved()
+                || getChildFragmentManager().findFragmentByTag("hallInvite") != null) return;
+        HallInviteSheet.create(created).show(getChildFragmentManager(), "hallInvite");
     }
 
     private void showMembers(List<Member> members) {
+        if (members == null) return;
         LinearLayout stack = binding.avatars;
         stack.removeAllViews();
         float density = getResources().getDisplayMetrics().density;
@@ -103,21 +120,8 @@ public class HallFragment extends Fragment {
         int shown = Math.min(3, members.size());
         for (int i = 0; i < shown; i++) {
             Member member = members.get(i);
-            View avatar;
-            if (member.getPhotoUrl() != null && !member.getPhotoUrl().isEmpty()) {
-                ImageView photo = new ImageView(requireContext());
-                ImageUtil.loadAvatar(photo, member.getPhotoUrl());
-                avatar = photo;
-            } else {
-                TextView initial = new TextView(requireContext());
-                initial.setText(Formats.initial(member.getNickname()));
-                initial.setTextAppearance(R.style.Text_Remuse_Label);
-                initial.setGravity(android.view.Gravity.CENTER);
-                initial.setBackgroundResource(R.drawable.bg_avatar);
-                initial.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                        requireContext().getColor(i % 2 == 0 ? R.color.card_ssuk : R.color.card_daechu)));
-                avatar = initial;
-            }
+            ImageView avatar = new ImageView(requireContext());
+            ImageUtil.loadAvatar(avatar, me.memberPhoto(member));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
             if (i > 0) params.setMarginStart(-Math.round(7 * density));
             stack.addView(avatar, params);

@@ -84,6 +84,7 @@ public class CreateHallFragment extends Fragment {
     static void openHall(NavController nav, String hallId, int finishedScreen) {
         Bundle args = new Bundle();
         args.putString("hallId", hallId);
+        args.putBoolean("showInviteOnCreate", finishedScreen == R.id.createHallFragment);
         nav.navigate(R.id.hallFragment, args,
                 new NavOptions.Builder().setPopUpTo(finishedScreen, true).build());
     }

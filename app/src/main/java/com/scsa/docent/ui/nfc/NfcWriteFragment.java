@@ -38,10 +38,7 @@ public class NfcWriteFragment extends Fragment {
 
         binding.closeButton.setOnClickListener(v -> nav.popBackStack());
         binding.laterButton.setOnClickListener(v -> nav.popBackStack());
-        viewModel.getExhibit().observe(getViewLifecycleOwner(), exhibit -> {
-            title = exhibit.getTitle();
-            binding.bodyText.setText(getString(R.string.nfc_write_body, title));
-        });
+        viewModel.getExhibit().observe(getViewLifecycleOwner(), exhibit -> title = exhibit.getTitle());
         viewModel.getError().observe(getViewLifecycleOwner(), this::showMessage);
         viewModel.getResult().observe(getViewLifecycleOwner(), this::showResult);
         viewModel.load(requireArguments().getString("exhibitId"));
@@ -91,6 +88,7 @@ public class NfcWriteFragment extends Fragment {
     private void showDone() {
         binding.titleText.setText(R.string.nfc_write_done_title);
         binding.bodyText.setText(getString(R.string.nfc_write_done_body, title));
+        binding.bodyText.setVisibility(View.VISIBLE);
         binding.stepsCard.setVisibility(View.GONE);
         binding.tipText.setVisibility(View.GONE);
         binding.laterButton.setVisibility(View.GONE);

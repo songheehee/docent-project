@@ -28,6 +28,15 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
 
     private final BiConsumer<View, Memory> onManage;
     private boolean curator;
+    /** 사용 가이드의 예시 추억은 고치거나 지울 수 없다 */
+    private boolean editable = true;
+
+    @SuppressLint("NotifyDataSetChanged")
+    void setEditable(boolean enabled) {
+        if (editable == enabled) return;
+        editable = enabled;
+        notifyDataSetChanged();
+    }
 
     MemoryAdapter(Consumer<Memory> onClick, BiConsumer<View, Memory> onManage) {
         this.onClick = onClick;
@@ -75,15 +84,19 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
         b.nameText.setText(Formats.nickname(context, m.getAuthorNickname(), m.isMine()));
         b.visitorTag.setVisibility(m.isVisitor() ? View.VISIBLE : View.GONE);
         b.infoText.setText(context.getString(
-                R.string.memory_info, title, Formats.monthDay(m.getCreatedAt())));
+                R.string.memory_info, title, Formats.shortDate(m.getCreatedAt())));
         b.durationText.setText(Formats.duration(m.getDurationMs()));
         b.playIcon.setImageResource(now != null && now.isPlaying(m)
                 ? R.drawable.ic_pause_small : R.drawable.ic_play_small);
         b.getRoot().setContentDescription(
                 context.getString(R.string.memory_play, m.getAuthorNickname()) + ", " + title);
         b.getRoot().setOnClickListener(v -> onClick.accept(m));
-        b.manageButton.setVisibility(curator && m.isVisitor() ? View.VISIBLE : View.GONE);
-        b.manageButton.setContentDescription(context.getString(R.string.settings_visitor_delete, m.getAuthorNickname()));
+        // 내 추억은 제목 수정·삭제, 큐레이터는 누구의 추억이든 삭제
+        boolean manageable = editable && (m.isMine() || curator);
+        b.manageButton.setVisibility(manageable ? View.VISIBLE : View.GONE);
+        b.manageButton.setContentDescription(m.isMine()
+                ? context.getString(R.string.my_memory_more, title)
+                : context.getString(R.string.settings_visitor_delete, m.getAuthorNickname()));
         b.manageButton.setOnClickListener(v -> onManage.accept(v, m));
     }
 

@@ -183,22 +183,31 @@
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>
 
-    <FrameLayout
+    <!-- 추억을 듣는 동안에는 다른 화면처럼 작은 재생 바가 맨 아래에 붙는다 -->
+    <LinearLayout
         android:id="@+id/footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        android:animateLayoutChanges="true"
         android:background="@drawable/bg_foot"
         android:elevation="16dp"
+        android:orientation="vertical"
         android:outlineProvider="none"
-        android:paddingHorizontal="20dp"
         android:paddingTop="24dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/recordButton"
             style="@style/Widget.Remuse.Button.Gold"
+            android:layout_marginHorizontal="20dp"
             android:layout_marginBottom="16dp"
             android:text="@string/exhibit_leave_memory"
             app:icon="@drawable/ic_mic" />
-    </FrameLayout>
+
+        <include
+            android:id="@+id/mini"
+            layout="@layout/view_mini_player"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

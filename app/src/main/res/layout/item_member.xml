@@ -12,18 +12,7 @@
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:importantForAccessibility="no"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/initialText"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="@drawable/bg_avatar"
-        android:gravity="center"
-        android:importantForAccessibility="no"
-        android:textAppearance="@style/Text.Remuse.CardTitle"
-        android:textSize="14sp"
-        tools:text="엄" />
+        android:src="@drawable/bg_avatar" />
 
     <TextView
         android:id="@+id/nameText"

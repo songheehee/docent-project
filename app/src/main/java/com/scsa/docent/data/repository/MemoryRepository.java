@@ -13,9 +13,9 @@ public interface MemoryRepository {
     void addMemory(String exhibitId, File audioFile, long durationMs, String title,
                    ResultCallback<Memory> callback);
 
-    /** 방문자 추억 남기기: 이름 + 녹음 */
+    /** 방문자 추억 남기기: 이름 + 제목 + 녹음 */
     void addVisitorMemory(String exhibitId, File audioFile, long durationMs, String visitorName,
-                          ResultCallback<Void> callback);
+                          String title, ResultCallback<Void> callback);
 
     /** 방문자 화면: 사진, 추억 개수, 내가 방문자로 남긴 추억 */
     void getVisit(String exhibitId, ResultCallback<Visit> callback);

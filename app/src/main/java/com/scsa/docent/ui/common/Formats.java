@@ -44,6 +44,14 @@ public final class Formats {
                 d.getYear(), d.getMonthValue(), d.getDayOfMonth());
     }
 
+    /** 2026-12-17 → 12월 17일. 올해가 아니면 2025년 12월 17일 */
+    public static String shortDate(String isoDate) {
+        LocalDate d = LocalDate.parse(isoDate.substring(0, 10));
+        String monthDay = String.format(Locale.ROOT, "%d월 %d일", d.getMonthValue(), d.getDayOfMonth());
+        return d.getYear() == LocalDate.now().getYear() ? monthDay
+                : String.format(Locale.ROOT, "%d년 %s", d.getYear(), monthDay);
+    }
+
     /** 2022-08-15 → 08.15 */
     public static String monthDay(String isoDate) {
         return date(isoDate).substring(5);

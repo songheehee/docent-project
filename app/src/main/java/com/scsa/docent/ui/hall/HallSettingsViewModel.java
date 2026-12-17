@@ -62,10 +62,6 @@ public class HallSettingsViewModel extends ViewModel {
         halls.getMembers(hallId, new LiveDataCallback<>(members, error));
     }
 
-    void regenerateCode() {
-        if (start()) halls.regenerateInviteCode(hallId, then(hall::setValue));
-    }
-
     void updateName(String name) {
         if (start()) halls.updateHallName(hallId, name, then(hall::setValue));
     }

@@ -185,13 +185,14 @@ public interface ApiService {
                            @Part("durationMs") RequestBody durationMs,
                            @Part("title") RequestBody title);
 
-    /** 방문자 추억 남기기 (이름 + 녹음만) */
+    /** 방문자 추억 남기기 (이름 + 제목 + 녹음) */
     @Multipart
     @POST("/api/exhibits/{exhibitId}/visitor-memories")
     Call<Void> addVisitorMemory(@Path("exhibitId") String exhibitId,
                                 @Part MultipartBody.Part audio,
                                 @Part("durationMs") RequestBody durationMs,
-                                @Part("visitorName") RequestBody visitorName);
+                                @Part("visitorName") RequestBody visitorName,
+                                @Part("title") RequestBody title);
 
     /** 방문자 화면: 사진, 추억 개수, 내가 남긴 추억 */
     @GET("/api/exhibits/{exhibitId}/visit")

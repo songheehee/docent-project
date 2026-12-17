@@ -274,9 +274,11 @@ public class FakeStore {
                 today.toString(), keep(audio)));
     }
 
-    void addVisitorMemory(String exhibitId, File audio, long durationMs, String visitorName) {
+    void addVisitorMemory(String exhibitId, File audio, long durationMs, String visitorName,
+                          String title) {
         requireExhibit(exhibitId);
-        putMemory(newId("memory"), exhibitId, ME, visitorName, null,
+        putMemory(newId("memory"), exhibitId, ME, visitorName,
+                title == null || title.isEmpty() ? null : title,
                 durationMs, today.toString(), keep(audio));
     }
 

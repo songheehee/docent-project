@@ -6,7 +6,6 @@ import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.Toast;
 
@@ -28,13 +27,12 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.scsa.docent.audio.Playback;
 import com.scsa.docent.capsule.CapsuleAlarms;
-import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.ActivityMainBinding;
 import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.nfc.NfcTags;
 import com.scsa.docent.nfc.TagNavigation;
-import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
+import com.scsa.docent.ui.common.MiniPlayer;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -55,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
     private static final List<Integer> NIGHT_SCREENS =
             Collections.singletonList(R.id.exhibitFragment);
 
-    /** 작은 재생 바를 보여 주는 화면. 전시품 화면은 목록에서 바로 멈추고, 녹음 중에는 가린다 */
+    /** 작은 재생 바를 보여 주는 화면. 전시품 화면은 추억 남기기 버튼 위에 따로 두고, 녹음 중에는 가린다 */
     private static final List<Integer> MINI_PLAYER_SCREENS = Arrays.asList(
             R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
             R.id.hallFragment, R.id.hallSettingsFragment, R.id.hallMembersFragment, R.id.capsuleFragment,
@@ -76,15 +74,7 @@ public class MainActivity extends AppCompatActivity {
     private NavController nav;
     private NfcAdapter nfcAdapter;
     private volatile Consumer<Tag> tagHandler;
-    private Playback.State playState;
-    /** 재생 중에는 재생 바의 진행 막대를 0.5초마다 옮긴다 */
-    private final Runnable tick = new Runnable() {
-        @Override
-        public void run() {
-            showProgress();
-            if (playState != null && playState.playing) binding.mini.getRoot().postDelayed(this, 500);
-        }
-    };
+    private MiniPlayer miniPlayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -146,60 +136,22 @@ public class MainActivity extends AppCompatActivity {
         outState.putString(PENDING_EXHIBIT, pendingExhibitId);
     }
 
-    @Override
-    protected void onDestroy() {
-        binding.mini.getRoot().removeCallbacks(tick);
-        super.onDestroy();
-    }
-
     // ---- 작은 재생 바 ----
 
     private void setUpMiniPlayer() {
-        Playback playback = Playback.get();
-        binding.mini.miniPlay.setOnClickListener(v -> playback.toggle());
-        binding.mini.miniNext.setOnClickListener(v -> playback.next());
-        binding.mini.miniClose.setOnClickListener(v -> playback.stop());
-        playback.getState().observe(this, this::showPlayback);
-        playback.getError().observe(this, event -> {
+        miniPlayer = MiniPlayer.attach(binding.mini, this, playing -> showMiniPlayer());
+        Playback.get().getError().observe(this, event -> {
             String message = event.getIfNotHandled();
             if (message != null) Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
         });
     }
 
-    private void showPlayback(Playback.State state) {
-        playState = state;
-        Memory m = state.memory;
-        if (m != null) {
-            CharSequence name = Formats.nickname(this, m.getAuthorNickname(), m.isMine());
-            binding.mini.miniInitial.setText(Formats.initial(m.getAuthorNickname()));
-            binding.mini.miniTitle.setText(m.getTitle() == null || m.getTitle().isEmpty()
-                    ? getString(R.string.memory_untitled) : m.getTitle());
-            binding.mini.miniSub.setText(m.getExhibitTitle() == null
-                    ? name : TextUtils.concat(name, " · ", m.getExhibitTitle()));
-            binding.mini.miniPlay.setImageResource(state.playing ? R.drawable.ic_pause : R.drawable.ic_play);
-            binding.mini.miniPlay.setContentDescription(
-                    getString(state.playing ? R.string.mini_pause : R.string.mini_play));
-            boolean hasNext = Playback.get().hasNext();
-            binding.mini.miniNext.setEnabled(hasNext);
-            binding.mini.miniNext.setAlpha(hasNext ? 1f : 0.35f);
-        }
-        showMiniPlayer();
-        binding.mini.getRoot().removeCallbacks(tick);
-        tick.run();
-    }
-
     private void showMiniPlayer() {
+        if (miniPlayer == null) return;
         NavDestination current = nav.getCurrentDestination();
-        boolean show = playState != null && playState.memory != null
+        boolean show = miniPlayer.hasMemory()
                 && current != null && MINI_PLAYER_SCREENS.contains(current.getId());
         binding.mini.getRoot().setVisibility(show ? View.VISIBLE : View.GONE);
-    }
-
-    private void showProgress() {
-        long duration = Playback.get().getDuration();
-        long position = Playback.get().getPosition();
-        binding.mini.miniProgress.setProgress(duration <= 0 ? 0
-                : (int) Math.min(1000, position * 1000 / duration));
     }
 
     public void openHomeTab() {

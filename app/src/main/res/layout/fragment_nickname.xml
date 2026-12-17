@@ -99,13 +99,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
+                android:labelFor="@+id/edit_name"
                 android:text="@string/name_label"
                 android:textSize="@dimen/text_subtitle" />
 
-            <com.google.android.material.textfield.TextInputEditText
+            <EditText
                 android:id="@+id/edit_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/Widget.Remuse.Input"
+                android:layout_marginTop="@dimen/space_s"
                 android:autofillHints="name"
                 android:imeOptions="actionDone"
                 android:inputType="textPersonName"
