@@ -15,10 +15,11 @@ import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.databinding.FragmentHallBinding;
 import com.scsa.docent.ui.common.CoachMarks;
+import com.scsa.docent.ui.common.GuideSample;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** 전시관의 전시품 목록 */
 public class HallFragment extends Fragment {
@@ -50,10 +51,11 @@ public class HallFragment extends Fragment {
         viewModel.getExhibits().observe(getViewLifecycleOwner(), exhibits -> {
             exhibitAdapter.submit(exhibits);
             showMessage(exhibits.isEmpty() ? getString(R.string.hall_exhibits_empty) : null);
-            CoachMarks.showOnce(this, CoachMarks.HALL, guide());
-            CoachMarks.showOnce(this, CoachMarks.HALL_EXHIBIT, exhibitGuide());
         });
         viewModel.getError().observe(getViewLifecycleOwner(), this::showMessage);
+        if (GuideSample.is(hallId)) {
+            CoachMarks.continueTour(this, CoachMarks.Screen.HALL, guideTargets());
+        }
     }
 
     /** 전시품이나 추억을 남기고 돌아왔을 수 있어 다시 불러온다. */
@@ -69,19 +71,12 @@ public class HallFragment extends Fragment {
         super.onDestroyView();
     }
 
-    /** 처음 온 사람에게 밝혀서 알려 줄 버튼들 */
-    private List<CoachMarks.Step> guide() {
+    /** 사용 가이드에서 차례로 밝힐 버튼들 */
+    private List<Supplier<View>> guideTargets() {
         return Arrays.asList(
-                new CoachMarks.Step(() -> binding.addButton,
-                        R.string.guide_hall_add_title, R.string.guide_hall_add_body),
-                new CoachMarks.Step(() -> binding.settingsButton,
-                        R.string.guide_hall_settings_title, R.string.guide_hall_settings_body));
-    }
-
-    private List<CoachMarks.Step> exhibitGuide() {
-        return Collections.singletonList(
-                new CoachMarks.Step(() -> binding.exhibitList.getChildAt(0),
-                        R.string.guide_hall_exhibit_title, R.string.guide_hall_exhibit_body));
+                () -> binding.exhibitList.getChildAt(0),
+                () -> binding.settingsButton,
+                () -> binding.addButton);
     }
 
     private void showHall(Hall hall) {

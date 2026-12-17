@@ -19,6 +19,7 @@ import com.scsa.docent.ui.common.Formats;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** 3. 홈. 내가 참여한 전시관 목록. */
 public class HomeFragment extends Fragment {
@@ -48,7 +49,7 @@ public class HomeFragment extends Fragment {
         viewModel.getHalls().observe(getViewLifecycleOwner(), halls -> {
             adapter.submit(halls);
             showMessage(binding, halls.isEmpty() ? getString(R.string.home_empty) : null);
-            CoachMarks.showOnce(this, CoachMarks.HOME, guide(binding));
+            CoachMarks.startOnce(this, guideTargets(binding));
         });
     }
 
@@ -59,22 +60,14 @@ public class HomeFragment extends Fragment {
         viewModel.load();
     }
 
-    /** 처음 온 사람에게 밝혀서 알려 줄 버튼들 */
-    private List<CoachMarks.Step> guide(FragmentHomeBinding binding) {
-        return Arrays.asList(
-                new CoachMarks.Step(null,
-                        R.string.guide_home_welcome_title, R.string.guide_home_welcome_body),
-                new CoachMarks.Step(() -> binding.createHallButton,
-                        R.string.guide_home_create_title, R.string.guide_home_create_body),
-                new CoachMarks.Step(() -> binding.joinHallButton,
-                        R.string.guide_home_join_title, R.string.guide_home_join_body),
-                new CoachMarks.Step(() -> binding.nfcButton,
-                        R.string.guide_home_nfc_title, R.string.guide_home_nfc_body),
-                new CoachMarks.Step(() -> requireActivity().findViewById(R.id.bottom_nav)
-                        .findViewById(R.id.galleryFragment),
-                        R.string.guide_home_gallery_title, R.string.guide_home_gallery_body),
-                new CoachMarks.Step(() -> binding.myButton,
-                        R.string.guide_home_my_title, R.string.guide_home_my_body));
+    /** 사용 가이드에서 차례로 밝힐 버튼들 */
+    private List<Supplier<View>> guideTargets(FragmentHomeBinding binding) {
+        return Arrays.asList(null,
+                () -> binding.createHallButton,
+                () -> binding.joinHallButton,
+                () -> binding.nfcButton,
+                () -> requireActivity().findViewById(R.id.bottom_nav).findViewById(R.id.galleryFragment),
+                () -> binding.myButton);
     }
 
     private static void showMessage(FragmentHomeBinding binding, @Nullable String message) {
