@@ -177,6 +177,17 @@ public class FakeStore {
         row.roles.put(userId, Hall.ROLE_ADMIN);
     }
 
+    /** 관리자 혼자 남았을 때만. 전시품·추억도 함께 지운다 */
+    void deleteHall(String hallId) {
+        HallRow row = requireAdmin(hallId);
+        if (row.roles.size() > 1) {
+            throw new IllegalStateException("다른 구성원이 모두 나간 뒤에 삭제할 수 있어요.");
+        }
+        memories.values().removeIf(m -> exhibits.get(m.exhibitId).hallId.equals(hallId));
+        exhibits.values().removeIf(e -> e.hallId.equals(hallId));
+        halls.remove(hallId);
+    }
+
     void removeMember(String hallId, String userId) {
         HallRow row = requireAdmin(hallId);
         requireAnotherAdmin(row, userId);

@@ -58,7 +58,10 @@ public class HallSettingsFragment extends Fragment {
         });
         binding.infoRow.setOnClickListener(v -> HallNameDialog.show(
                 requireContext(), viewModel.getHall().getValue(), viewModel::updateName));
-        binding.leaveButton.setOnClickListener(v -> confirmLeave());
+        binding.leaveButton.setOnClickListener(v -> {
+            if (canDelete()) confirmDelete();
+            else confirmLeave();
+        });
 
         viewModel.getHall().observe(getViewLifecycleOwner(), this::showHall);
         viewModel.getMembers().observe(getViewLifecycleOwner(), members -> showMembers());
@@ -67,6 +70,10 @@ public class HallSettingsFragment extends Fragment {
                 binding.progress.setVisibility(busy ? View.VISIBLE : View.INVISIBLE));
         viewModel.getLeft().observe(getViewLifecycleOwner(), left -> {
             UiUtil.toast(requireContext(), R.string.settings_left);
+            nav.popBackStack(R.id.homeFragment, false);
+        });
+        viewModel.getDeleted().observe(getViewLifecycleOwner(), deleted -> {
+            UiUtil.toast(requireContext(), R.string.settings_deleted);
             nav.popBackStack(R.id.homeFragment, false);
         });
         viewModel.getError().observe(getViewLifecycleOwner(), message -> {
@@ -91,6 +98,19 @@ public class HallSettingsFragment extends Fragment {
     private boolean isAdmin() {
         Hall hall = viewModel.getHall().getValue();
         return hall != null && hall.isAdmin();
+    }
+
+    /** 관리자 혼자 남았을 때만 전시관을 삭제할 수 있다 */
+    private boolean canDelete() {
+        List<Member> members = viewModel.getMembers().getValue();
+        return isAdmin() && members != null && members.size() == 1;
+    }
+
+    private void confirmDelete() {
+        Hall hall = viewModel.getHall().getValue();
+        if (hall == null) return;
+        confirm(R.string.settings_delete_title, getString(R.string.settings_delete_body, hall.getName()),
+                R.string.settings_delete, viewModel::deleteHall);
     }
 
     private void showHall(Hall hall) {
@@ -127,6 +147,8 @@ public class HallSettingsFragment extends Fragment {
         if (members == null || viewModel.getHall().getValue() == null) return;
 
         binding.memberCount.setText(getString(R.string.settings_members, members.size()));
+        // 관리자 혼자 남으면 나가기 대신 전시관 삭제
+        binding.leaveButton.setText(canDelete() ? R.string.settings_delete : R.string.settings_leave);
         binding.members.removeAllViews();
         for (Member m : members) {
             bindMember(ItemMemberBinding.inflate(getLayoutInflater(), binding.members, true), m);

@@ -115,6 +115,10 @@ public interface ApiService {
     @POST("/api/halls/{hallId}/members/{userId}/transfer-admin")
     Call<Void> transferAdmin(@Path("hallId") String hallId, @Path("userId") String userId);
 
+    /** 전시관 삭제 (ADMIN, 혼자 남았을 때만. 아니면 409) */
+    @DELETE("/api/halls/{hallId}")
+    Call<Void> deleteHall(@Path("hallId") String hallId);
+
     /** 구성원 내보내기 (ADMIN) */
     @DELETE("/api/halls/{hallId}/members/{userId}")
     Call<Void> removeMember(@Path("hallId") String hallId, @Path("userId") String userId);

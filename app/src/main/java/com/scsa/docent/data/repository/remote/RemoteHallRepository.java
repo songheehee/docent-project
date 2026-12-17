@@ -94,6 +94,11 @@ public class RemoteHallRepository implements HallRepository {
     }
 
     @Override
+    public void deleteHall(String hallId, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.deleteHall(hallId), callback);
+    }
+
+    @Override
     public void removeMember(String hallId, String userId, ResultCallback<Void> callback) {
         RemoteCall.enqueue(api.removeMember(hallId, userId), callback);
     }

@@ -46,6 +46,9 @@ public interface HallRepository {
     /** ADMIN: 관리자 넘기기. 관리자는 한 명이라 나는 일반 구성원이 된다 */
     void transferAdmin(String hallId, String userId, ResultCallback<Void> callback);
 
+    /** ADMIN: 전시관 삭제. 관리자 혼자 남았을 때만 (아니면 409) */
+    void deleteHall(String hallId, ResultCallback<Void> callback);
+
     /** ADMIN: 구성원 내보내기 */
     void removeMember(String hallId, String userId, ResultCallback<Void> callback);
 

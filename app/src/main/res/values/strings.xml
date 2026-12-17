@@ -69,6 +69,10 @@
     <string name="settings_leave_keep">추억은 두고 나가기</string>
     <string name="settings_leave_delete">내 추억도 삭제하고 나가기</string>
     <string name="settings_left">전시관에서 나왔어요.</string>
+    <string name="settings_delete">전시관 삭제</string>
+    <string name="settings_delete_title">전시관을 삭제할까요?</string>
+    <string name="settings_delete_body">\'%1$s\'의 전시품과 추억이 모두 지워지고 되돌릴 수 없어요.</string>
+    <string name="settings_deleted">전시관을 삭제했어요.</string>
     <string name="title_exhibit_register">전시품 등록</string>
     <string name="title_exhibit_edit">전시품 수정</string>
     <string name="title_nfc_write">태그 연결하기</string>

@@ -22,6 +22,7 @@ public class HallSettingsViewModel extends ViewModel {
     private final MutableLiveData<List<Memory>> visitorMemories = new MutableLiveData<>();
     private final MutableLiveData<Boolean> busy = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> left = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> deleted = new MutableLiveData<>();
     private final MutableLiveData<String> error = new MutableLiveData<>();
     private String hallId;
 
@@ -47,6 +48,10 @@ public class HallSettingsViewModel extends ViewModel {
 
     LiveData<Boolean> getLeft() {
         return left;
+    }
+
+    LiveData<Boolean> getDeleted() {
+        return deleted;
     }
 
     LiveData<String> getError() {
@@ -115,6 +120,11 @@ public class HallSettingsViewModel extends ViewModel {
 
     void leave(boolean deleteMemories) {
         if (start()) halls.leaveHall(hallId, deleteMemories, then(done -> left.setValue(true)));
+    }
+
+    /** 관리자 혼자 남았을 때만. 전시품·추억도 모두 지워진다 */
+    void deleteHall() {
+        if (start()) halls.deleteHall(hallId, then(done -> deleted.setValue(true)));
     }
 
     private boolean start() {
