@@ -23,10 +23,10 @@ public class RemoteHallRepository implements HallRepository {
     // ── 전시관 ──
 
     @Override
-    public void createHall(String name, String nickname, byte[] coverJpeg,
+    public void createHall(String name, String nickname, String color,
                            ResultCallback<Hall> callback) {
         RemoteCall.enqueue(api.createHall(RemoteCall.text(name),
-                RemoteCall.text(nickname), RemoteCall.jpeg("cover", coverJpeg)), callback);
+                RemoteCall.text(nickname), RemoteCall.text(color)), callback);
     }
 
     @Override
@@ -52,11 +52,6 @@ public class RemoteHallRepository implements HallRepository {
     @Override
     public void updateHallName(String hallId, String name, ResultCallback<Hall> callback) {
         RemoteCall.enqueue(api.updateHall(hallId, new HallInfoRequest(name)), callback);
-    }
-
-    @Override
-    public void updateCover(String hallId, byte[] coverJpeg, ResultCallback<Hall> callback) {
-        RemoteCall.enqueue(api.updateCover(hallId, RemoteCall.jpeg("cover", coverJpeg)), callback);
     }
 
     // ── 초대 코드 ──

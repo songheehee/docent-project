@@ -12,8 +12,8 @@ public interface HallRepository {
 
     // ── 전시관 ──
 
-    /** 전시관 열기. 연 사람이 ADMIN, 초대 코드는 서버가 만든다. nickname 과 coverJpeg 는 선택(null 가능) */
-    void createHall(String name, String nickname, byte[] coverJpeg, ResultCallback<Hall> callback);
+    /** 전시관 열기. 연 사람이 ADMIN, 초대 코드는 서버가 만든다. nickname 은 선택(null 가능), color 는 표지 색 키 */
+    void createHall(String name, String nickname, String color, ResultCallback<Hall> callback);
 
     void getMyHalls(ResultCallback<List<Hall>> callback);
 
@@ -21,9 +21,6 @@ public interface HallRepository {
 
     /** ADMIN */
     void updateHallName(String hallId, String name, ResultCallback<Hall> callback);
-
-    /** ADMIN */
-    void updateCover(String hallId, byte[] coverJpeg, ResultCallback<Hall> callback);
 
     // ── 초대 코드 ──
 

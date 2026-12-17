@@ -45,6 +45,14 @@
     <color name="gold_shadow">#9E7B52</color>
     <color name="wave_off">#5A4A3E</color>
 
+    <!-- 전시관 표지 색. 글자(on_daechu)가 잘 보이는 진한 톤만 둔다 -->
+    <color name="hall_ssuk">#6B7150</color>
+    <color name="hall_daechu">#6E3B2A</color>
+    <color name="hall_hwangto">#A47A4E</color>
+    <color name="hall_jjok">#3E5A6E</color>
+    <color name="hall_jaju">#7A4A5E</color>
+    <color name="hall_muk">#4A3F36</color>
+
     <!-- 로그인·마이 화면에서 쓰는 이름. 값은 위 색을 그대로 따른다 -->
     <color name="border">@color/line</color>
     <color name="ink">@color/muk</color>

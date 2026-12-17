@@ -41,41 +41,19 @@
             android:paddingTop="11dp"
             android:paddingBottom="14dp">
 
-            <FrameLayout
-                android:id="@+id/coverBox"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:background="@drawable/bg_photo_dash"
-                android:clipToOutline="true"
-                android:contentDescription="@string/create_cover">
-
-                <TextView
-                    android:id="@+id/coverHint"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:drawablePadding="6dp"
-                    android:gravity="center"
-                    android:text="@string/create_cover"
-                    android:textAppearance="@style/Text.Remuse.Sub"
-                    app:drawableTint="@color/hwangto"
-                    app:drawableTopCompat="@drawable/ic_picture" />
-
-                <ImageView
-                    android:id="@+id/coverImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:visibility="gone" />
-
-                <ProgressBar
-                    android:id="@+id/coverProgress"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_gravity="center"
-                    android:indeterminateTint="@color/daechu"
-                    android:visibility="gone" />
-            </FrameLayout>
+            <!-- 홈 목록에 보일 표지 미리보기. 이름을 쓰면 첫 글자가 바뀐다 -->
+            <TextView
+                android:id="@+id/coverText"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_hall_cover"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:textColor="@color/on_daechu"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                tools:text="우" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -93,6 +71,22 @@
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:maxLength="30" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/create_color"
+                android:textAppearance="@style/Text.Remuse.Label" />
+
+            <!-- 색 동그라미는 화면에서 채운다 -->
+            <LinearLayout
+                android:id="@+id/colorRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
 
             <TextView
                 android:layout_width="match_parent"

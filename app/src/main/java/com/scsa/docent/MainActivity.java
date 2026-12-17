@@ -6,6 +6,7 @@ import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.Toast;
 
@@ -169,12 +170,12 @@ public class MainActivity extends AppCompatActivity {
         playState = state;
         Memory m = state.memory;
         if (m != null) {
-            String name = Formats.nickname(this, m.getAuthorNickname(), m.isMine());
+            CharSequence name = Formats.nickname(this, m.getAuthorNickname(), m.isMine());
             binding.mini.miniInitial.setText(Formats.initial(m.getAuthorNickname()));
             binding.mini.miniTitle.setText(m.getTitle() == null || m.getTitle().isEmpty()
                     ? getString(R.string.memory_untitled) : m.getTitle());
             binding.mini.miniSub.setText(m.getExhibitTitle() == null
-                    ? name : name + " · " + m.getExhibitTitle());
+                    ? name : TextUtils.concat(name, " · ", m.getExhibitTitle()));
             binding.mini.miniPlay.setImageResource(state.playing ? R.drawable.ic_pause : R.drawable.ic_play);
             binding.mini.miniPlay.setContentDescription(
                     getString(state.playing ? R.string.mini_pause : R.string.mini_play));

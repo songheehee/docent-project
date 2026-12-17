@@ -45,7 +45,7 @@ public class FakeStore {
     private static final Gson GSON = new Gson();
 
     private static final class HallRow {
-        String id, name, inviteCode, coverUrl;
+        String id, name, inviteCode, color;
         final Map<String, String> roles = new LinkedHashMap<>(); // userId → ADMIN / MEMBER
         final Map<String, String> nicknames = new HashMap<>();   // 이 전시관에서만 쓰는 호칭
         final Map<String, Subject> subjects = new LinkedHashMap<>();
@@ -108,9 +108,9 @@ public class FakeStore {
         return toHall(requireMember(hallId));
     }
 
-    Hall createHall(String name, String nickname, byte[] cover) {
+    Hall createHall(String name, String nickname, String color) {
         HallRow row = addHall(newId("hall"), name, newInviteCode());
-        row.coverUrl = save(cover);
+        row.color = color;
         row.roles.put(ME, Hall.ROLE_ADMIN);
         row.nicknames.put(ME, nickname);
         return toHall(row);
@@ -119,12 +119,6 @@ public class FakeStore {
     Hall updateHallName(String hallId, String name) {
         HallRow row = requireAdmin(hallId);
         row.name = name;
-        return toHall(row);
-    }
-
-    Hall updateCover(String hallId, byte[] cover) {
-        HallRow row = requireAdmin(hallId);
-        row.coverUrl = save(cover);
         return toHall(row);
     }
 
@@ -438,7 +432,7 @@ public class FakeStore {
         }
         String role = row.roles.get(ME);
         return make(Hall.class, "id", row.id, "name", row.name,
-                "coverUrl", row.coverUrl, "memberCount", row.roles.size(),
+                "color", row.color, "memberCount", row.roles.size(),
                 "exhibitCount", exhibitCount, "myRole", role, "myNickname", row.nicknames.get(ME),
                 "inviteCode", Hall.ROLE_ADMIN.equals(role) ? row.inviteCode : null);
     }

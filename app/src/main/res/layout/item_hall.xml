@@ -1,66 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 전시관 카드. 왼쪽 표지는 고른 색 위에 이름 첫 글자 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/gap"
     android:background="@drawable/bg_card"
-    android:clipToOutline="true"
-    android:orientation="vertical">
+    android:gravity="center_vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
 
-    <ImageView
-        android:id="@+id/coverImage"
-        android:layout_width="match_parent"
-        android:layout_height="86dp"
-        android:background="@color/photo"
+    <TextView
+        android:id="@+id/coverText"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_hall_cover"
+        android:gravity="center"
         android:importantForAccessibility="no"
-        android:scaleType="center"
-        android:src="@drawable/ic_picture"
-        app:tint="@color/hwangto" />
+        android:textColor="@color/on_daechu"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        tools:text="우" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="11dp">
+        android:layout_marginHorizontal="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/nameText"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/Text.Remuse.CardTitle"
+            tools:text="우리 가족의 이야기" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/nameText"
-                android:ellipsize="end"
-                android:maxLines="1"
-                tools:text="우리 가족의 이야기"
-                android:textAppearance="@style/Text.Remuse.CardTitle" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/countText"
-                    tools:text="전시품 12 · 추억 28"
-                    android:textAppearance="@style/Text.Remuse.Caption" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <ImageView
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_chevron" />
+        <TextView
+            android:id="@+id/countText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/Text.Remuse.Caption"
+            tools:text="전시품 12 · 구성원 4" />
     </LinearLayout>
+
+    <ImageView
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron" />
 </LinearLayout>

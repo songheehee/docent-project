@@ -19,7 +19,13 @@
 
     <string name="title_create_hall">새 전시관 열기</string>
     <string name="title_join_hall">초대 코드로 참여</string>
-    <string name="create_cover">대표 사진 고르기 (선택)</string>
+    <string name="create_color">전시관 색</string>
+    <string name="color_ssuk">쑥색</string>
+    <string name="color_daechu">대추색</string>
+    <string name="color_hwangto">황토색</string>
+    <string name="color_jjok">쪽빛</string>
+    <string name="color_jaju">자주색</string>
+    <string name="color_muk">먹색</string>
     <string name="create_name">전시관 이름</string>
     <string name="create_name_hint">예) 우리 가족의 이야기</string>
     <string name="create_nickname">이 전시관에서 나를 부르는 이름</string>
@@ -92,7 +98,7 @@
     <string name="hall_capsule_info">타임캡슐 · %1$s년 공개</string>
     <string name="hall_exhibits_empty">아직 전시품이 없어요.\n+ 버튼을 눌러 첫 전시품을 올려 보세요.</string>
     <string name="hall_voices_empty">아직 들을 수 있는 추억이 없어요.</string>
-    <string name="nickname_me">%1$s (본인)</string>
+    <string name="me_badge">나</string>
     <string name="voice_counts">추억 %1$d · 전시품 %2$d</string>
     <string name="voice_visitor_title">방문자가 남긴 추억</string>
     <string name="voice_visitor_hint">구성원만 들을 수 있어요</string>

@@ -1,6 +1,8 @@
 package com.scsa.docent.ui.common;
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.User;
@@ -19,9 +21,14 @@ public final class Formats {
         return isoDate.substring(0, 10).replace('-', '.');
     }
 
-    /** 내 호칭이면 뒤에 (본인)을 붙인다. */
-    public static String nickname(Context context, String nickname, boolean me) {
-        return me ? context.getString(R.string.nickname_me, nickname) : nickname;
+    /** 내 호칭이면 뒤에 작은 "나" 뱃지를 붙인다. */
+    public static CharSequence nickname(Context context, String nickname, boolean me) {
+        if (!me) return nickname;
+        SpannableStringBuilder text = new SpannableStringBuilder(nickname == null ? "" : nickname);
+        int start = text.length();
+        text.append(context.getString(R.string.me_badge));
+        text.setSpan(new MeBadgeSpan(context), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return text;
     }
 
     /** 2022-08-15T09:30:12 → 2022.08.15 09:30. 시각이 없으면 날짜만 */

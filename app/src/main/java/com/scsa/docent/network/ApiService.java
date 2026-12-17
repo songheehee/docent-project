@@ -72,12 +72,12 @@ public interface ApiService {
 
     // ───────── ③ 전시관 / 초대 코드 / 구성원 ─────────
 
-    /** 전시관 열기 (대표 사진은 선택) */
+    /** 전시관 열기 (호칭은 선택) */
     @Multipart
     @POST("/api/halls")
     Call<Hall> createHall(@Part("name") RequestBody name,
                           @Part("nickname") RequestBody nickname,
-                          @Part MultipartBody.Part cover);
+                          @Part("color") RequestBody color);
 
     @GET("/api/halls")
     Call<List<Hall>> getMyHalls();
@@ -87,10 +87,6 @@ public interface ApiService {
 
     @PUT("/api/halls/{hallId}")
     Call<Hall> updateHall(@Path("hallId") String hallId, @Body HallInfoRequest request);
-
-    @Multipart
-    @POST("/api/halls/{hallId}/cover")
-    Call<Hall> updateCover(@Path("hallId") String hallId, @Part MultipartBody.Part cover);
 
     /** 초대 코드 다시 만들기 (ADMIN) */
     @POST("/api/halls/{hallId}/invite-code")

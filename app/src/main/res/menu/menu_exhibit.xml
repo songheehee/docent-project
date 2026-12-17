@@ -1,5 +1,5 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/edit" android:title="@string/title_exhibit_edit" />
+    <item android:id="@+id/editExhibit" android:title="@string/title_exhibit_edit" />
     <item android:id="@+id/linkTag" android:title="@string/title_nfc_write" />
     <item android:id="@+id/delete" android:title="@string/exhibit_delete" />
 </menu>

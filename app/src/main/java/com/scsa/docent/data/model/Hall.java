@@ -12,7 +12,7 @@ public class Hall {
 
     private String id;
     private String name;
-    private String coverUrl;     // 대표 사진 API 주소 (없으면 null)
+    private String color;        // 표지 색 (ui.common.HallColors 의 키)
     private String inviteCode;   // 관리자에게만 내려옴 (MEMBER 는 null)
     private int memberCount;
     private int exhibitCount;
@@ -33,7 +33,7 @@ public class Hall {
 
     public String getId() { return id; }
     public String getName() { return name; }
-    public String getCoverUrl() { return coverUrl; }
+    public String getColor() { return color; }
     public String getInviteCode() { return inviteCode; }
     public int getMemberCount() { return memberCount; }
     public int getExhibitCount() { return exhibitCount; }
