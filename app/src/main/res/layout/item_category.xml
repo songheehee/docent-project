@@ -4,4 +4,4 @@
     style="@style/Widget.Remuse.Chip"
     android:background="@drawable/bg_chip"
     android:textColor="@color/chip_text"
-    tools:text="기념관" />
+    tools:text="전시관" />
