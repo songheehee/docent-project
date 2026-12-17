@@ -13,12 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 
 import com.scsa.docent.R;
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.ItemVoiceBinding;
 import com.scsa.docent.databinding.ItemVoiceMemoryBinding;
 import com.scsa.docent.ui.common.Formats;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
@@ -32,6 +34,7 @@ class VoiceAdapter extends RecyclerView.Adapter<VoiceAdapter.Holder> {
     private final Consumer<Memory> onMemoryClick;
     private List<VoiceRows.Row> rows = Collections.emptyList();
     private User me;
+    private Playback.State now;
 
     VoiceAdapter(Consumer<VoiceGroup> onPersonClick, Consumer<Memory> onMemoryClick) {
         this.onPersonClick = onPersonClick;
@@ -42,6 +45,19 @@ class VoiceAdapter extends RecyclerView.Adapter<VoiceAdapter.Holder> {
     void submit(List<VoiceRows.Row> newRows, User newMe) {
         rows = newRows;
         me = newMe;
+        notifyDataSetChanged();
+    }
+
+    /** 펼쳐 놓은 추억들. 하나를 누르면 이 순서대로 이어 듣는다. */
+    List<Memory> shownMemories() {
+        List<Memory> list = new ArrayList<>();
+        for (VoiceRows.Row row : rows) if (row.memory != null) list.add(row.memory);
+        return list;
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    void setNowPlaying(Playback.State state) {
+        now = state;
         notifyDataSetChanged();
     }
 
@@ -102,6 +118,8 @@ class VoiceAdapter extends RecyclerView.Adapter<VoiceAdapter.Holder> {
         String exhibit = m.getExhibitTitle();
         b.exhibitText.setText(m.isVisitor() ? m.getAuthorNickname() + " · " + exhibit : exhibit);
         b.durationText.setText(Formats.duration(m.getDurationMs()));
+        b.playIcon.setImageResource(now != null && now.isPlaying(m)
+                ? R.drawable.ic_pause : R.drawable.ic_play);
         b.getRoot().setOnClickListener(v -> onMemoryClick.accept(m));
     }
 

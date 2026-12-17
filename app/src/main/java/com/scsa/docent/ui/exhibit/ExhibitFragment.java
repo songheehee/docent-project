@@ -22,6 +22,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.User;
@@ -66,8 +67,10 @@ public class ExhibitFragment extends Fragment {
         nav = NavHostFragment.findNavController(this);
         exhibitId = requireArguments().getString("exhibitId");
 
-        adapter = new MemoryAdapter(this::openPlayer);
+        // 누른 추억부터 이 전시품의 추억을 차례로 듣는다
+        adapter = new MemoryAdapter(memory -> Playback.get().play(adapter.getMemories(), memory));
         binding.memoryList.setAdapter(adapter);
+        Playback.get().getState().observe(getViewLifecycleOwner(), adapter::setNowPlaying);
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.moreButton.setOnClickListener(v -> showMenu());
         binding.recordButton.setOnClickListener(v -> open(R.id.recordFragment));
@@ -266,13 +269,6 @@ public class ExhibitFragment extends Fragment {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete, (dialog, which) -> viewModel.delete())
                 .show();
-    }
-
-    private void openPlayer(Memory memory) {
-        Bundle args = new Bundle();
-        args.putString("exhibitId", exhibitId);
-        args.putString("memoryId", memory.getId());
-        nav.navigate(R.id.playerFragment, args);
     }
 
     private void open(int destination) {

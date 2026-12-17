@@ -11,6 +11,7 @@
     android:paddingVertical="10dp">
 
     <ImageView
+        android:id="@+id/playIcon"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:background="@drawable/bg_gold_ring"

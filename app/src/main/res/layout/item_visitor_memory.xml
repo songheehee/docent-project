@@ -18,6 +18,7 @@
         android:paddingEnd="6dp">
 
         <ImageView
+            android:id="@+id/playIcon"
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:background="@drawable/bg_fab"

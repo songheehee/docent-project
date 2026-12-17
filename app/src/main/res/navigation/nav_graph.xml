@@ -158,15 +158,6 @@
         <argument android:name="exhibitId" app:argType="string" />
     </fragment>
 
-    <!-- 14 재생 모드 (B) -->
-    <fragment
-        android:id="@+id/playerFragment"
-        android:name="com.scsa.docent.ui.player.PlayerFragment"
-        android:label="@string/title_player">
-        <argument android:name="exhibitId" app:argType="string" />
-        <argument android:name="memoryId" app:argType="string" />
-    </fragment>
-
     <!-- 15 타임캡슐 잠금 (B) -->
     <fragment
         android:id="@+id/capsuleFragment"
@@ -181,16 +172,6 @@
         android:name="com.scsa.docent.ui.record.RecordFragment"
         android:label="@string/title_record">
         <argument android:name="exhibitId" app:argType="string" />
-    </fragment>
-
-    <!-- 17 추억 확인 · 등록 (B) -->
-    <fragment
-        android:id="@+id/recordConfirmFragment"
-        android:name="com.scsa.docent.ui.record.RecordConfirmFragment"
-        android:label="@string/title_record_confirm">
-        <argument android:name="exhibitId" app:argType="string" />
-        <argument android:name="audioPath" app:argType="string" />
-        <argument android:name="durationMs" app:argType="long" />
     </fragment>
 
     <!-- 18 추억 남기기, 방문자 (B) -->

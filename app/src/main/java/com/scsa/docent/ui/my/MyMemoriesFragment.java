@@ -14,10 +14,13 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.DialogMemoryTitleBinding;
 import com.scsa.docent.databinding.FragmentMyListBinding;
 import com.scsa.docent.util.UiUtil;
+
+import java.util.List;
 
 /** 마이 → 녹음한 추억. 듣고, 제목을 고치고, 지운다. */
 public class MyMemoriesFragment extends Fragment implements MyMemoryAdapter.Listener {
@@ -38,6 +41,7 @@ public class MyMemoriesFragment extends Fragment implements MyMemoryAdapter.List
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         MyMemoryAdapter adapter = new MyMemoryAdapter(this);
         binding.list.setAdapter(adapter);
+        Playback.get().getState().observe(getViewLifecycleOwner(), adapter::setNowPlaying);
 
         viewModel.getMemories().observe(getViewLifecycleOwner(), memories -> {
             adapter.submit(memories);
@@ -63,10 +67,8 @@ public class MyMemoriesFragment extends Fragment implements MyMemoryAdapter.List
             UiUtil.toast(requireContext(), R.string.my_memory_locked);
             return;
         }
-        Bundle args = new Bundle();
-        args.putString("exhibitId", memory.getExhibitId());
-        args.putString("memoryId", memory.getId());
-        nav.navigate(R.id.playerFragment, args);
+        List<Memory> memories = viewModel.getMemories().getValue();
+        Playback.get().play(memories == null ? List.of(memory) : memories, memory);
     }
 
     @Override

@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.scsa.docent.R;
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.ItemMemoryBinding;
 import com.scsa.docent.ui.common.Formats;
@@ -22,6 +23,7 @@ import java.util.function.Consumer;
 class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
     private final Consumer<Memory> onClick;
     private List<Memory> memories = Collections.emptyList();
+    private Playback.State now;
 
     MemoryAdapter(Consumer<Memory> onClick) {
         this.onClick = onClick;
@@ -30,6 +32,17 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
     @SuppressLint("NotifyDataSetChanged")
     void submit(List<Memory> newMemories) {
         memories = newMemories;
+        notifyDataSetChanged();
+    }
+
+    List<Memory> getMemories() {
+        return memories;
+    }
+
+    /** 듣고 있는 추억은 멈춤 모양으로 보여준다. */
+    @SuppressLint("NotifyDataSetChanged")
+    void setNowPlaying(Playback.State state) {
+        now = state;
         notifyDataSetChanged();
     }
 
@@ -52,6 +65,8 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
         b.infoText.setText(context.getString(
                 R.string.memory_info, title, Formats.monthDay(m.getCreatedAt())));
         b.durationText.setText(Formats.duration(m.getDurationMs()));
+        b.playIcon.setImageResource(now != null && now.isPlaying(m)
+                ? R.drawable.ic_pause_small : R.drawable.ic_play_small);
         b.getRoot().setContentDescription(
                 context.getString(R.string.memory_play, m.getAuthorNickname()) + ", " + title);
         b.getRoot().setOnClickListener(v -> onClick.accept(m));

@@ -74,6 +74,7 @@ public class VoiceRecorder {
     /** @throws IOException 다른 앱이 마이크를 쓰고 있는 등 녹음을 시작할 수 없을 때 */
     public void start() throws IOException {
         if (state.getValue() != State.IDLE) return;
+        Playback.get().pause(); // 듣던 추억이 녹음에 들어가지 않게
         file = AudioFiles.newFile(context);
         recorder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 ? new MediaRecorder(context) : new MediaRecorder();

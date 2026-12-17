@@ -11,6 +11,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Memory;
@@ -41,8 +42,10 @@ public class HallFragment extends Fragment {
 
         exhibitAdapter = new ExhibitAdapter(this::openExhibit, this::linkTag);
         binding.exhibitList.setAdapter(exhibitAdapter);
-        voiceAdapter = new VoiceAdapter(this::toggleVoice, this::openMemory);
+        voiceAdapter = new VoiceAdapter(this::toggleVoice,
+                memory -> Playback.get().play(voiceAdapter.shownMemories(), memory));
         binding.voiceList.setAdapter(voiceAdapter);
+        Playback.get().getState().observe(getViewLifecycleOwner(), voiceAdapter::setNowPlaying);
 
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.settingsButton.setOnClickListener(v -> openWithHall(R.id.hallSettingsFragment));
@@ -140,13 +143,6 @@ public class HallFragment extends Fragment {
         Bundle args = new Bundle();
         args.putString("exhibitId", exhibit.getId());
         nav.navigate(R.id.nfcWriteFragment, args);
-    }
-
-    private void openMemory(Memory memory) {
-        Bundle args = new Bundle();
-        args.putString("exhibitId", memory.getExhibitId());
-        args.putString("memoryId", memory.getId());
-        nav.navigate(R.id.playerFragment, args);
     }
 
     private void openWithHall(int destination) {

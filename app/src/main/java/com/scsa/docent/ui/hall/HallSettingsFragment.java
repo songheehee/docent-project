@@ -20,6 +20,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Memory;
@@ -66,6 +67,7 @@ public class HallSettingsFragment extends Fragment {
         viewModel.getHall().observe(getViewLifecycleOwner(), this::showHall);
         viewModel.getMembers().observe(getViewLifecycleOwner(), members -> showMembers());
         viewModel.getVisitorMemories().observe(getViewLifecycleOwner(), memories -> showVisitorMemories());
+        Playback.get().getState().observe(getViewLifecycleOwner(), state -> showVisitorMemories());
         viewModel.getBusy().observe(getViewLifecycleOwner(), busy ->
                 binding.progress.setVisibility(busy ? View.VISIBLE : View.INVISIBLE));
         viewModel.getLeft().observe(getViewLifecycleOwner(), left -> {
@@ -205,26 +207,23 @@ public class HallSettingsFragment extends Fragment {
         binding.visitorEmpty.setVisibility(expanded && memories.isEmpty() ? View.VISIBLE : View.GONE);
         binding.visitorMemories.removeAllViews();
         if (!expanded) return;
+        Playback.State now = Playback.get().getState().getValue();
+        List<Memory> queue = memories;
         for (Memory m : memories) {
             ItemVisitorMemoryBinding item = ItemVisitorMemoryBinding.inflate(
                     getLayoutInflater(), binding.visitorMemories, true);
             item.nameText.setText(m.getAuthorNickname());
             item.infoText.setText(getString(R.string.settings_visitor_info, m.getExhibitTitle(),
                     Formats.date(m.getCreatedAt()), Formats.duration(m.getDurationMs())));
-            item.playArea.setOnClickListener(v -> play(m));
+            item.playIcon.setImageResource(now != null && now.isPlaying(m)
+                    ? R.drawable.ic_pause : R.drawable.ic_play);
+            item.playArea.setOnClickListener(v -> Playback.get().play(queue, m));
             item.deleteButton.setContentDescription(
                     getString(R.string.settings_visitor_delete, m.getAuthorNickname()));
             item.deleteButton.setOnClickListener(v -> confirm(R.string.settings_visitor_delete_title,
                     getString(R.string.settings_visitor_delete_body, m.getAuthorNickname()),
                     R.string.delete, () -> viewModel.deleteMemory(m)));
         }
-    }
-
-    private void play(Memory m) {
-        Bundle args = new Bundle();
-        args.putString("exhibitId", m.getExhibitId());
-        args.putString("memoryId", m.getId());
-        nav.navigate(R.id.playerFragment, args);
     }
 
     /** 내 추억을 남길지 지울지 고르고 나간다. */

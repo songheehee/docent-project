@@ -74,6 +74,10 @@ dependencies {
     // 사진 로딩 (서버 사진 API 에 로그인 토큰 헤더를 붙여서 받는다)
     implementation(libs.glide)
 
+    // 추억 재생: 화면을 꺼도 이어 듣고 알림창·잠금 화면에서 조절한다
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

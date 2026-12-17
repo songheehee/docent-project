@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 16. 추억 남기기. 녹음하고, 마치면 같은 화면에서 미리 듣고 제목을 붙여 등록한다 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -36,7 +37,6 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/screen_padding"
             android:paddingTop="12dp"
@@ -87,44 +87,264 @@
                     android:text="@string/record_self" />
             </LinearLayout>
 
-            <FrameLayout
-                android:layout_width="168dp"
-                android:layout_height="168dp"
-                android:layout_marginTop="28dp"
-                android:background="@drawable/bg_record_rings">
-
-                <ImageButton
-                    android:id="@+id/mainButton"
-                    android:layout_width="96dp"
-                    android:layout_height="96dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_record_button"
-                    android:contentDescription="@string/record_start"
-                    android:scaleType="center"
-                    android:src="@drawable/ic_mic_large"
-                    app:tint="@color/on_daechu" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/timeText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:fontFeatureSettings="tnum"
-                android:letterSpacing="0.04"
-                android:textAppearance="@style/Text.Remuse.Body"
-                android:textSize="28sp"
-                tools:text="00:00" />
-
-            <TextView
-                android:id="@+id/hintText"
+            <!-- 녹음하는 동안: 녹음 버튼이 남은 공간의 가운데에 온다 -->
+            <LinearLayout
+                android:id="@+id/recordPanel"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:accessibilityLiveRegion="polite"
-                android:gravity="center"
-                android:textAppearance="@style/Text.Remuse.Caption"
-                tools:text="@string/record_hint_idle" />
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:layout_weight="1" />
+
+                <FrameLayout
+                    android:layout_width="168dp"
+                    android:layout_height="168dp"
+                    android:background="@drawable/bg_record_rings">
+
+                    <ImageButton
+                        android:id="@+id/mainButton"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_record_button"
+                        android:contentDescription="@string/record_start"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_mic_large"
+                        app:tint="@color/on_daechu" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/timeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFeatureSettings="tnum"
+                    android:letterSpacing="0.04"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textSize="28sp"
+                    tools:text="00:00" />
+
+                <TextView
+                    android:id="@+id/hintText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:textAppearance="@style/Text.Remuse.Caption"
+                    tools:text="@string/record_hint_idle" />
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:minWidth="72dp"
+                        android:orientation="vertical">
+
+                        <ImageButton
+                            android:id="@+id/redoButton"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_circle_line"
+                            android:contentDescription="@string/record_redo"
+                            android:scaleType="center"
+                            android:src="@drawable/ic_redo" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:importantForAccessibility="no"
+                            android:text="@string/record_redo"
+                            android:textAppearance="@style/Text.Remuse.Body"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:minWidth="72dp"
+                        android:orientation="vertical">
+
+                        <ImageButton
+                            android:id="@+id/pauseButton"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_avatar"
+                            android:backgroundTint="@color/sand"
+                            android:contentDescription="@string/record_pause"
+                            android:scaleType="center"
+                            android:src="@drawable/ic_pause" />
+
+                        <TextView
+                            android:id="@+id/pauseLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:importantForAccessibility="no"
+                            android:text="@string/record_pause"
+                            android:textAppearance="@style/Text.Remuse.Body"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:minWidth="72dp"
+                        android:orientation="vertical">
+
+                        <ImageButton
+                            android:id="@+id/doneButton"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_avatar"
+                            android:backgroundTint="@color/ssuk"
+                            android:contentDescription="@string/record_done"
+                            android:scaleType="center"
+                            android:src="@drawable/ic_check"
+                            app:tint="@color/on_daechu" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:importantForAccessibility="no"
+                            android:text="@string/record_done"
+                            android:textAppearance="@style/Text.Remuse.Body"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 녹음을 마친 뒤: 미리 듣고 제목을 붙여 등록한다 -->
+            <LinearLayout
+                android:id="@+id/confirmPanel"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/confirm_preview"
+                        android:textAppearance="@style/Text.Remuse.Label" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical">
+
+                        <ImageButton
+                            android:id="@+id/playButton"
+                            android:layout_width="@dimen/touch_min"
+                            android:layout_height="@dimen/touch_min"
+                            android:background="@drawable/bg_record_button"
+                            android:contentDescription="@string/confirm_preview"
+                            android:padding="13dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_play"
+                            app:tint="@color/on_daechu" />
+
+                        <com.scsa.docent.ui.common.WaveformView
+                            android:id="@+id/waveform"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/previewTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/Text.Remuse.Caption"
+                            tools:text="00:58" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:labelFor="@id/titleInput"
+                    android:text="@string/confirm_title"
+                    android:textAppearance="@style/Text.Remuse.Label" />
+
+                <EditText
+                    android:id="@+id/titleInput"
+                    style="@style/Widget.Remuse.Input"
+                    android:hint="@string/confirm_title_hint"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:maxLength="50" />
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="20dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/rerecordButton"
+                        style="@style/Widget.Remuse.Button.Line"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/confirm_redo"
+                        app:icon="@drawable/ic_redo"
+                        app:iconSize="18dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/saveButton"
+                        style="@style/Widget.Remuse.Button"
+                        android:layout_width="0dp"
+                        android:layout_weight="2"
+                        android:text="@string/confirm_save" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/errorText"
@@ -136,108 +356,6 @@
                 android:textAppearance="@style/Text.Remuse.Sub"
                 android:textColor="@color/daechu"
                 android:visibility="gone" />
-
-            <Space
-                android:layout_width="1dp"
-                android:layout_height="20dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:minWidth="72dp"
-                    android:orientation="vertical">
-
-                    <ImageButton
-                        android:id="@+id/redoButton"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:background="@drawable/bg_circle_line"
-                        android:contentDescription="@string/record_redo"
-                        android:scaleType="center"
-                        android:src="@drawable/ic_redo" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:importantForAccessibility="no"
-                        android:text="@string/record_redo"
-                        android:textAppearance="@style/Text.Remuse.Body"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:minWidth="72dp"
-                    android:orientation="vertical">
-
-                    <ImageButton
-                        android:id="@+id/pauseButton"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:background="@drawable/bg_avatar"
-                        android:backgroundTint="@color/sand"
-                        android:contentDescription="@string/record_pause"
-                        android:scaleType="center"
-                        android:src="@drawable/ic_pause" />
-
-                    <TextView
-                        android:id="@+id/pauseLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:importantForAccessibility="no"
-                        android:text="@string/record_pause"
-                        android:textAppearance="@style/Text.Remuse.Body"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:minWidth="72dp"
-                    android:orientation="vertical">
-
-                    <ImageButton
-                        android:id="@+id/doneButton"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:background="@drawable/bg_avatar"
-                        android:backgroundTint="@color/ssuk"
-                        android:contentDescription="@string/record_done"
-                        android:scaleType="center"
-                        android:src="@drawable/ic_check"
-                        app:tint="@color/on_daechu" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:importantForAccessibility="no"
-                        android:text="@string/record_done"
-                        android:textAppearance="@style/Text.Remuse.Body"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

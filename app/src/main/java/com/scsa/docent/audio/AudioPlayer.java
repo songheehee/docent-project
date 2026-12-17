@@ -48,6 +48,7 @@ public class AudioPlayer {
 
     public void open(File file, boolean playWhenReady) {
         release();
+        if (playWhenReady) Playback.get().pause(); // 듣던 추억과 겹치지 않게
         player = new MediaPlayer();
         player.setAudioAttributes(SPEECH);
         player.setOnPreparedListener(p -> {
