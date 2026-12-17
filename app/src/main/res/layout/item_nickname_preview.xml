@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 내 호칭 미리보기: 전시관 하나에서 내 추억이 어떻게 보이는지 -->
+<!-- 전시관 하나에서 쓰는 내 호칭. 누르면 바꾼다 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Widget.Remuse.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -40,15 +41,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_s"
+                android:ellipsize="end"
+                android:maxWidth="180dp"
+                android:maxLines="1"
                 android:textSize="@dimen/text_body" />
 
             <TextView
                 android:id="@+id/text_name"
                 style="@style/Text.Remuse.Caption"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/space_xs"
+                android:layout_marginHorizontal="@dimen/space_s"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textSize="@dimen/text_small" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_edit"
+                app:tint="@color/muk_light" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

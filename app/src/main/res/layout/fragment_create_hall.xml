@@ -127,6 +127,23 @@
                 android:maxLength="10"
                 android:visibility="gone" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/nicknameInput"
+                android:text="@string/create_nickname"
+                android:textAppearance="@style/Text.Remuse.Label" />
+
+            <EditText
+                android:id="@+id/nicknameInput"
+                style="@style/Widget.Remuse.Input"
+                android:hint="@string/hall_nickname_hint"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="30" />
+
             <LinearLayout
                 style="@style/Widget.Remuse.Row"
                 android:layout_marginTop="14dp"

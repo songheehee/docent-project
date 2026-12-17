@@ -1,5 +1,6 @@
 package com.scsa.docent.data.repository;
 
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Memory;
 
 import java.io.File;
@@ -12,9 +13,12 @@ public interface MemoryRepository {
     void addMemory(String exhibitId, File audioFile, long durationMs, String type, String title,
                    ResultCallback<Memory> callback);
 
-    /** 방문자 추억 남기기: 이름 + 녹음. 남긴 뒤에는 다시 들을 수 없다 */
+    /** 방문자 추억 남기기: 이름 + 녹음 */
     void addVisitorMemory(String exhibitId, File audioFile, long durationMs, String visitorName,
                           ResultCallback<Void> callback);
+
+    /** 방문자 화면: 사진, 추억 개수, 내가 방문자로 남긴 추억 */
+    void getVisit(String exhibitId, ResultCallback<Visit> callback);
 
     /** 전시품의 추억 목록 (구성원만, 최신순) */
     void getMemories(String exhibitId, ResultCallback<List<Memory>> callback);

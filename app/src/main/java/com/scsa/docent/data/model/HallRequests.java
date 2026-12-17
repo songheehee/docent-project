@@ -26,6 +26,15 @@ public final class HallRequests {
         }
     }
 
+    /** 이 전시관에서의 내 호칭. null 이면 기본 호칭을 쓴다 */
+    public static class NicknameRequest {
+        private final String nickname;
+
+        public NicknameRequest(String nickname) {
+            this.nickname = nickname;
+        }
+    }
+
     /** 초대 코드로 찾은 전시관 미리보기 (구성원이 아니어도 볼 수 있는 정보만) */
     public static class InvitePreview {
         private String hallId;

@@ -50,6 +50,12 @@ public class MeViewModel extends ViewModel {
         me.setValue(user);
     }
 
+    /** 전시관 호칭 칸에 적은 값. 비웠거나 기본 호칭과 같으면 기본 호칭을 쓰도록 null */
+    public String hallNickname(String typed) {
+        User user = me.getValue();
+        return typed.isEmpty() || (user != null && typed.equals(user.getNickname())) ? null : typed;
+    }
+
     public void clear() {
         me.setValue(null);
     }

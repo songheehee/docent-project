@@ -12,8 +12,8 @@ public interface HallRepository {
 
     // ── 전시관 ──
 
-    /** 전시관 열기. 연 사람이 ADMIN, 초대 코드는 서버가 만든다. coverJpeg 는 선택(null 가능) */
-    void createHall(String name, String category, byte[] coverJpeg, ResultCallback<Hall> callback);
+    /** 전시관 열기. 연 사람이 ADMIN, 초대 코드는 서버가 만든다. nickname 과 coverJpeg 는 선택(null 가능) */
+    void createHall(String name, String category, String nickname, byte[] coverJpeg, ResultCallback<Hall> callback);
 
     void getMyHalls(ResultCallback<List<Hall>> callback);
 
@@ -33,10 +33,13 @@ public interface HallRepository {
     /** 6자리 코드로 전시관 찾기 (없는 코드면 404 오류) */
     void findInvite(String code, ResultCallback<InvitePreview> callback);
 
-    /** 초대 코드로 참여 → MEMBER */
-    void joinHall(String code, ResultCallback<Hall> callback);
+    /** 초대 코드로 참여 → MEMBER. nickname 은 이 전시관에서의 호칭(null 이면 기본 호칭) */
+    void joinHall(String code, String nickname, ResultCallback<Hall> callback);
 
     // ── 구성원 ──
+
+    /** 이 전시관에서의 내 호칭. null 이면 기본 호칭으로 돌아간다 */
+    void updateMyNickname(String hallId, String nickname, ResultCallback<Hall> callback);
 
     void getMembers(String hallId, ResultCallback<List<Member>> callback);
 

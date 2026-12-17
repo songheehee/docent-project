@@ -1,5 +1,6 @@
 package com.scsa.docent.data.fake;
 
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.repository.MemoryRepository;
 import com.scsa.docent.data.repository.ResultCallback;
@@ -26,6 +27,11 @@ public class FakeMemoryRepository implements MemoryRepository {
                                  String visitorName, ResultCallback<Void> callback) {
         executor.runVoid(() -> store.addVisitorMemory(exhibitId, audioFile, durationMs, visitorName),
                 callback);
+    }
+
+    @Override
+    public void getVisit(String exhibitId, ResultCallback<Visit> callback) {
+        executor.run(() -> store.getVisit(exhibitId), callback);
     }
 
     @Override

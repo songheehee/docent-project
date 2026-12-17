@@ -2,7 +2,7 @@ package com.scsa.docent.data.repository;
 
 import com.scsa.docent.data.model.User;
 
-/** 내 정보와 내 호칭. 호칭은 본인만 바꿀 수 있고 모든 전시관에 똑같이 보인다 */
+/** 내 정보와 기본 호칭. 전시관별 호칭은 HallRepository 에서 바꾼다 */
 public interface UserRepository {
 
     void getMe(ResultCallback<User> callback);

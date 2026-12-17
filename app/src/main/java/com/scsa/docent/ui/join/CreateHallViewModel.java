@@ -73,8 +73,11 @@ public class CreateHallViewModel extends AndroidViewModel {
         });
     }
 
-    /** @param customCategory 직접 입력을 골랐을 때 쓸 성격 */
-    void save(String name, String customCategory) {
+    /**
+     * @param customCategory 직접 입력을 골랐을 때 쓸 성격
+     * @param nickname 이 전시관에서의 호칭. null 이면 기본 호칭
+     */
+    void save(String name, String customCategory, String nickname) {
         if (Boolean.TRUE.equals(saving.getValue())) return;
         String chosen = category.getValue().isEmpty() ? customCategory : category.getValue();
         if (name.isEmpty() || chosen.isEmpty()) {
@@ -88,7 +91,7 @@ public class CreateHallViewModel extends AndroidViewModel {
         executor.execute(() -> {
             try {
                 byte[] cover = path == null ? null : Files.readAllBytes(new File(path).toPath());
-                upload(name, chosen, cover);
+                upload(name, chosen, nickname, cover);
             } catch (IOException e) {
                 saving.postValue(false);
                 postError(R.string.register_photo_failed);
@@ -96,8 +99,8 @@ public class CreateHallViewModel extends AndroidViewModel {
         });
     }
 
-    private void upload(String name, String chosen, byte[] cover) {
-        ServiceLocator.hallRepository().createHall(name, chosen, cover, new ResultCallback<>() {
+    private void upload(String name, String chosen, String nickname, byte[] cover) {
+        ServiceLocator.hallRepository().createHall(name, chosen, nickname, cover, new ResultCallback<>() {
             @Override
             public void onSuccess(Hall hall) {
                 created.setValue(hall);

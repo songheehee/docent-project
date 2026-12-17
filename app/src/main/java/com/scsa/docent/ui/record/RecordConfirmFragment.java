@@ -17,6 +17,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
 import com.scsa.docent.audio.Recording;
+import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentRecordConfirmBinding;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
@@ -80,10 +81,10 @@ public class RecordConfirmFragment extends Fragment {
 
         MeViewModel me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
         me.getMe().observe(getViewLifecycleOwner(), user -> {
-            if (user == null) return;
-            binding.authorText.setText(getString(R.string.confirm_author, user.getNickname()));
+            showAuthor(user);
         });
         me.loadIfNeeded();
+        viewModel.nickname.get().observe(getViewLifecycleOwner(), own -> showAuthor(me.getMe().getValue()));
 
         viewModel.getExhibit().observe(getViewLifecycleOwner(), exhibit -> {
             Photos.show(binding.photoImage, exhibit.getPhotoUrl(), R.drawable.ic_picture_small);
@@ -103,6 +104,13 @@ public class RecordConfirmFragment extends Fragment {
             Toast.makeText(requireContext(), R.string.confirm_saved, Toast.LENGTH_SHORT).show();
             nav.popBackStack(R.id.recordFragment, true);
         });
+    }
+
+    private void showAuthor(User user) {
+        String own = viewModel.nickname.get().getValue();
+        if (own == null && user == null) return;
+        binding.authorText.setText(getString(
+                R.string.confirm_author, own != null ? own : user.getNickname()));
     }
 
     @Override

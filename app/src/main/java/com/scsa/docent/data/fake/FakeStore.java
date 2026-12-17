@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitEntry;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.Member;
@@ -46,6 +47,7 @@ public class FakeStore {
     private static final class HallRow {
         String id, name, category, inviteCode, coverUrl;
         final Map<String, String> roles = new LinkedHashMap<>(); // userId → ADMIN / MEMBER
+        final Map<String, String> nicknames = new HashMap<>();   // 이 전시관에서만 쓰는 호칭
         final Map<String, Subject> subjects = new LinkedHashMap<>();
     }
 
@@ -106,10 +108,11 @@ public class FakeStore {
         return toHall(requireMember(hallId));
     }
 
-    Hall createHall(String name, String category, byte[] cover) {
+    Hall createHall(String name, String category, String nickname, byte[] cover) {
         HallRow row = addHall(newId("hall"), name, category, newInviteCode());
         row.coverUrl = save(cover);
         row.roles.put(ME, Hall.ROLE_ADMIN);
+        row.nicknames.put(ME, nickname);
         return toHall(row);
     }
 
@@ -139,16 +142,28 @@ public class FakeStore {
                 "alreadyMember", row.roles.containsKey(ME));
     }
 
-    Hall joinHall(String code) {
+    Hall joinHall(String code, String nickname) {
         HallRow row = findByCode(code);
-        row.roles.putIfAbsent(ME, Hall.ROLE_MEMBER);
+        if (row.roles.putIfAbsent(ME, Hall.ROLE_MEMBER) == null) row.nicknames.put(ME, nickname);
         return toHall(row);
+    }
+
+    Hall updateMyNickname(String hallId, String nickname) {
+        HallRow row = requireMember(hallId);
+        row.nicknames.put(ME, nickname);
+        return toHall(row);
+    }
+
+    /** 전시관별로 정하지 않았으면 기본 호칭 */
+    private String nickname(String hallId, String userId) {
+        String own = halls.get(hallId).nicknames.get(userId);
+        return own != null ? own : nicknames.get(userId);
     }
 
     List<Member> getMembers(String hallId) {
         List<Member> result = new ArrayList<>();
         requireMember(hallId).roles.forEach((userId, role) -> result.add(make(Member.class,
-                "userId", userId, "nickname", nicknames.get(userId), "role", role,
+                "userId", userId, "nickname", nickname(hallId, userId), "role", role,
                 "photoUrl", userId.equals(ME) ? myPhotoUrl : null, "me", userId.equals(ME))));
         return result;
     }
@@ -169,6 +184,7 @@ public class FakeStore {
         HallRow row = requireMember(hallId);
         requireAnotherAdmin(row, ME);
         row.roles.remove(ME);
+        row.nicknames.remove(ME);
     }
 
     List<Subject> getSubjects(String hallId) {
@@ -243,8 +259,23 @@ public class FakeStore {
 
     void addVisitorMemory(String exhibitId, File audio, long durationMs, String visitorName) {
         requireExhibit(exhibitId);
-        putMemory(newId("memory"), exhibitId, null, visitorName, null, Memory.TYPE_VOICE,
+        putMemory(newId("memory"), exhibitId, ME, visitorName, null, Memory.TYPE_VOICE,
                 durationMs, today.toString(), keep(audio));
+    }
+
+    /** 방문자 화면. 나만보기와 아직 열리지 않은 타임캡슐의 사진은 주지 않는다. */
+    Visit getVisit(String exhibitId) {
+        ExhibitRow e = requireExhibit(exhibitId);
+        boolean photoOpen = !e.form.privateExhibit && (e.form.openDate == null || daysLeft(e) <= 0);
+        int count = 0;
+        List<Memory> mine = new ArrayList<>();
+        for (MemoryRow m : memories.values()) {
+            if (!m.exhibitId.equals(exhibitId)) continue;
+            count++;
+            if (m.visitorName != null && ME.equals(m.authorId)) mine.add(0, toMemory(m));
+        }
+        return make(Visit.class, "exhibitId", exhibitId, "title", e.form.title,
+                "photoUrl", photoOpen ? e.photoUrl : null, "memoryCount", count, "memories", mine);
     }
 
     List<Memory> getMemories(String exhibitId) {
@@ -271,7 +302,8 @@ public class FakeStore {
 
     File getAudio(String memoryId) {
         MemoryRow m = requireMemory(memoryId);
-        if (isLocked(requireReadable(m.exhibitId))) {
+        boolean myVisit = m.visitorName != null && ME.equals(m.authorId);
+        if (!myVisit && isLocked(requireReadable(m.exhibitId))) {
             throw new IllegalStateException("아직 열리지 않은 타임캡슐이에요.");
         }
         if (m.audio != null) return m.audio;
@@ -284,18 +316,23 @@ public class FakeStore {
 
     Memory updateTitle(String memoryId, String title) {
         MemoryRow m = requireMemory(memoryId);
-        if (!ME.equals(m.authorId)) throw new IllegalStateException("남긴 사람만 고칠 수 있어요.");
+        if (!isMine(m)) throw new IllegalStateException("남긴 사람만 고칠 수 있어요.");
         m.title = title;
         return toMemory(m);
     }
 
     void deleteMemory(String memoryId) {
         MemoryRow m = requireMemory(memoryId);
-        requireOwnerOrAdmin(m.authorId, requireReadable(m.exhibitId).hallId);
+        requireOwnerOrAdmin(isMine(m) ? ME : null, requireReadable(m.exhibitId).hallId);
         memories.remove(memoryId);
     }
 
     // ---- 규칙 ----
+
+    /** 방문자로 남긴 추억은 내 것으로 고치거나 지울 수 없다. */
+    private static boolean isMine(MemoryRow m) {
+        return m.visitorName == null && ME.equals(m.authorId);
+    }
 
     private boolean isMember(String hallId) {
         return halls.get(hallId).roles.containsKey(ME);
@@ -381,7 +418,7 @@ public class FakeStore {
         String role = row.roles.get(ME);
         return make(Hall.class, "id", row.id, "name", row.name, "category", row.category,
                 "coverUrl", row.coverUrl, "memberCount", row.roles.size(),
-                "exhibitCount", exhibitCount, "myRole", role,
+                "exhibitCount", exhibitCount, "myRole", role, "myNickname", row.nicknames.get(ME),
                 "inviteCode", Hall.ROLE_ADMIN.equals(role) ? row.inviteCode : null);
     }
 
@@ -391,7 +428,7 @@ public class FakeStore {
         for (MemoryRow m : memories.values()) if (m.exhibitId.equals(e.id)) memoryCount++;
         List<Map<String, String>> subjects = new ArrayList<>();
         for (String id : e.form.subjectUserIds) {
-            subjects.add(subject(Exhibit.SubjectRef.TYPE_USER, id, nicknames.get(id), null, null));
+            subjects.add(subject(Exhibit.SubjectRef.TYPE_USER, id, nickname(e.hallId, id), null, null));
         }
         for (String id : e.form.subjectIds) {
             Subject s = halls.get(e.hallId).subjects.get(id);
@@ -405,9 +442,9 @@ public class FakeStore {
                 "description", locked ? null : f.description, "kind", f.kind,
                 "photoUrl", locked ? null : e.photoUrl, "privateExhibit", f.privateExhibit,
                 "mine", e.uploaderId.equals(ME), "openDate", f.openDate,
-                "recipientId", f.recipientId, "recipientNickname", nicknames.get(f.recipientId),
+                "recipientId", f.recipientId, "recipientNickname", nickname(e.hallId, f.recipientId),
                 "locked", locked, "daysLeft", locked ? daysLeft(e) : 0, "memoryCount", memoryCount,
-                "uploaderNickname", nicknames.get(e.uploaderId), "subjects", subjects,
+                "uploaderNickname", nickname(e.hallId, e.uploaderId), "subjects", subjects,
                 "createdAt", e.createdAt);
     }
 
@@ -427,10 +464,10 @@ public class FakeStore {
         ExhibitRow e = exhibits.get(m.exhibitId);
         boolean visitor = m.visitorName != null;
         return make(Memory.class, "id", m.id, "exhibitId", e.id, "exhibitTitle", e.form.title,
-                "hallId", e.hallId, "authorId", m.authorId,
-                "authorNickname", visitor ? m.visitorName : nicknames.get(m.authorId),
+                "hallId", e.hallId, "authorId", visitor ? null : m.authorId,
+                "authorNickname", visitor ? m.visitorName : nickname(e.hallId, m.authorId),
                 "visitor", visitor, "title", m.title, "durationMs", m.durationMs, "type", m.type,
-                "audioUrl", isLocked(e) ? null : "fake", "mine", ME.equals(m.authorId),
+                "audioUrl", isLocked(e) ? null : "fake", "mine", isMine(m),
                 "createdAt", m.createdAt);
     }
 
@@ -592,7 +629,7 @@ public class FakeStore {
         spring.subjectIds = Arrays.asList("subject-grandma");
         putExhibit("exhibit-grandma", grandma.id, spring, MOM, "2022-04-05", null);
         putExhibit("exhibit-graduation", friends.id, form("졸업하던 날", "", STRANGER),
-                STRANGER, "2022-02-18", null);
+                STRANGER, "2022-02-18", SUMMER_PHOTO);
 
         seedMemory("summer-mom", "exhibit-summer", MOM, "그날 우리가 나눈 이야기", 84, "2026-03-02");
         seedMemory("summer-dad", "exhibit-summer", DAD, "처음으로 함께 갔던 바다", 135, "2026-03-05");

@@ -3,6 +3,7 @@ package com.scsa.docent.data.repository.remote;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
+import com.scsa.docent.data.model.HallRequests.NicknameRequest;
 import com.scsa.docent.data.model.HallRequests.RoleRequest;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Subject;
@@ -23,9 +24,10 @@ public class RemoteHallRepository implements HallRepository {
     // ── 전시관 ──
 
     @Override
-    public void createHall(String name, String category, byte[] coverJpeg, ResultCallback<Hall> callback) {
+    public void createHall(String name, String category, String nickname, byte[] coverJpeg,
+                           ResultCallback<Hall> callback) {
         RemoteCall.enqueue(api.createHall(RemoteCall.text(name), RemoteCall.text(category),
-                RemoteCall.jpeg("cover", coverJpeg)), callback);
+                RemoteCall.text(nickname), RemoteCall.jpeg("cover", coverJpeg)), callback);
     }
 
     @Override
@@ -61,11 +63,16 @@ public class RemoteHallRepository implements HallRepository {
     }
 
     @Override
-    public void joinHall(String code, ResultCallback<Hall> callback) {
-        RemoteCall.enqueue(api.joinHall(code.trim()), callback);
+    public void joinHall(String code, String nickname, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.joinHall(code.trim(), new NicknameRequest(nickname)), callback);
     }
 
     // ── 구성원 ──
+
+    @Override
+    public void updateMyNickname(String hallId, String nickname, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.updateMyNickname(hallId, new NicknameRequest(nickname)), callback);
+    }
 
     @Override
     public void getMembers(String hallId, ResultCallback<List<Member>> callback) {

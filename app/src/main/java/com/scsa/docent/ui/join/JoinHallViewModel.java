@@ -64,8 +64,11 @@ public class JoinHallViewModel extends AndroidViewModel {
         });
     }
 
-    /** 이미 구성원이면 참여하지 않고 전시관만 연다. */
-    void join() {
+    /**
+     * 이미 구성원이면 참여하지 않고 전시관만 연다.
+     * @param nickname 이 전시관에서의 호칭. null 이면 기본 호칭
+     */
+    void join(String nickname) {
         InvitePreview found = preview.getValue();
         if (found == null || Boolean.TRUE.equals(joining.getValue())) return;
         if (found.isAlreadyMember()) {
@@ -74,7 +77,7 @@ public class JoinHallViewModel extends AndroidViewModel {
         }
         error.setValue(null);
         joining.setValue(true);
-        ServiceLocator.hallRepository().joinHall(code, new ResultCallback<>() {
+        ServiceLocator.hallRepository().joinHall(code, nickname, new ResultCallback<>() {
             @Override
             public void onSuccess(Hall hall) {
                 joinedHallId.setValue(hall.getId());

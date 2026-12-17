@@ -16,6 +16,12 @@ public final class Formats {
         return isoDate.substring(0, 10).replace('-', '.');
     }
 
+    /** 2022-08-15T09:30:12 → 2022.08.15 09:30. 시각이 없으면 날짜만 */
+    public static String dateTime(String isoDateTime) {
+        return isoDateTime.length() < 16 ? date(isoDateTime)
+                : date(isoDateTime) + " " + isoDateTime.substring(11, 16);
+    }
+
     /** 2022-08-15 → 2022년 8월 15일 */
     public static String longDate(String isoDate) {
         LocalDate d = LocalDate.parse(isoDate.substring(0, 10));

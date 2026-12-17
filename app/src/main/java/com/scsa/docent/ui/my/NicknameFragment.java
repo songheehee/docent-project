@@ -16,9 +16,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.User;
+import com.scsa.docent.databinding.DialogHallNicknameBinding;
 import com.scsa.docent.databinding.FragmentNicknameBinding;
 import com.scsa.docent.databinding.ItemNicknamePreviewBinding;
 import com.scsa.docent.ui.common.MeViewModel;
@@ -30,8 +32,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 9 내 호칭: "전시관에서 나를 부르는 이름", 이름(선택), 사진.
- * 한 번 정하면 참여한 모든 전시관에 똑같이 적용되고, 아래에서 전시관별로 어떻게 보이는지 미리 보여 준다.
+ * 9 내 호칭: 기본 호칭, 이름(선택), 사진.
+ * 아래에서 전시관마다 다른 호칭을 정할 수 있고, 정하지 않은 전시관에는 기본 호칭이 보인다.
  */
 public class NicknameFragment extends Fragment {
 
@@ -90,6 +92,10 @@ public class NicknameFragment extends Fragment {
 
         viewModel.getHalls().observe(getViewLifecycleOwner(), this::showHalls);
         if (viewModel.getHalls().getValue() == null) viewModel.loadHalls();
+        viewModel.getHallMessage().observe(getViewLifecycleOwner(), event -> {
+            String message = event.getIfNotHandled();
+            if (message != null) UiUtil.toast(requireContext(), message);
+        });
 
         viewModel.getSaveResult().observe(getViewLifecycleOwner(), event -> {
             Resource<User> r = event.peek();
@@ -129,21 +135,39 @@ public class NicknameFragment extends Fragment {
             ItemNicknamePreviewBinding item =
                     ItemNicknamePreviewBinding.inflate(inflater, binding.containerPreview, true);
             item.textHall.setText(hall.getName());
+            item.getRoot().setTag(hall);
+            item.getRoot().setOnClickListener(v -> editHallNickname(hall));
             previews.add(item);
         }
         updatePreviews();
     }
 
-    /** 입력 중인 호칭·이름으로 미리보기를 바로 바꾼다 (사진은 저장된 사진) */
+    /** 전시관 호칭은 아래 저장 버튼과 상관없이 바로 저장된다. */
+    private void editHallNickname(Hall hall) {
+        DialogHallNicknameBinding content = DialogHallNicknameBinding.inflate(getLayoutInflater());
+        User me = meViewModel.getMe().getValue();
+        content.nicknameInput.setText(hall.getMyNickname() != null ? hall.getMyNickname()
+                : me == null ? "" : me.getNickname());
+        content.nicknameInput.setSelection(content.nicknameInput.length());
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.hall_nickname_title, hall.getName()))
+                .setView(content.getRoot())
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.action_save, (dialog, which) -> viewModel.saveHallNickname(
+                        hall.getId(), meViewModel.hallNickname(UiUtil.text(content.nicknameInput))))
+                .show();
+    }
+
+    /** 입력 중인 기본 호칭·이름을 바로 보여 준다 (사진은 저장된 사진) */
     private void updatePreviews() {
         if (binding == null) return;
         String nickname = UiUtil.text(binding.editNickname);
         String name = UiUtil.text(binding.editName);
         User me = meViewModel.getMe().getValue();
         for (ItemNicknamePreviewBinding item : previews) {
-            item.textNickname.setText(nickname.isEmpty() ? "" : getString(R.string.nickname_preview_memory, nickname));
-            item.textName.setText(name);
-            item.textName.setVisibility(name.isEmpty() ? View.GONE : View.VISIBLE);
+            String own = ((Hall) item.getRoot().getTag()).getMyNickname();
+            item.textNickname.setText(own != null ? own : nickname);
+            item.textName.setText(own != null ? name : getString(R.string.nickname_base_used));
             ImageUtil.loadAvatar(item.imageAvatar, me == null ? null : me.getPhotoUrl());
         }
     }

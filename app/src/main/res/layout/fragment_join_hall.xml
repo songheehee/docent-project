@@ -187,6 +187,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:labelFor="@id/nicknameInput"
                 android:text="@string/join_profile"
                 android:textAppearance="@style/Text.Remuse.Label" />
 
@@ -214,18 +215,22 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/nicknameText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textAppearance="@style/Text.Remuse.Title"
-                        android:textSize="18sp"
+                    <EditText
+                        android:id="@+id/nicknameInput"
+                        style="@style/Widget.Remuse.Input"
+                        android:layout_marginTop="0dp"
+                        android:hint="@string/hall_nickname_hint"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLength="30"
                         tools:text="막내딸" />
 
                     <TextView
                         android:id="@+id/nameText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
                         android:textAppearance="@style/Text.Remuse.Sub"
                         android:textSize="12sp"
                         tools:text="송희 · 내 호칭" />

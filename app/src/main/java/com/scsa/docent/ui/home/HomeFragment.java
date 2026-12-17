@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.scsa.docent.MainActivity;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.databinding.FragmentHomeBinding;
@@ -33,6 +34,7 @@ public class HomeFragment extends Fragment {
         binding.hallList.setAdapter(adapter);
         binding.createHallButton.setOnClickListener(v -> nav.navigate(R.id.createHallFragment));
         binding.joinHallButton.setOnClickListener(v -> nav.navigate(R.id.joinHallFragment));
+        binding.myButton.setOnClickListener(v -> ((MainActivity) requireActivity()).openMyTab());
         binding.nfcButton.setOnClickListener(v -> nav.navigate(R.id.nfcReadFragment));
 
         viewModel.getUser().observe(getViewLifecycleOwner(), user ->

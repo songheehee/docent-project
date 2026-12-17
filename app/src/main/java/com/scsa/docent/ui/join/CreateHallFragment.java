@@ -17,6 +17,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
 import com.scsa.docent.databinding.FragmentCreateHallBinding;
+import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.util.UiUtil;
 
@@ -45,6 +46,7 @@ public class CreateHallFragment extends Fragment {
         binding = FragmentCreateHallBinding.bind(view);
         NavController nav = NavHostFragment.findNavController(this);
         CreateHallViewModel vm = viewModel();
+        MeViewModel me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
 
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.coverBox.setOnClickListener(v -> gallery.launch(new PickVisualMediaRequest.Builder()
@@ -53,8 +55,15 @@ public class CreateHallFragment extends Fragment {
         addCategoryChips();
         binding.saveButton.setOnClickListener(v -> {
             UiUtil.hideKeyboard(v);
-            vm.save(UiUtil.text(binding.nameInput), UiUtil.text(binding.categoryInput));
+            vm.save(UiUtil.text(binding.nameInput), UiUtil.text(binding.categoryInput),
+                    me.hallNickname(UiUtil.text(binding.nicknameInput)));
         });
+        me.getMe().observe(getViewLifecycleOwner(), user -> {
+            if (user != null && binding.nicknameInput.length() == 0) {
+                binding.nicknameInput.setText(user.getNickname());
+            }
+        });
+        me.loadIfNeeded();
 
         vm.category.observe(getViewLifecycleOwner(), this::showCategory);
         vm.getCoverPath().observe(getViewLifecycleOwner(), path -> {

@@ -17,6 +17,7 @@ import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.ui.common.LiveDataCallback;
 
 public class RecordConfirmViewModel extends AndroidViewModel {
+    final HallNickname nickname = new HallNickname();
     final AudioPlayer player;
     final MutableLiveData<Boolean> isSound = new MutableLiveData<>(false);
     private final MutableLiveData<Exhibit> exhibit = new MutableLiveData<>();
@@ -52,6 +53,7 @@ public class RecordConfirmViewModel extends AndroidViewModel {
         this.exhibitId = exhibitId;
         this.recording = recording;
         player.open(recording.file, false);
+        nickname.load(exhibitId);
         ServiceLocator.exhibitRepository().getExhibit(
                 exhibitId, new LiveDataCallback<>(exhibit, error));
     }

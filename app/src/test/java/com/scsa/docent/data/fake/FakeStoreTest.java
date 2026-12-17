@@ -5,6 +5,7 @@ import static org.junit.Assert.*;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitEntry;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.Subject;
@@ -61,13 +62,45 @@ public class FakeStoreTest {
     }
 
     @Test
-    public void visitorCanLeaveMemoryButNotListen() {
+    public void visitorHearsOnlyOwnMemory() throws IOException {
         store.addVisitorMemory("exhibit-graduation", null, 1000, "송희");
         assertThrows(IllegalStateException.class, () -> store.getMemories("exhibit-graduation"));
-        store.joinHall("220815");
+        assertThrows(IllegalStateException.class, () -> store.getAudio("graduation-owner"));
+        Visit visit = store.getVisit("exhibit-graduation");
+        assertEquals(2, visit.getMemoryCount());
+        assertEquals(1, visit.getMemories().size());
+        assertTrue(store.getAudio(visit.getMemories().get(0).getId()).length() > 0);
+        assertFalse(visit.getMemories().get(0).isMine());
+        store.joinHall("220815", null);
         Memory m = store.getMemories("exhibit-graduation").get(0);
         assertTrue(m.isVisitor());
         assertEquals("송희", m.getAuthorNickname());
+    }
+
+    @Test
+    public void visitorSeesPhotoOnlyWhenItIsOpen() {
+        assertNotNull(store.getVisit("exhibit-graduation").getPhotoUrl());
+        ExhibitForm form = new ExhibitForm();
+        form.title = "비밀";
+        form.privateExhibit = true;
+        String id = store.createExhibit("hall-family", form, new byte[]{1}).getId();
+        assertNull(store.getVisit(id).getPhotoUrl());
+        form.privateExhibit = false;
+        form.openDate = "2026-12-17";
+        assertNull(store.getVisit(id).getPhotoUrl());
+        form.openDate = "2026-12-16";
+        assertNotNull(store.getVisit(id).getPhotoUrl());
+    }
+
+    @Test
+    public void hallNicknameAppliesOnlyToThatHall() {
+        assertEquals("반장", store.joinHall("220815", "반장").getMyNickname());
+        store.updateMyNickname("hall-family", "둘째");
+        for (Memory m : store.getMyMemories()) {
+            assertEquals("hall-family".equals(m.getHallId()) ? "둘째" : "막내딸", m.getAuthorNickname());
+        }
+        store.updateMyNickname("hall-family", null);
+        for (Memory m : store.getMyMemories()) assertEquals("막내딸", m.getAuthorNickname());
     }
 
     @Test
@@ -97,7 +130,7 @@ public class FakeStoreTest {
     @Test
     public void joiningByCodeMakesMeMember() {
         assertFalse(store.findInvite("220815").isAlreadyMember());
-        assertEquals(Hall.ROLE_MEMBER, store.joinHall("220815").getMyRole());
+        assertEquals(Hall.ROLE_MEMBER, store.joinHall("220815", null).getMyRole());
         assertEntry(store, "exhibit-graduation", true, false);
     }
 

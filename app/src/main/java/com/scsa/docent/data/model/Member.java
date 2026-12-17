@@ -1,6 +1,6 @@
 package com.scsa.docent.data.model;
 
-/** 전시관 구성원 (서버 MemberResponse). 호칭은 각자 마이 탭에서 정한 users.nickname */
+/** 전시관 구성원 (서버 MemberResponse). nickname 은 이 전시관에서 보이는 호칭 */
 public class Member {
     private String userId;
     private String nickname;

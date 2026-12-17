@@ -38,7 +38,7 @@ public final class TagNavigation {
         int destination = !entry.isMember() ? R.id.visitorFragment
                 : entry.isLocked() ? R.id.capsuleFragment : R.id.exhibitFragment;
         Bundle args = args(entry.getExhibitId());
-        // 방문자는 전시품을 조회할 수 없어 여기서 받은 제목만 보여준다
+        // 방문자 화면은 나머지를 불러오는 동안 제목을 먼저 보여준다
         if (!entry.isMember()) args.putString("title", entry.getTitle());
         nav.navigate(destination, args, replacing(R.id.nfcReadFragment));
     }
