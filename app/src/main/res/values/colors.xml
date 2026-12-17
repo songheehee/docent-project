@@ -22,6 +22,8 @@
     <color name="ssuk_line">#D2D4BC</color>
     <color name="ssuk_ink">#3F4430</color>
     <color name="ssuk_text">#4E5339</color>
+    <color name="switch_on">#2E8B45</color>
+    <color name="switch_off">#A39C94</color>
     <color name="hwangto">#B0865A</color>
     <color name="avatar_icon">#9A7A57</color>
     <!-- 밤 (재생 모드, 전시품 시트) -->

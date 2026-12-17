@@ -82,7 +82,7 @@ public class HallFragment extends Fragment {
     }
 
     private void showHall(Hall hall) {
-        binding.tagText.setText(getString(R.string.hall_tag, hall.getCategory(), hall.getMemberCount()));
+        binding.tagText.setText(getString(R.string.hall_tag, hall.getMemberCount()));
         binding.tagText.setVisibility(View.VISIBLE);
         binding.nameText.setText(hall.getName());
         binding.settingsButton.setVisibility(View.VISIBLE);

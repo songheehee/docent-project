@@ -16,6 +16,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** 예시 데이터 저장소가 기획서의 권한 정책대로 동작하는지 확인한다. */
 public class FakeStoreTest {
@@ -90,6 +93,15 @@ public class FakeStoreTest {
         assertNull(store.getVisit(id).getPhotoUrl());
         form.openDate = "2026-12-16";
         assertNotNull(store.getVisit(id).getPhotoUrl());
+    }
+
+    @Test
+    public void hallsAreSortedByName() {
+        store.joinHall("220815", null);
+        store.createHall("가나다", null, null);
+        List<String> names = new ArrayList<>();
+        for (Hall hall : store.getMyHalls()) names.add(hall.getName());
+        assertEquals(Arrays.asList("가나다", "스물둘의 우리", "우리 가족의 이야기", "할머니 추모관"), names);
     }
 
     @Test

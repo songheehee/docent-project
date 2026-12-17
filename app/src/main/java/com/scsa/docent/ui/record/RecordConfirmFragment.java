@@ -110,7 +110,8 @@ public class RecordConfirmFragment extends Fragment {
         String own = viewModel.nickname.get().getValue();
         if (own == null && user == null) return;
         binding.authorText.setText(getString(
-                R.string.confirm_author, own != null ? own : user.getNickname()));
+                R.string.confirm_author,
+                getString(R.string.nickname_me, own != null ? own : user.getNickname())));
     }
 
     @Override

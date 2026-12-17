@@ -6,14 +6,16 @@ public final class HallRequests {
     private HallRequests() {
     }
 
-    /** 전시관 이름·성격 수정 (ADMIN) */
+    /** 앱에서는 전시관 종류를 쓰지 않지만 서버에는 꼭 보내야 해서 모두 같은 값을 보낸다. */
+    public static final String DEFAULT_CATEGORY = "전시관";
+
+    /** 전시관 이름 수정 (ADMIN) */
     public static class HallInfoRequest {
         private final String name;
-        private final String category;
+        private final String category = DEFAULT_CATEGORY;
 
-        public HallInfoRequest(String name, String category) {
+        public HallInfoRequest(String name) {
             this.name = name;
-            this.category = category;
         }
     }
 
@@ -39,13 +41,11 @@ public final class HallRequests {
     public static class InvitePreview {
         private String hallId;
         private String hallName;
-        private String category;
         private int memberCount;
         private boolean alreadyMember;
 
         public String getHallId() { return hallId; }
         public String getHallName() { return hallName; }
-        public String getCategory() { return category; }
         public int getMemberCount() { return memberCount; }
         public boolean isAlreadyMember() { return alreadyMember; }
     }

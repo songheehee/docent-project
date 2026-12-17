@@ -103,8 +103,8 @@ public class RecordFragment extends Fragment {
 
     private void showNickname(User user) {
         String own = viewModel.nickname.get().getValue();
-        if (own != null) binding.nameText.setText(own);
-        else if (user != null) binding.nameText.setText(user.getNickname());
+        if (own != null) binding.nameText.setText(getString(R.string.nickname_me, own));
+        else if (user != null) binding.nameText.setText(getString(R.string.nickname_me, user.getNickname()));
     }
 
     /** 화면을 벗어나면 마이크를 쓸 수 없으므로 잠시 멈춘다. */

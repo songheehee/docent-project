@@ -88,16 +88,20 @@ public class PlayerFragment extends Fragment {
 
         binding.positionText.setText(
                 getString(R.string.player_position, index + 1, memories.size()));
-        binding.nameText.setText(memory.getAuthorNickname());
+        binding.nameText.setText(nameOf(memory));
         binding.waveform.setSeed(memory.getId().hashCode());
         setEnabled(binding.previousButton, index > 0);
         setEnabled(binding.nextButton, hasNext);
         binding.nextText.setVisibility(hasNext ? View.VISIBLE : View.INVISIBLE);
         if (hasNext) {
             binding.nextText.setText(getString(
-                    R.string.player_next_name, memories.get(index + 1).getAuthorNickname()));
+                    R.string.player_next_name, nameOf(memories.get(index + 1))));
         }
         showTime();
+    }
+
+    private String nameOf(Memory m) {
+        return Formats.nickname(requireContext(), m.getAuthorNickname(), m.isMine());
     }
 
     private void showPlaying(boolean playing) {

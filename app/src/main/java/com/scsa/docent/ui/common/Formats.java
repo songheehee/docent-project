@@ -1,5 +1,8 @@
 package com.scsa.docent.ui.common;
 
+import android.content.Context;
+
+import com.scsa.docent.R;
 import com.scsa.docent.data.model.User;
 
 import java.time.LocalDate;
@@ -14,6 +17,11 @@ public final class Formats {
     /** 2022-08-15 → 2022.08.15 */
     public static String date(String isoDate) {
         return isoDate.substring(0, 10).replace('-', '.');
+    }
+
+    /** 내 호칭이면 뒤에 (본인)을 붙인다. */
+    public static String nickname(Context context, String nickname, boolean me) {
+        return me ? context.getString(R.string.nickname_me, nickname) : nickname;
     }
 
     /** 2022-08-15T09:30:12 → 2022.08.15 09:30. 시각이 없으면 날짜만 */

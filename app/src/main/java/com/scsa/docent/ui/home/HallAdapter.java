@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.scsa.docent.R;
@@ -48,14 +47,7 @@ public class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
         b.coverImage.setVisibility(position == 0 ? View.VISIBLE : View.GONE);
         Photos.show(b.coverImage, hall.getCoverUrl(), R.drawable.ic_picture);
         b.nameText.setText(hall.getName());
-        b.categoryText.setText(hall.getCategory());
-        // 성격은 자유 입력이라 이름에 "추모"가 들어가면 차분한 쑥색으로 구분한다
-        boolean memorial = hall.getCategory().contains("추모");
         Context context = b.getRoot().getContext();
-        b.categoryText.setBackgroundTintList(ContextCompat.getColorStateList(
-                context, memorial ? R.color.ssuk_bg : R.color.sand));
-        b.categoryText.setTextColor(ContextCompat.getColor(
-                context, memorial ? R.color.ssuk_text : R.color.muk_light));
         b.countText.setText(context.getString(
                 R.string.home_hall_counts, hall.getExhibitCount(), hall.getMemberCount()));
         b.getRoot().setOnClickListener(v -> onClick.accept(hall));

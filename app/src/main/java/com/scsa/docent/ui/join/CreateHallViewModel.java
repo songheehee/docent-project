@@ -24,8 +24,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class CreateHallViewModel extends AndroidViewModel {
-    /** 고른 성격. 직접 입력이면 빈 문자열. */
-    final MutableLiveData<String> category = new MutableLiveData<>();
     private final MutableLiveData<String> coverPath = new MutableLiveData<>();
     private final MutableLiveData<Boolean> coverLoading = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> saving = new MutableLiveData<>(false);
@@ -35,7 +33,6 @@ public class CreateHallViewModel extends AndroidViewModel {
 
     public CreateHallViewModel(@NonNull Application app) {
         super(app);
-        category.setValue(app.getResources().getStringArray(R.array.hall_categories)[0]);
     }
 
     LiveData<String> getCoverPath() {
@@ -73,16 +70,11 @@ public class CreateHallViewModel extends AndroidViewModel {
         });
     }
 
-    /**
-     * @param customCategory 직접 입력을 골랐을 때 쓸 성격
-     * @param nickname 이 전시관에서의 호칭. null 이면 기본 호칭
-     */
-    void save(String name, String customCategory, String nickname) {
+    /** @param nickname 이 전시관에서의 호칭. null 이면 기본 호칭 */
+    void save(String name, String nickname) {
         if (Boolean.TRUE.equals(saving.getValue())) return;
-        String chosen = category.getValue().isEmpty() ? customCategory : category.getValue();
-        if (name.isEmpty() || chosen.isEmpty()) {
-            error.setValue(getApplication().getString(name.isEmpty()
-                    ? R.string.create_need_name : R.string.create_need_category));
+        if (name.isEmpty()) {
+            error.setValue(getApplication().getString(R.string.create_need_name));
             return;
         }
         error.setValue(null);
@@ -91,7 +83,7 @@ public class CreateHallViewModel extends AndroidViewModel {
         executor.execute(() -> {
             try {
                 byte[] cover = path == null ? null : Files.readAllBytes(new File(path).toPath());
-                upload(name, chosen, nickname, cover);
+                upload(name, nickname, cover);
             } catch (IOException e) {
                 saving.postValue(false);
                 postError(R.string.register_photo_failed);
@@ -99,8 +91,8 @@ public class CreateHallViewModel extends AndroidViewModel {
         });
     }
 
-    private void upload(String name, String chosen, String nickname, byte[] cover) {
-        ServiceLocator.hallRepository().createHall(name, chosen, nickname, cover, new ResultCallback<>() {
+    private void upload(String name, String nickname, byte[] cover) {
+        ServiceLocator.hallRepository().createHall(name, nickname, cover, new ResultCallback<>() {
             @Override
             public void onSuccess(Hall hall) {
                 created.setValue(hall);

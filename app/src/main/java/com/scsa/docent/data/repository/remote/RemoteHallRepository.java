@@ -1,6 +1,7 @@
 package com.scsa.docent.data.repository.remote;
 
 import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.data.model.HallRequests;
 import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.HallRequests.NicknameRequest;
@@ -24,15 +25,25 @@ public class RemoteHallRepository implements HallRepository {
     // ── 전시관 ──
 
     @Override
-    public void createHall(String name, String category, String nickname, byte[] coverJpeg,
+    public void createHall(String name, String nickname, byte[] coverJpeg,
                            ResultCallback<Hall> callback) {
-        RemoteCall.enqueue(api.createHall(RemoteCall.text(name), RemoteCall.text(category),
+        RemoteCall.enqueue(api.createHall(RemoteCall.text(name), RemoteCall.text(HallRequests.DEFAULT_CATEGORY),
                 RemoteCall.text(nickname), RemoteCall.jpeg("cover", coverJpeg)), callback);
     }
 
     @Override
     public void getMyHalls(ResultCallback<List<Hall>> callback) {
-        RemoteCall.enqueue(api.getMyHalls(), callback);
+        RemoteCall.enqueue(api.getMyHalls(), new ResultCallback<>() {
+            @Override
+            public void onSuccess(List<Hall> halls) {
+                callback.onSuccess(Hall.sortedByName(halls));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                callback.onError(e);
+            }
+        });
     }
 
     @Override
@@ -41,8 +52,8 @@ public class RemoteHallRepository implements HallRepository {
     }
 
     @Override
-    public void updateHallInfo(String hallId, String name, String category, ResultCallback<Hall> callback) {
-        RemoteCall.enqueue(api.updateHall(hallId, new HallInfoRequest(name, category)), callback);
+    public void updateHallName(String hallId, String name, ResultCallback<Hall> callback) {
+        RemoteCall.enqueue(api.updateHall(hallId, new HallInfoRequest(name)), callback);
     }
 
     @Override

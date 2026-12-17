@@ -2,7 +2,6 @@ package com.scsa.docent.ui.join;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
@@ -52,10 +51,9 @@ public class CreateHallFragment extends Fragment {
         binding.coverBox.setOnClickListener(v -> gallery.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build()));
-        addCategoryChips();
         binding.saveButton.setOnClickListener(v -> {
             UiUtil.hideKeyboard(v);
-            vm.save(UiUtil.text(binding.nameInput), UiUtil.text(binding.categoryInput),
+            vm.save(UiUtil.text(binding.nameInput),
                     me.hallNickname(UiUtil.text(binding.nicknameInput)));
         });
         me.getMe().observe(getViewLifecycleOwner(), user -> {
@@ -65,7 +63,6 @@ public class CreateHallFragment extends Fragment {
         });
         me.loadIfNeeded();
 
-        vm.category.observe(getViewLifecycleOwner(), this::showCategory);
         vm.getCoverPath().observe(getViewLifecycleOwner(), path -> {
             Photos.show(binding.coverImage, path, R.drawable.ic_picture);
             binding.coverImage.setVisibility(View.VISIBLE);
@@ -90,31 +87,6 @@ public class CreateHallFragment extends Fragment {
         args.putString("hallId", hallId);
         nav.navigate(R.id.hallFragment, args,
                 new NavOptions.Builder().setPopUpTo(finishedScreen, true).build());
-    }
-
-    /** 미리 정한 성격을 "직접 입력" 앞에 넣는다. */
-    private void addCategoryChips() {
-        for (String name : getResources().getStringArray(R.array.hall_categories)) {
-            TextView chip = (TextView) getLayoutInflater()
-                    .inflate(R.layout.item_category, binding.categories, false);
-            chip.setText(name);
-            chip.setTag(name);
-            chip.setOnClickListener(v -> viewModel.category.setValue(name));
-            binding.categories.addView(chip, binding.categories.getChildCount() - 1);
-        }
-        binding.customChip.setTag("");
-        binding.customChip.setOnClickListener(v -> {
-            viewModel.category.setValue("");
-            binding.categoryInput.requestFocus();
-        });
-    }
-
-    private void showCategory(String category) {
-        for (int i = 0; i < binding.categories.getChildCount(); i++) {
-            View chip = binding.categories.getChildAt(i);
-            chip.setSelected(category.equals(chip.getTag()));
-        }
-        binding.categoryInput.setVisibility(category.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void updateButton() {

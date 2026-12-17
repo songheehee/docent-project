@@ -1,5 +1,10 @@
 package com.scsa.docent.data.model;
 
+import java.text.Collator;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 /** 전시관 (서버 HallResponse) */
 public class Hall {
     public static final String ROLE_ADMIN = "ADMIN";
@@ -7,7 +12,6 @@ public class Hall {
 
     private String id;
     private String name;
-    private String category;     // 자유 입력 (기념관, 추모관, 우정관 ...)
     private String coverUrl;     // 대표 사진 API 주소 (없으면 null)
     private String inviteCode;   // 관리자에게만 내려옴 (MEMBER 는 null)
     private int memberCount;
@@ -19,9 +23,16 @@ public class Hall {
     public Hall() {
     }
 
+    /** 이름 가나다순으로 정렬한 새 목록 */
+    public static List<Hall> sortedByName(List<Hall> halls) {
+        Collator korean = Collator.getInstance(Locale.KOREAN);
+        List<Hall> sorted = new ArrayList<>(halls);
+        sorted.sort((a, b) -> korean.compare(a.name, b.name));
+        return sorted;
+    }
+
     public String getId() { return id; }
     public String getName() { return name; }
-    public String getCategory() { return category; }
     public String getCoverUrl() { return coverUrl; }
     public String getInviteCode() { return inviteCode; }
     public int getMemberCount() { return memberCount; }

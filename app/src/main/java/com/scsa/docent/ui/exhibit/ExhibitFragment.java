@@ -24,9 +24,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Memory;
+import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentExhibitBinding;
 import com.scsa.docent.databinding.ItemSubjectBinding;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.ui.common.Screens;
 
@@ -37,6 +39,7 @@ import java.util.List;
 public class ExhibitFragment extends Fragment {
     private FragmentExhibitBinding binding;
     private ExhibitViewModel viewModel;
+    private MeViewModel meViewModel;
     private NavController nav;
     private BottomSheetBehavior<View> sheet;
     private MemoryAdapter adapter;
@@ -59,6 +62,7 @@ public class ExhibitFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         binding = FragmentExhibitBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(ExhibitViewModel.class);
+        meViewModel = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
         nav = NavHostFragment.findNavController(this);
         exhibitId = requireArguments().getString("exhibitId");
 
@@ -70,6 +74,11 @@ public class ExhibitFragment extends Fragment {
         setUpSheet();
 
         viewModel.getExhibit().observe(getViewLifecycleOwner(), this::showExhibit);
+        meViewModel.getMe().observe(getViewLifecycleOwner(), me -> {
+            Exhibit exhibit = viewModel.getExhibit().getValue();
+            if (exhibit != null && !exhibit.isLocked()) showSubjects(exhibit);
+        });
+        meViewModel.loadIfNeeded();
         viewModel.getMemories().observe(getViewLifecycleOwner(), this::showMemories);
         viewModel.getDeleted().observe(getViewLifecycleOwner(), done -> nav.popBackStack());
         viewModel.getError().observe(getViewLifecycleOwner(), message ->
@@ -190,8 +199,6 @@ public class ExhibitFragment extends Fragment {
         }
         Photos.show(binding.photoImage, e.getPhotoUrl(), R.drawable.ic_picture);
         binding.titleText.setText(e.getTitle());
-        binding.kindText.setText(Exhibit.KIND_FRAME.equals(e.getKind())
-                ? R.string.register_kind_frame : R.string.register_kind_photo);
         binding.datePill.setText(Formats.longDate(e.getCreatedAt()));
         binding.descriptionText.setText(e.getDescription());
         binding.descriptionText.setVisibility(
@@ -213,12 +220,15 @@ public class ExhibitFragment extends Fragment {
     private void showSubjects(Exhibit e) {
         binding.subjects.removeAllViews();
         binding.subjects.setVisibility(e.getSubjects().isEmpty() ? View.GONE : View.VISIBLE);
+        User me = meViewModel.getMe().getValue();
         int years = 0;
         for (Exhibit.SubjectRef s : e.getSubjects()) {
             ItemSubjectBinding item = ItemSubjectBinding.inflate(
                     getLayoutInflater(), binding.subjects, true);
             item.initialText.setText(Formats.initial(s.getName()));
-            item.nameText.setText(s.getName());
+            boolean isMe = me != null && Exhibit.SubjectRef.TYPE_USER.equals(s.getType())
+                    && me.getId().equals(s.getId());
+            item.nameText.setText(Formats.nickname(requireContext(), s.getName(), isMe));
             if (years == 0 && s.getPeriodStart() != null) {
                 years = Formats.years(s.getPeriodStart(), s.getPeriodEnd(), LocalDate.now());
             }

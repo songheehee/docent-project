@@ -87,8 +87,7 @@ class VoiceAdapter extends RecyclerView.Adapter<VoiceAdapter.Holder> {
             b.countText.setText(visitorSummary(context, group));
         } else {
             b.initialText.setText(Formats.initial(row.isMe ? Formats.displayName(me) : group.name));
-            b.nameText.setText(row.isMe
-                    ? group.name + " " + context.getString(R.string.voice_me) : group.name);
+            b.nameText.setText(Formats.nickname(context, group.name, row.isMe));
             b.countText.setText(context.getString(
                     R.string.voice_counts, group.memories.size(), group.exhibitCount()));
         }

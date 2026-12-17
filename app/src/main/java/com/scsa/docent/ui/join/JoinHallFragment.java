@@ -89,8 +89,7 @@ public class JoinHallFragment extends Fragment {
         if (preview != null) {
             UiUtil.hideKeyboard(binding.codeInput);
             binding.hallNameText.setText(preview.getHallName());
-            binding.hallInfoText.setText(getString(R.string.hall_tag,
-                    preview.getCategory(), preview.getMemberCount()));
+            binding.hallInfoText.setText(getString(R.string.hall_tag, preview.getMemberCount()));
         }
         updateButton();
     }

@@ -45,7 +45,7 @@ public class FakeStore {
     private static final Gson GSON = new Gson();
 
     private static final class HallRow {
-        String id, name, category, inviteCode, coverUrl;
+        String id, name, inviteCode, coverUrl;
         final Map<String, String> roles = new LinkedHashMap<>(); // userId → ADMIN / MEMBER
         final Map<String, String> nicknames = new HashMap<>();   // 이 전시관에서만 쓰는 호칭
         final Map<String, Subject> subjects = new LinkedHashMap<>();
@@ -101,25 +101,24 @@ public class FakeStore {
         for (HallRow row : halls.values()) {
             if (row.roles.containsKey(ME)) result.add(toHall(row));
         }
-        return result;
+        return Hall.sortedByName(result);
     }
 
     Hall getHall(String hallId) {
         return toHall(requireMember(hallId));
     }
 
-    Hall createHall(String name, String category, String nickname, byte[] cover) {
-        HallRow row = addHall(newId("hall"), name, category, newInviteCode());
+    Hall createHall(String name, String nickname, byte[] cover) {
+        HallRow row = addHall(newId("hall"), name, newInviteCode());
         row.coverUrl = save(cover);
         row.roles.put(ME, Hall.ROLE_ADMIN);
         row.nicknames.put(ME, nickname);
         return toHall(row);
     }
 
-    Hall updateHallInfo(String hallId, String name, String category) {
+    Hall updateHallName(String hallId, String name) {
         HallRow row = requireAdmin(hallId);
         row.name = name;
-        row.category = category;
         return toHall(row);
     }
 
@@ -138,7 +137,7 @@ public class FakeStore {
     InvitePreview findInvite(String code) {
         HallRow row = findByCode(code);
         return make(InvitePreview.class, "hallId", row.id, "hallName", row.name,
-                "category", row.category, "memberCount", row.roles.size(),
+                "memberCount", row.roles.size(),
                 "alreadyMember", row.roles.containsKey(ME));
     }
 
@@ -416,7 +415,7 @@ public class FakeStore {
             if (e.hallId.equals(row.id) && !hiddenFromMe(e)) exhibitCount++;
         }
         String role = row.roles.get(ME);
-        return make(Hall.class, "id", row.id, "name", row.name, "category", row.category,
+        return make(Hall.class, "id", row.id, "name", row.name,
                 "coverUrl", row.coverUrl, "memberCount", row.roles.size(),
                 "exhibitCount", exhibitCount, "myRole", role, "myNickname", row.nicknames.get(ME),
                 "inviteCode", Hall.ROLE_ADMIN.equals(role) ? row.inviteCode : null);
@@ -523,11 +522,10 @@ public class FakeStore {
 
     // ---- 저장 ----
 
-    private HallRow addHall(String id, String name, String category, String inviteCode) {
+    private HallRow addHall(String id, String name, String inviteCode) {
         HallRow row = new HallRow();
         row.id = id;
         row.name = name;
-        row.category = category;
         row.inviteCode = inviteCode;
         halls.put(id, row);
         return row;
@@ -594,19 +592,19 @@ public class FakeStore {
         nicknames.put(SISTER, "큰언니");
         nicknames.put(STRANGER, "지수");
 
-        HallRow family = addHall("hall-family", "우리 가족의 이야기", "기념관", "482917");
+        HallRow family = addHall("hall-family", "우리 가족의 이야기", "482917");
         family.roles.put(ME, Hall.ROLE_ADMIN);
         family.roles.put(MOM, Hall.ROLE_MEMBER);
         family.roles.put(DAD, Hall.ROLE_MEMBER);
         family.roles.put(SISTER, Hall.ROLE_MEMBER);
 
-        HallRow grandma = addHall("hall-grandma", "할머니 추모관", "추모관", "130425");
+        HallRow grandma = addHall("hall-grandma", "할머니 추모관", "130425");
         grandma.roles.put(MOM, Hall.ROLE_ADMIN);
         grandma.roles.put(ME, Hall.ROLE_MEMBER);
         putSubject(grandma, "subject-grandma", "할머니", "1938-04-02", "2021-11-20", null);
 
         // 내가 구성원이 아닌 전시관. 방문자 화면과 초대 코드 참여를 확인할 때 쓴다.
-        HallRow friends = addHall("hall-friends", "스물둘의 우리", "우정관", "220815");
+        HallRow friends = addHall("hall-friends", "스물둘의 우리", "220815");
         friends.roles.put(STRANGER, Hall.ROLE_ADMIN);
 
         putExhibit("exhibit-summer", family.id, form("우리의 여름날",
