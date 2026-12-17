@@ -37,14 +37,34 @@ public final class AuthRequests {
         public User getUser() { return user; }
     }
 
-    /** 내 호칭·이름 바꾸기 */
+    /** 이름 바꾸기 */
     public static class ProfileRequest {
-        private final String nickname;
         private final String name;
 
-        public ProfileRequest(String nickname, String name) {
-            this.nickname = nickname;
+        public ProfileRequest(String name) {
             this.name = name;
+        }
+    }
+
+    /** 비밀번호 찾기: 인증번호 받기 */
+    public static class ResetCodeRequest {
+        private final String email;
+
+        public ResetCodeRequest(String email) {
+            this.email = email;
+        }
+    }
+
+    /** 비밀번호 찾기: 새 비밀번호로 바꾸기 */
+    public static class ResetPasswordRequest {
+        private final String email;
+        private final String code;
+        private final String newPassword;
+
+        public ResetPasswordRequest(String email, String code, String newPassword) {
+            this.email = email;
+            this.code = code;
+            this.newPassword = newPassword;
         }
     }
 }

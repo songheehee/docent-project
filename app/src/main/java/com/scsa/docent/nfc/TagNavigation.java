@@ -15,7 +15,7 @@ public final class TagNavigation {
     private TagNavigation() {
     }
 
-    /** 전시품을 확인하러 간다. 로그인한 상태에서만 부른다. */
+    /** 전시품을 확인하러 간다. 로그인하지 않았으면 서버가 방문자로 본다. */
     public static void open(NavController nav, String exhibitId) {
         NavDestination current = nav.getCurrentDestination();
         int currentId = current == null ? 0 : current.getId();

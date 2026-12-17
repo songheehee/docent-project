@@ -99,34 +99,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
-                android:text="@string/nickname_base_label"
+                android:text="@string/name_label"
                 android:textSize="@dimen/text_subtitle" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layout_nickname"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
-                android:hint="@string/nickname_hint"
-                app:counterEnabled="true"
-                app:counterMaxLength="30"
-                app:helperText="@string/nickname_help">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_nickname"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:imeOptions="actionNext"
-                    android:inputType="text"
-                    android:maxLength="30" />
-            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
-                android:hint="@string/name_label"
+                app:counterEnabled="true"
+                app:counterMaxLength="30"
                 app:helperText="@string/name_help">
 
                 <com.google.android.material.textfield.TextInputEditText

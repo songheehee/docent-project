@@ -22,11 +22,19 @@
             android:id="@+id/action_login_to_signup"
             app:destination="@id/signupFragment" />
         <action
+            android:id="@+id/action_login_to_reset"
+            app:destination="@id/passwordResetFragment" />
+        <action
             android:id="@+id/action_login_to_home"
             app:destination="@id/homeFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
+
+    <fragment
+        android:id="@+id/passwordResetFragment"
+        android:name="com.scsa.docent.ui.auth.PasswordResetFragment"
+        tools:layout="@layout/fragment_password_reset" />
 
     <fragment
         android:id="@+id/signupFragment"

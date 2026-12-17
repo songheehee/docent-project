@@ -99,10 +99,10 @@ public class NicknameViewModel extends AndroidViewModel {
         });
     }
 
-    public void saveProfile(String nickname, String name) {
+    public void saveProfile(String name) {
         if (isBusy()) return;
         saveResult.setValue(new Event<>(Resource.loading()));
-        userRepository.updateProfile(nickname, name, callback(R.string.nickname_saved));
+        userRepository.updateProfile(name, callback(R.string.nickname_saved));
     }
 
     /** 갤러리에서 고른 사진을 줄여서 바로 올린다 */

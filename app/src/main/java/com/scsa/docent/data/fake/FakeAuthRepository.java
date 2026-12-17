@@ -45,4 +45,14 @@ public class FakeAuthRepository implements AuthRepository {
     public void logout() {
         loggedIn = false;
     }
+
+    @Override
+    public void sendResetCode(String email, ResultCallback<Void> callback) {
+        executor.run(() -> null, callback);
+    }
+
+    @Override
+    public void resetPassword(String email, String code, String newPassword, ResultCallback<Void> callback) {
+        executor.run(() -> null, callback);
+    }
 }

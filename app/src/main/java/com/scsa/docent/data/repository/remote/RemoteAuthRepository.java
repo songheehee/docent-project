@@ -3,6 +3,8 @@ package com.scsa.docent.data.repository.remote;
 import com.scsa.docent.App;
 import com.scsa.docent.data.model.AuthRequests.LoginRequest;
 import com.scsa.docent.data.model.AuthRequests.LoginResponse;
+import com.scsa.docent.data.model.AuthRequests.ResetCodeRequest;
+import com.scsa.docent.data.model.AuthRequests.ResetPasswordRequest;
 import com.scsa.docent.data.model.AuthRequests.SignupRequest;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.data.repository.AuthRepository;
@@ -40,6 +42,16 @@ public class RemoteAuthRepository implements AuthRepository {
     @Override
     public void logout() {
         App.getInstance().logout();
+    }
+
+    @Override
+    public void sendResetCode(String email, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.sendResetCode(new ResetCodeRequest(email)), callback);
+    }
+
+    @Override
+    public void resetPassword(String email, String code, String newPassword, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.resetPassword(new ResetPasswordRequest(email, code, newPassword)), callback);
     }
 
     /** 가입·로그인 성공 시 토큰과 내 id 를 저장하고 내 정보만 넘긴다 */

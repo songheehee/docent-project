@@ -3,6 +3,8 @@ package com.scsa.docent.network;
 import com.scsa.docent.data.model.AuthRequests.LoginRequest;
 import com.scsa.docent.data.model.AuthRequests.LoginResponse;
 import com.scsa.docent.data.model.AuthRequests.ProfileRequest;
+import com.scsa.docent.data.model.AuthRequests.ResetCodeRequest;
+import com.scsa.docent.data.model.AuthRequests.ResetPasswordRequest;
 import com.scsa.docent.data.model.AuthRequests.SignupRequest;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitEntry;
@@ -46,6 +48,14 @@ public interface ApiService {
 
     @POST("/api/auth/login")
     Call<LoginResponse> login(@Body LoginRequest request);
+
+    /** 비밀번호 찾기: 인증번호 메일 보내기 */
+    @POST("/api/auth/password/code")
+    Call<Void> sendResetCode(@Body ResetCodeRequest request);
+
+    /** 비밀번호 찾기: 새 비밀번호로 바꾸기 */
+    @POST("/api/auth/password/reset")
+    Call<Void> resetPassword(@Body ResetPasswordRequest request);
 
     @GET("/api/users/me")
     Call<User> getMe();

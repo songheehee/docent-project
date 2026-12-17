@@ -20,8 +20,8 @@ public class RemoteUserRepository implements UserRepository {
     }
 
     @Override
-    public void updateProfile(String nickname, String name, ResultCallback<User> callback) {
-        RemoteCall.enqueue(api.updateProfile(new ProfileRequest(nickname, name)), callback);
+    public void updateProfile(String name, ResultCallback<User> callback) {
+        RemoteCall.enqueue(api.updateProfile(new ProfileRequest(name)), callback);
     }
 
     @Override

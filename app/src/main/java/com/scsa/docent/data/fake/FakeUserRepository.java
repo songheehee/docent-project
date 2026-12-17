@@ -18,8 +18,8 @@ public class FakeUserRepository implements UserRepository {
     }
 
     @Override
-    public void updateProfile(String nickname, String name, ResultCallback<User> callback) {
-        executor.run(() -> store.updateProfile(nickname, name), callback);
+    public void updateProfile(String name, ResultCallback<User> callback) {
+        executor.run(() -> store.updateProfile(name, name), callback);
     }
 
     @Override

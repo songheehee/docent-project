@@ -46,6 +46,8 @@ public class LoginFragment extends Fragment {
         });
         binding.buttonGoSignup.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_login_to_signup));
+        binding.buttonGoReset.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_reset));
 
         viewModel.getResult().observe(getViewLifecycleOwner(), event -> {
             Resource<User> r = event.peek();
@@ -84,6 +86,7 @@ public class LoginFragment extends Fragment {
         binding.buttonLogin.setText(loading ? "" : getString(R.string.login));
         binding.buttonLogin.setEnabled(!loading);
         binding.buttonGoSignup.setEnabled(!loading);
+        binding.buttonGoReset.setEnabled(!loading);
     }
 
     private void showError(@Nullable String message) {
