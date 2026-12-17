@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
     /** 작은 재생 바를 보여 주는 화면. 전시품 화면은 목록에서 바로 멈추고, 녹음 중에는 가린다 */
     private static final List<Integer> MINI_PLAYER_SCREENS = Arrays.asList(
             R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
-            R.id.hallFragment, R.id.hallSettingsFragment, R.id.capsuleFragment,
+            R.id.hallFragment, R.id.hallSettingsFragment, R.id.hallMembersFragment, R.id.capsuleFragment,
             R.id.myHallsFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
 
     /** 로그인 없이 보는 화면 */

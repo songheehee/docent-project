@@ -17,6 +17,7 @@ import com.scsa.docent.ui.common.Formats;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /** 전시품에 남겨진 추억 목록. */
@@ -25,8 +26,19 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
     private List<Memory> memories = Collections.emptyList();
     private Playback.State now;
 
-    MemoryAdapter(Consumer<Memory> onClick) {
+    private final BiConsumer<View, Memory> onManage;
+    private boolean curator;
+
+    MemoryAdapter(Consumer<Memory> onClick, BiConsumer<View, Memory> onManage) {
         this.onClick = onClick;
+        this.onManage = onManage;
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    void setCurator(boolean enabled) {
+        if (curator == enabled) return;
+        curator = enabled;
+        notifyDataSetChanged();
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -70,6 +82,9 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
         b.getRoot().setContentDescription(
                 context.getString(R.string.memory_play, m.getAuthorNickname()) + ", " + title);
         b.getRoot().setOnClickListener(v -> onClick.accept(m));
+        b.manageButton.setVisibility(curator && m.isVisitor() ? View.VISIBLE : View.GONE);
+        b.manageButton.setContentDescription(context.getString(R.string.settings_visitor_delete, m.getAuthorNickname()));
+        b.manageButton.setOnClickListener(v -> onManage.accept(v, m));
     }
 
     @Override

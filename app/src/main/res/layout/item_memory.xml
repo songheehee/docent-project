@@ -71,4 +71,12 @@
         android:textAppearance="@style/Text.Remuse.Caption"
         android:textColor="@color/night_sub"
         tools:text="00:32" />
+
+    <ImageButton
+        android:id="@+id/manageButton"
+        style="@style/Widget.Remuse.IconButton"
+        android:src="@drawable/ic_more"
+        android:visibility="gone"
+        app:tint="@color/night_ink"
+        tools:ignore="ContentDescription" />
 </LinearLayout>

@@ -123,6 +123,13 @@
         <argument android:name="hallId" app:argType="string" />
     </fragment>
 
+    <fragment
+        android:id="@+id/hallMembersFragment"
+        android:name="com.scsa.docent.ui.hall.HallMembersFragment"
+        android:label="@string/members_title">
+        <argument android:name="hallId" app:argType="string" />
+    </fragment>
+
     <!-- 10 전시품 등록 (B) -->
     <fragment
         android:id="@+id/exhibitRegisterFragment"

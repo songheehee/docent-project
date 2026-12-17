@@ -24,6 +24,7 @@ import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.databinding.FragmentExhibitRegisterBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Dates;
+import com.scsa.docent.ui.common.HallColors;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.util.UiUtil;
@@ -85,6 +86,7 @@ public class ExhibitRegisterFragment extends Fragment {
         binding.privateSwitch.setOnCheckedChangeListener((v, on) -> vm.isPrivate.setValue(on));
         binding.capsuleSwitch.setOnCheckedChangeListener((v, on) -> vm.isCapsule.setValue(on));
         binding.openDateButton.setOnClickListener(v -> Dates.pick(requireContext(),
+                HallColors.selected(requireContext(), hallId, requireArguments().getString("hallColor")),
                 vm.openDate.getValue(), LocalDate.now().plusDays(1), vm::pickOpenDate));
         binding.testOpenButton.setOnClickListener(v -> vm.pickTestOpen());
         binding.nextButton.setOnClickListener(v -> save());

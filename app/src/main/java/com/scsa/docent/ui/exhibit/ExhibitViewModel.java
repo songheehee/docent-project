@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.scsa.docent.audio.Playback;
 import com.scsa.docent.capsule.CapsuleAlarms;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
@@ -39,6 +40,37 @@ public class ExhibitViewModel extends ViewModel {
         return error;
     }
 
+    LiveData<Hall> getHall() {
+        return hall;
+    }
+
+    private boolean deletingGuest;
+
+    void deleteGuest(Memory memory) {
+        Hall current = hall.getValue();
+        if (deletingGuest || !memory.isVisitor() || current == null || !current.isAdmin()) return;
+        deletingGuest = true;
+        ServiceLocator.memoryRepository().deleteMemory(memory.getId(), new ResultCallback<>() {
+            @Override
+            public void onSuccess(Void unused) {
+                deletingGuest = false;
+                Playback.get().removeMemory(memory.getId());
+                List<Memory> items = memories.getValue();
+                if (items != null) {
+                    List<Memory> remaining = new java.util.ArrayList<>(items);
+                    remaining.removeIf(item -> item.getId().equals(memory.getId()));
+                    memories.setValue(remaining);
+                }
+            }
+
+            @Override
+            public void onError(Exception e) {
+                deletingGuest = false;
+                error.setValue(e.getMessage());
+            }
+        });
+    }
+
     void load(String exhibitId) {
         ServiceLocator.exhibitRepository().getExhibit(exhibitId, new ResultCallback<>() {
             @Override
@@ -68,6 +100,8 @@ public class ExhibitViewModel extends ViewModel {
         Bundle args = new Bundle();
         args.putString("hallId", exhibit.getValue().getHallId());
         args.putString("exhibitId", exhibit.getValue().getId());
+        Hall current = hall.getValue();
+        if (current != null) args.putString("hallColor", current.getColor());
         return args;
     }
 

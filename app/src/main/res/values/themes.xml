@@ -36,8 +36,49 @@
         <item name="textAppearanceHeadlineSmall">@style/Text.Remuse.DialogTitle</item>
         <item name="materialButtonStyle">@style/Widget.Remuse.Button</item>
         <item name="textInputStyle">@style/Widget.Remuse.TextInput</item>
+        <item name="popupMenuStyle">@style/Widget.Remuse.PopupMenu</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Remuse.Sheet</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.Remuse.DatePicker</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <style name="Widget.Remuse.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_guide</item>
+    </style>
+
+    <style name="ThemeOverlay.Remuse.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Remuse.Sheet</item>
+    </style>
+
+    <style name="Widget.Remuse.Sheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/popup</item>
+    </style>
+
+    <style name="ThemeOverlay.Remuse.DatePicker" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorBackground">@color/popup</item>
+        <item name="android:colorAccent">?android:attr/colorPrimary</item>
+        <item name="android:colorPrimary">@color/daechu</item>
+        <item name="android:textColorPrimary">@color/muk</item>
+    </style>
+
+    <style name="ThemeOverlay.Remuse.DatePicker.Ssuk">
+        <item name="android:colorPrimary">@color/hall_ssuk</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Daechu">
+        <item name="android:colorPrimary">@color/hall_daechu</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Hwangto">
+        <item name="android:colorPrimary">@color/hall_hwangto</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Jjok">
+        <item name="android:colorPrimary">@color/hall_jjok</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Jaju">
+        <item name="android:colorPrimary">@color/hall_jaju</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Muk">
+        <item name="android:colorPrimary">@color/hall_muk</item>
     </style>
 
     <style name="Theme.Remuse" parent="Base.Theme.Remuse" />

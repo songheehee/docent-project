@@ -53,6 +53,8 @@
     <color name="hall_jjok">#3E5A6E</color>
     <color name="hall_jaju">#7A4A5E</color>
     <color name="hall_muk">#4A3F36</color>
+    <color name="card_ssuk">#E1E6D5</color>
+    <color name="card_daechu">#F1DCD2</color>
 
     <!-- 로그인·마이 화면에서 쓰는 이름. 값은 위 색을 그대로 따른다 -->
     <color name="border">@color/line</color>

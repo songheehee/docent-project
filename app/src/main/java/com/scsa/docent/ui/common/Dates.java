@@ -17,10 +17,11 @@ public final class Dates {
      * @param min     고를 수 있는 가장 이른 날. 제한이 없으면 null
      * @param onPick  고른 날짜를 yyyy-MM-dd 로 받는다
      */
-    public static void pick(Context context, String current, LocalDate min, Consumer<String> onPick) {
+    public static void pick(Context context, String color, String current, LocalDate min,
+                            Consumer<String> onPick) {
         LocalDate start = current != null ? LocalDate.parse(current)
                 : min != null ? min : LocalDate.now();
-        DatePickerDialog dialog = new DatePickerDialog(context,
+        DatePickerDialog dialog = new DatePickerDialog(context, HallColors.dateTheme(color),
                 (view, year, month, day) ->
                         onPick.accept(LocalDate.of(year, month + 1, day).toString()),
                 start.getYear(), start.getMonthValue() - 1, start.getDayOfMonth());

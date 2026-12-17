@@ -41,7 +41,6 @@
             android:paddingTop="11dp"
             android:paddingBottom="14dp">
 
-            <!-- 홈 목록에 보일 표지 미리보기. 이름을 쓰면 첫 글자가 바뀐다 -->
             <TextView
                 android:id="@+id/coverText"
                 android:layout_width="72dp"

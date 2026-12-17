@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 전시관 카드. 왼쪽 표지는 고른 색 위에 이름 첫 글자 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -47,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textAppearance="@style/Text.Remuse.Caption"
-            tools:text="사진 12장 · 멤버 4" />
+            tools:text="사진 12장 · 멤버 4명" />
     </LinearLayout>
 
     <ImageView

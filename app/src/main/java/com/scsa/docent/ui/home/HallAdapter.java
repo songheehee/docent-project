@@ -17,7 +17,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** 전시관 카드 목록. 왼쪽 표지는 고른 색 위에 이름 첫 글자. */
+/** 전시관 카드 목록 */
 public class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
     private final Consumer<Hall> onClick;
     private List<Hall> halls = Collections.emptyList();
@@ -43,9 +43,9 @@ public class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Hall hall = halls.get(position);
         ItemHallBinding b = holder.binding;
-        HallColors.showCover(b.coverText, hall.getColor(), hall.getName());
-        b.nameText.setText(hall.getName());
         Context context = b.getRoot().getContext();
+        HallColors.showCover(b.coverText, HallColors.selected(context, hall), hall.getName());
+        b.nameText.setText(hall.getName());
         b.countText.setText(context.getString(
                 R.string.home_hall_counts, hall.getExhibitCount(), hall.getMemberCount()));
         b.getRoot().setOnClickListener(v -> onClick.accept(hall));

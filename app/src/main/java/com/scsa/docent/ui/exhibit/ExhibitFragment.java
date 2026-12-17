@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.PopupMenu;
+import androidx.appcompat.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -70,7 +70,10 @@ public class ExhibitFragment extends Fragment {
         exhibitId = requireArguments().getString("exhibitId");
 
         // 누른 추억부터 이 전시품의 추억을 차례로 듣는다
-        adapter = new MemoryAdapter(memory -> Playback.get().play(adapter.getMemories(), memory));
+        adapter = new MemoryAdapter(memory -> Playback.get().play(adapter.getMemories(), memory),
+                this::showGuestMenu);
+        viewModel.getHall().observe(getViewLifecycleOwner(), hall ->
+                adapter.setCurator(hall != null && hall.isAdmin()));
         binding.memoryList.setAdapter(adapter);
         Playback.get().getState().observe(getViewLifecycleOwner(), adapter::setNowPlaying);
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
@@ -267,6 +270,20 @@ public class ExhibitFragment extends Fragment {
             text.setGravity(Gravity.CENTER_VERTICAL);
             binding.subjects.addView(text, ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
         }
+    }
+
+    private void showGuestMenu(View anchor, Memory memory) {
+        PopupMenu menu = new PopupMenu(requireContext(), anchor);
+        menu.getMenu().add(R.string.delete).setOnMenuItemClickListener(item -> {
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.settings_visitor_delete_title)
+                    .setMessage(getString(R.string.settings_visitor_delete_body, memory.getAuthorNickname()))
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.delete, (dialog, which) -> viewModel.deleteGuest(memory))
+                    .show();
+            return true;
+        });
+        menu.show();
     }
 
     private void showMenu() {

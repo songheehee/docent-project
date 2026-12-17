@@ -184,6 +184,20 @@ public final class Playback {
         return index >= 0 && index + 1 < queue.size();
     }
 
+    public void removeMemory(String id) {
+        for (int i = 0; i < queue.size(); i++) {
+            if (!id.equals(queue.get(i).getId())) continue;
+            if (i == index) {
+                stop();
+            } else {
+                queue.remove(i);
+                if (i < index) index--;
+                publish();
+            }
+            return;
+        }
+    }
+
     /** 로그아웃할 때 앞사람의 추억이 남지 않게 다 비운다. */
     public void stop() {
         queue = Collections.emptyList();
