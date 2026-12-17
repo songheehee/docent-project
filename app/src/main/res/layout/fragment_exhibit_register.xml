@@ -194,16 +194,14 @@
                         app:drawableStartCompat="@drawable/ic_calendar_small"
                         tools:text="2046.03.02" />
 
-                    <!-- 시험용. 개발용 앱에서만 보인다 -->
+                    <!-- 시연용: 저장하고 30초 뒤에 열린다 -->
                     <TextView
                         android:id="@+id/testOpenButton"
                         style="@style/Widget.Remuse.Chip"
                         android:layout_width="0dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="@string/register_test_open"
-                        android:visibility="gone"
-                        tools:visibility="visible" />
+                        android:text="@string/register_test_open" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
