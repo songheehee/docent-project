@@ -294,7 +294,6 @@
     <string name="gallery_all">전체</string>
     <!-- 마이 -->
     <string name="my_title">마이</string>
-    <string name="my_nickname">내 호칭</string>
     <string name="my_halls">내 전시관</string>
     <string name="my_memories">녹음한 추억</string>
     <string name="my_settings">설정</string>

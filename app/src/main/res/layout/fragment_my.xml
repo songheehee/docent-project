@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 19 마이: 내 호칭, 내 전시관, 녹음한 추억, 설정, 고객센터, 로그아웃 -->
+<!-- 19 마이: 내 이름, 내 전시관, 녹음한 추억, 설정, 고객센터, 로그아웃 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:text="@string/my_title" />
 
-        <!-- 내 호칭 카드 → 9 내 호칭 화면 -->
+        <!-- 내 이름 카드 → 9 내 호칭 화면 -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_profile"
             style="@style/Widget.Remuse.Card"
@@ -32,42 +32,24 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="@dimen/space_m">
+                android:paddingHorizontal="@dimen/space_m"
+                android:paddingVertical="10dp">
 
                 <ImageView
                     android:id="@+id/image_avatar"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:contentDescription="@string/cd_profile_photo"
                     android:src="@drawable/bg_avatar" />
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/text_name"
+                    style="@style/Text.Remuse.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/space_m"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/Text.Remuse.Label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/my_nickname" />
-
-                    <TextView
-                        android:id="@+id/text_nickname"
-                        style="@style/Text.Remuse.Title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp" />
-
-                    <TextView
-                        android:id="@+id/text_name"
-                        style="@style/Text.Remuse.Caption"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone" />
-                </LinearLayout>
+                    android:textSize="18sp" />
 
                 <ImageView
                     android:layout_width="wrap_content"
