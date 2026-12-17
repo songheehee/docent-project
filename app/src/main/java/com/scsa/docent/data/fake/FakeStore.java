@@ -257,6 +257,11 @@ public class FakeStore {
         memories.values().removeIf(m -> m.exhibitId.equals(exhibitId));
     }
 
+    /** 예시 데이터에서는 기다리지 않고 바로 연다. */
+    void openCapsule(String exhibitId) {
+        requireExhibit(exhibitId).form.openDate = today.toString();
+    }
+
     /** 구성원이 아니거나 남의 나만보기면 방문자로 본다. */
     ExhibitEntry getEntry(String exhibitId) {
         ExhibitRow e = requireExhibit(exhibitId);

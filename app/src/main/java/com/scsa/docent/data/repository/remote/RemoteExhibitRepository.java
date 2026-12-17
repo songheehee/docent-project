@@ -54,6 +54,11 @@ public class RemoteExhibitRepository implements ExhibitRepository {
     }
 
     @Override
+    public void testOpenCapsule(String exhibitId, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.testOpenCapsule(exhibitId), callback);
+    }
+
+    @Override
     public void getEntry(String exhibitId, ResultCallback<ExhibitEntry> callback) {
         RemoteCall.enqueue(api.getEntry(exhibitId), callback);
     }

@@ -200,7 +200,8 @@ public class MainActivity extends AppCompatActivity {
     private void openCapsule(String exhibitId) {
         NavDestination current = nav.getCurrentDestination();
         if (ServiceLocator.authRepository().isLoggedIn()
-                && current != null && TAG_OPENS_FROM.contains(current.getId())) {
+                && current != null && (TAG_OPENS_FROM.contains(current.getId())
+                || current.getId() == R.id.nfcWriteFragment)) {
             TagNavigation.openExhibit(nav, exhibitId);
         } else {
             // 입력이나 녹음을 마치고 홈에 오면 연다

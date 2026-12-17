@@ -124,6 +124,9 @@
     <string name="register_need_photo">사진을 먼저 골라 주세요.</string>
     <string name="register_need_title">제목을 적어 주세요.</string>
     <string name="register_need_date">타임캡슐이 열릴 날을 골라 주세요.</string>
+    <string name="register_test_open">테스트: 30초 뒤</string>
+    <string name="register_test_on">30초 뒤에 열려요</string>
+    <string name="register_test_failed">저장은 했지만 30초 뒤 열기를 시작하지 못했어요. 내일 열려요.</string>
     <string name="register_photo_failed">사진을 불러오지 못했어요. 다른 사진을 골라 주세요.</string>
     <string name="register_no_camera">사진을 찍을 카메라 앱이 없어요.</string>
 
