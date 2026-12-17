@@ -1,176 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_night"
-    android:orientation="vertical">
+    android:background="@color/night_photo">
 
-    <FrameLayout
+    <ImageView
+        android:id="@+id/photoImage"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/touch_min"
-        android:layout_marginHorizontal="12dp"
-        android:layout_marginTop="10dp">
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
 
-        <ImageButton
-            android:id="@+id/closeButton"
-            style="@style/Widget.Remuse.IconButton"
-            android:contentDescription="@string/player_close"
-            android:src="@drawable/ic_down"
-            app:tint="@color/night_ink" />
-
-        <TextView
-            android:id="@+id/positionText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:letterSpacing="0.1"
-            android:textAppearance="@style/Text.Remuse.Sub"
-            android:textColor="@color/night_sub"
-            android:textSize="12.5sp"
-            tools:text="추억 1 / 4" />
-    </FrameLayout>
-
-    <androidx.core.widget.NestedScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:scrollbars="none">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <FrameLayout
+            android:id="@+id/topBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/screen_padding"
-            android:paddingTop="20dp">
+            android:background="@drawable/bg_player_top">
 
-            <FrameLayout
-                android:layout_width="268dp"
-                android:layout_height="308dp"
-                android:background="@color/night_ink"
-                android:elevation="16dp"
-                android:padding="9dp">
-
-                <ImageView
-                    android:id="@+id/photoImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/night_photo"
-                    android:importantForAccessibility="no" />
-            </FrameLayout>
+            <ImageButton
+                android:id="@+id/closeButton"
+                style="@style/Widget.Remuse.IconButton"
+                android:contentDescription="@string/player_close"
+                android:src="@drawable/ic_down"
+                app:tint="@color/night_ink" />
 
             <TextView
-                android:id="@+id/nameText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:accessibilityLiveRegion="polite"
-                android:ellipsize="middle"
-                android:gravity="center"
-                android:maxLines="1"
-                android:textAppearance="@style/Text.Remuse.Title"
-                android:textColor="@color/gold"
-                android:textSize="30sp"
-                tools:text="엄마" />
-
-            <TextView
-                android:id="@+id/titleText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:gravity="center"
-                android:maxLines="1"
-                android:textAppearance="@style/Text.Remuse.CardTitle"
-                android:textColor="@color/night_ink"
-                android:textStyle="normal"
-                tools:text="우리의 여름날" />
-
-            <com.scsa.docent.ui.common.WaveformView
-                android:id="@+id/waveform"
-                android:layout_width="250dp"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:importantForAccessibility="no" />
-
-            <FrameLayout
-                android:layout_width="250dp"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/elapsedText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/Text.Remuse.Sub"
-                    android:textColor="@color/night_sub"
-                    android:textSize="12sp"
-                    tools:text="00:38" />
-
-                <TextView
-                    android:id="@+id/durationText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end"
-                    android:textAppearance="@style/Text.Remuse.Sub"
-                    android:textColor="@color/night_sub"
-                    android:textSize="12sp"
-                    tools:text="01:24" />
-            </FrameLayout>
-
-            <LinearLayout
+                android:id="@+id/positionText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center_vertical">
+                android:layout_gravity="center"
+                android:letterSpacing="0.1"
+                android:textAppearance="@style/Text.Remuse.Sub"
+                android:textColor="@color/night_ink"
+                android:textSize="12.5sp"
+                tools:text="추억 1 / 4" />
+        </FrameLayout>
 
-                <ImageButton
-                    android:id="@+id/previousButton"
-                    style="@style/Widget.Remuse.IconButton"
-                    android:contentDescription="@string/player_previous"
-                    android:src="@drawable/ic_prev"
-                    app:tint="@color/night_sub" />
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
 
-                <ImageButton
-                    android:id="@+id/playButton"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:layout_marginHorizontal="24dp"
-                    android:background="@drawable/bg_play_button"
-                    android:contentDescription="@string/player_play"
-                    android:scaleType="center"
-                    android:src="@drawable/ic_play"
-                    app:tint="@color/gold" />
-
-                <ImageButton
-                    android:id="@+id/nextButton"
-                    style="@style/Widget.Remuse.IconButton"
-                    android:contentDescription="@string/player_next"
-                    android:src="@drawable/ic_next"
-                    app:tint="@color/night_sub" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/errorText"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:accessibilityLiveRegion="assertive"
-                android:gravity="center"
-                android:textAppearance="@style/Text.Remuse.Sub"
-                android:textColor="@color/gold"
-                android:visibility="gone" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+                android:gravity="bottom"
+                android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/nextText"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/touch_min"
-        android:gravity="center"
-        android:textAppearance="@style/Text.Remuse.Sub"
-        android:textColor="@color/night_sub"
-        tools:text="다음 추억 · 아빠" />
-</LinearLayout>
+                <!-- 사진 위에서도 글자가 읽히도록 아래쪽을 어둡게 한다 -->
+                <LinearLayout
+                    android:id="@+id/panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_player_panel"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/nameText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:ellipsize="middle"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Remuse.Title"
+                        android:textColor="@color/gold"
+                        android:textSize="30sp"
+                        tools:text="엄마" />
+
+                    <TextView
+                        android:id="@+id/titleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Remuse.CardTitle"
+                        android:textColor="@color/night_ink"
+                        android:textStyle="normal"
+                        tools:text="우리의 여름날" />
+
+                    <com.scsa.docent.ui.common.WaveformView
+                        android:id="@+id/waveform"
+                        android:layout_width="250dp"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="10dp"
+                        android:importantForAccessibility="no" />
+
+                    <FrameLayout
+                        android:layout_width="250dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/elapsedText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/Text.Remuse.Sub"
+                            android:textColor="@color/night_sub"
+                            android:textSize="12sp"
+                            tools:text="00:38" />
+
+                        <TextView
+                            android:id="@+id/durationText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:textAppearance="@style/Text.Remuse.Sub"
+                            android:textColor="@color/night_sub"
+                            android:textSize="12sp"
+                            tools:text="01:24" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical">
+
+                        <ImageButton
+                            android:id="@+id/previousButton"
+                            style="@style/Widget.Remuse.IconButton"
+                            android:contentDescription="@string/player_previous"
+                            android:src="@drawable/ic_prev"
+                            app:tint="@color/night_sub" />
+
+                        <ImageButton
+                            android:id="@+id/playButton"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginHorizontal="24dp"
+                            android:background="@drawable/bg_play_button"
+                            android:contentDescription="@string/player_play"
+                            android:scaleType="center"
+                            android:src="@drawable/ic_play"
+                            app:tint="@color/gold" />
+
+                        <ImageButton
+                            android:id="@+id/nextButton"
+                            style="@style/Widget.Remuse.IconButton"
+                            android:contentDescription="@string/player_next"
+                            android:src="@drawable/ic_next"
+                            app:tint="@color/night_sub" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/errorText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:accessibilityLiveRegion="assertive"
+                        android:gravity="center"
+                        android:textAppearance="@style/Text.Remuse.Sub"
+                        android:textColor="@color/gold"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/nextText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:minHeight="@dimen/touch_min"
+                        android:textAppearance="@style/Text.Remuse.Sub"
+                        android:textColor="@color/night_sub"
+                        tools:text="다음 추억 · 아빠" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

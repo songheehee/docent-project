@@ -100,8 +100,8 @@ public class RemoteHallRepository implements HallRepository {
     }
 
     @Override
-    public void leaveHall(String hallId, ResultCallback<Void> callback) {
-        RemoteCall.enqueue(api.leaveHall(hallId), callback);
+    public void leaveHall(String hallId, boolean deleteMemories, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.leaveHall(hallId, deleteMemories), callback);
     }
 
     // ── 주인공 ──

@@ -31,6 +31,7 @@ import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Part;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 /**
  * remuse-backend API 명세. 로그인 토큰은 ApiClient 가 모든 요청에 자동으로 붙인다.
@@ -109,9 +110,9 @@ public interface ApiService {
     @DELETE("/api/halls/{hallId}/members/{userId}")
     Call<Void> removeMember(@Path("hallId") String hallId, @Path("userId") String userId);
 
-    /** 전시관 나가기 (마지막 ADMIN 은 409) */
+    /** 전시관 나가기 (마지막 ADMIN 은 409). deleteMemories 면 내가 남긴 추억도 지운다 */
     @DELETE("/api/halls/{hallId}/members/me")
-    Call<Void> leaveHall(@Path("hallId") String hallId);
+    Call<Void> leaveHall(@Path("hallId") String hallId, @Query("deleteMemories") boolean deleteMemories);
 
     @GET("/api/halls/{hallId}/subjects")
     Call<List<Subject>> getSubjects(@Path("hallId") String hallId);
