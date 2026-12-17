@@ -17,7 +17,10 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentHallBinding;
+import com.scsa.docent.ui.common.CoachMarks;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /** 6·7. 전시관. 전시품 탭과 목소리 탭. */
@@ -60,6 +63,8 @@ public class HallFragment extends Fragment {
             exhibitAdapter.submit(exhibits);
             binding.exhibitsTab.setText(getString(R.string.hall_tab_exhibits, exhibits.size()));
             showTab();
+            CoachMarks.showOnce(this, CoachMarks.HALL, guide());
+            CoachMarks.showOnce(this, CoachMarks.HALL_EXHIBIT, exhibitGuide());
         });
         viewModel.getMemories().observe(getViewLifecycleOwner(), memories -> {
             binding.voicesTab.setText(getString(R.string.hall_tab_voices, memories.size()));
@@ -82,6 +87,23 @@ public class HallFragment extends Fragment {
     public void onDestroyView() {
         binding = null;
         super.onDestroyView();
+    }
+
+    /** 처음 온 사람에게 밝혀서 알려 줄 버튼들 */
+    private List<CoachMarks.Step> guide() {
+        return Arrays.asList(
+                new CoachMarks.Step(() -> binding.addButton,
+                        R.string.guide_hall_add_title, R.string.guide_hall_add_body),
+                new CoachMarks.Step(() -> binding.voicesTab,
+                        R.string.guide_hall_voices_title, R.string.guide_hall_voices_body),
+                new CoachMarks.Step(() -> binding.settingsButton,
+                        R.string.guide_hall_settings_title, R.string.guide_hall_settings_body));
+    }
+
+    private List<CoachMarks.Step> exhibitGuide() {
+        return Collections.singletonList(
+                new CoachMarks.Step(() -> binding.exhibitList.getChildAt(0),
+                        R.string.guide_hall_exhibit_title, R.string.guide_hall_exhibit_body));
     }
 
     private void showHall(Hall hall) {

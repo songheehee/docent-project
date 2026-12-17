@@ -28,12 +28,14 @@ import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentExhibitBinding;
 import com.scsa.docent.databinding.ItemSubjectBinding;
+import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.ui.common.Screens;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 
 /** 13. 전시품 · 추억 고르기. 사진 위에 끌어올리는 시트가 놓인다. */
@@ -208,6 +210,18 @@ public class ExhibitFragment extends Fragment {
                 e.getDescription() == null || e.getDescription().isEmpty() ? View.GONE : View.VISIBLE);
         binding.moreButton.setVisibility(View.VISIBLE);
         showSubjects(e);
+        CoachMarks.showOnce(this, CoachMarks.EXHIBIT, guide());
+    }
+
+    /** 처음 온 사람에게 밝혀서 알려 줄 버튼들 */
+    private List<CoachMarks.Step> guide() {
+        return Arrays.asList(
+                new CoachMarks.Step(() -> binding.recordButton,
+                        R.string.guide_exhibit_record_title, R.string.guide_exhibit_record_body),
+                new CoachMarks.Step(() -> binding.header,
+                        R.string.guide_exhibit_list_title, R.string.guide_exhibit_list_body),
+                new CoachMarks.Step(() -> binding.moreButton,
+                        R.string.guide_exhibit_more_title, R.string.guide_exhibit_more_body));
     }
 
     private void showMemories(List<Memory> memories) {
