@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel;
 import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.LiveDataCallback;
 
 import java.util.List;
@@ -29,6 +30,11 @@ public class HallViewModel extends ViewModel {
     }
 
     public void load(String hallId) {
+        if (GuideSample.is(hallId)) {
+            hall.setValue(GuideSample.hall());
+            exhibits.setValue(GuideSample.exhibits());
+            return;
+        }
         ServiceLocator.hallRepository().getHall(hallId, new LiveDataCallback<>(hall, error));
         ServiceLocator.exhibitRepository().getExhibits(hallId, new LiveDataCallback<>(exhibits, error));
     }
