@@ -1,5 +1,7 @@
 package com.scsa.docent.ui.exhibit;
 
+import android.os.Bundle;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -55,6 +57,19 @@ public class ExhibitViewModel extends ViewModel {
                 error.setValue(e.getMessage());
             }
         });
+    }
+
+    /** 수정은 올린 사람만 할 수 있다. */
+    boolean canEdit() {
+        return exhibit.getValue() != null && exhibit.getValue().isMine();
+    }
+
+    /** 수정 화면에 넘길 값 */
+    Bundle editArgs() {
+        Bundle args = new Bundle();
+        args.putString("hallId", exhibit.getValue().getHallId());
+        args.putString("exhibitId", exhibit.getValue().getId());
+        return args;
     }
 
     /** 삭제 메뉴를 보여줄지. 실제 권한은 서버가 다시 검사한다. */

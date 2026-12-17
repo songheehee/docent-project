@@ -24,6 +24,7 @@ import com.scsa.docent.databinding.FragmentExhibitRegisterBinding;
 import com.scsa.docent.ui.common.Dates;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.Photos;
+import com.scsa.docent.util.UiUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,7 +32,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 10. 전시품 등록. */
+/** 10. 전시품 등록. exhibitId 를 받으면 그 전시품을 수정한다. 사진은 수정할 때 바꿀 수 없다. */
 public class ExhibitRegisterFragment extends Fragment {
     private final ActivityResultLauncher<PickVisualMediaRequest> gallery =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
@@ -44,6 +45,8 @@ public class ExhibitRegisterFragment extends Fragment {
     private FragmentExhibitRegisterBinding binding;
     private ExhibitRegisterViewModel viewModel;
     private String hallId;
+    /** 새로 등록하는 중이면 null */
+    private String exhibitId;
 
     public ExhibitRegisterFragment() {
         super(R.layout.fragment_exhibit_register);
@@ -61,6 +64,7 @@ public class ExhibitRegisterFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         binding = FragmentExhibitRegisterBinding.bind(view);
         hallId = requireArguments().getString("hallId");
+        exhibitId = requireArguments().getString("exhibitId");
         NavController nav = NavHostFragment.findNavController(this);
         ExhibitRegisterViewModel vm = viewModel();
 
@@ -78,12 +82,27 @@ public class ExhibitRegisterFragment extends Fragment {
         binding.openDateButton.setOnClickListener(v -> Dates.pick(requireContext(),
                 vm.openDate.getValue(), LocalDate.now().plusDays(1), vm.openDate::setValue));
         binding.recipientButton.setOnClickListener(v -> pickRecipient());
-        binding.nextButton.setOnClickListener(v -> vm.save(hallId,
-                binding.titleInput.getText().toString().trim(),
-                binding.descriptionInput.getText().toString().trim()));
+        binding.nextButton.setOnClickListener(v -> save());
+        if (exhibitId != null) binding.titleText.setText(R.string.title_exhibit_edit);
 
         observe(vm, nav);
         vm.loadPeople(hallId);
+        if (exhibitId != null) vm.loadOriginal(exhibitId);
+    }
+
+    private void save() {
+        String title = UiUtil.text(binding.titleInput);
+        String description = UiUtil.text(binding.descriptionInput);
+        if (exhibitId == null) viewModel.save(hallId, title, description);
+        else viewModel.update(exhibitId, title, description);
+    }
+
+    private void showOriginal(Exhibit e) {
+        if (e == null) return;
+        binding.titleInput.setText(e.getTitle());
+        binding.descriptionInput.setText(e.getDescription());
+        if (e.isLocked()) binding.descriptionInput.setHint(R.string.edit_locked_description_hint);
+        viewModel.originalShown();
     }
 
     private void observe(ExhibitRegisterViewModel vm, NavController nav) {
@@ -98,7 +117,8 @@ public class ExhibitRegisterFragment extends Fragment {
         });
         vm.getPhotoLoading().observe(getViewLifecycleOwner(), loading -> {
             binding.photoProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
-            binding.photoButtons.setVisibility(loading ? View.INVISIBLE : View.VISIBLE);
+            binding.photoButtons.setVisibility(
+                    loading || exhibitId != null ? View.INVISIBLE : View.VISIBLE);
             updateNextButton();
         });
         vm.kind.observe(getViewLifecycleOwner(), kind -> {
@@ -117,7 +137,16 @@ public class ExhibitRegisterFragment extends Fragment {
                 date == null ? getString(R.string.register_open_date) : Formats.date(date)));
         vm.recipientId.observe(getViewLifecycleOwner(), id -> showPeople());
         vm.subjectKeys.observe(getViewLifecycleOwner(), keys -> showPeople());
-        vm.getPeople().observe(getViewLifecycleOwner(), people -> showPeople());
+        vm.getPeople().observe(getViewLifecycleOwner(), people -> {
+            showPeople();
+            updateNextButton();
+        });
+        vm.getFilled().observe(getViewLifecycleOwner(), filled -> updateNextButton());
+        vm.getOriginal().observe(getViewLifecycleOwner(), this::showOriginal);
+        vm.getUpdated().observe(getViewLifecycleOwner(), exhibit -> {
+            UiUtil.toast(requireContext(), R.string.edit_saved);
+            nav.popBackStack();
+        });
         vm.getSaving().observe(getViewLifecycleOwner(), saving -> updateNextButton());
         vm.getError().observe(getViewLifecycleOwner(), message -> {
             binding.errorText.setText(message);
@@ -129,9 +158,18 @@ public class ExhibitRegisterFragment extends Fragment {
     private void updateNextButton() {
         boolean saving = Boolean.TRUE.equals(viewModel.getSaving().getValue());
         boolean loading = Boolean.TRUE.equals(viewModel.getPhotoLoading().getValue());
+        // 원래 값과 주인공 목록을 받기 전에 저장하면 비어 있는 값으로 덮어쓴다
+        if (exhibitId != null) {
+            loading = !Boolean.TRUE.equals(viewModel.getFilled().getValue())
+                    || viewModel.getPeople().getValue() == null;
+        }
         binding.nextButton.setEnabled(!saving && !loading);
         binding.nextButton.setAlpha(saving || loading ? 0.6f : 1f);
-        binding.nextButton.setText(saving ? R.string.register_saving : R.string.register_next);
+        if (exhibitId == null) {
+            binding.nextButton.setText(saving ? R.string.register_saving : R.string.register_next);
+        } else {
+            binding.nextButton.setText(saving ? R.string.edit_saving : R.string.action_save);
+        }
     }
 
     private void showPeople() {
@@ -140,11 +178,9 @@ public class ExhibitRegisterFragment extends Fragment {
         binding.subjectsText.setText(names.isEmpty()
                 ? getString(R.string.register_subjects_none) : String.join(", ", names));
 
-        String recipient = getString(R.string.register_everyone);
-        for (Person p : members()) {
-            if (p.id.equals(viewModel.recipientId.getValue())) recipient = p.name;
-        }
-        binding.recipientButton.setText(getString(R.string.register_recipient, recipient));
+        Person recipient = viewModel.recipient();
+        binding.recipientButton.setText(getString(R.string.register_recipient,
+                recipient == null ? getString(R.string.register_everyone) : recipient.name));
     }
 
     private void openCamera() {

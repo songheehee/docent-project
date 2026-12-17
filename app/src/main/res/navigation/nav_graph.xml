@@ -138,6 +138,8 @@
         android:name="com.scsa.docent.ui.register.ExhibitRegisterFragment"
         android:label="@string/title_exhibit_register">
         <argument android:name="hallId" app:argType="string" />
+        <!-- 있으면 그 전시품을 수정한다 -->
+        <argument android:name="exhibitId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
     </fragment>
 
     <!-- 11 NFC 쓰기 (B) -->
