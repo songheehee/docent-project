@@ -25,8 +25,6 @@ public class MyFragment extends Fragment {
 
     private FragmentMyBinding binding;
     private MeViewModel meViewModel;
-    private MyHallsViewModel hallsViewModel;
-    private MyMemoriesViewModel memoriesViewModel;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -48,13 +46,6 @@ public class MyFragment extends Fragment {
         binding.cardProfile.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_my_to_nickname));
 
-        ViewModelProvider models = new ViewModelProvider(this);
-        hallsViewModel = models.get(MyHallsViewModel.class);
-        memoriesViewModel = models.get(MyMemoriesViewModel.class);
-        hallsViewModel.getHalls().observe(getViewLifecycleOwner(), halls ->
-                binding.rowHalls.setText(getString(R.string.my_halls_count, halls.size())));
-        memoriesViewModel.getMemories().observe(getViewLifecycleOwner(), memories ->
-                binding.rowMemories.setText(getString(R.string.my_memories_count, memories.size())));
         openOnClick(binding.rowHalls, R.id.myHallsFragment);
         openOnClick(binding.rowMemories, R.id.myMemoriesFragment);
         openOnClick(binding.rowSettings, R.id.settingsFragment);
@@ -74,14 +65,6 @@ public class MyFragment extends Fragment {
 
     private void openOnClick(View row, int destination) {
         row.setOnClickListener(v -> NavHostFragment.findNavController(this).navigate(destination));
-    }
-
-    /** 다른 화면에서 개수가 바뀌었을 수 있어 돌아올 때마다 다시 불러온다. */
-    @Override
-    public void onStart() {
-        super.onStart();
-        hallsViewModel.load();
-        memoriesViewModel.load();
     }
 
     @Override

@@ -5,7 +5,7 @@
 
     <string name="tab_home">홈</string>
     <string name="tab_gallery">갤러리</string>
-    <string name="tab_my">마이</string>
+    <string name="tab_my">마이페이지</string>
 
     <string name="home_greeting">안녕하세요, %1$s님</string>
     <string name="home_question">오늘은 어떤 추억을 만나볼까요?</string>
@@ -30,7 +30,7 @@
     <string name="guide_home_gallery_title">모아 보기</string>
     <string name="guide_home_gallery_body">갤러리에서는 내가 참여한 전시관의 사진을 한 번에 볼 수 있어요.</string>
     <string name="guide_home_my_title">내 정보</string>
-    <string name="guide_home_my_body">프로필과 호칭을 바꾸고, 내가 녹음한 추억을 모아 볼 수 있어요. 이 안내도 마이의 사용 가이드에서 다시 볼 수 있어요.</string>
+    <string name="guide_home_my_body">프로필과 호칭을 바꾸고, 내가 녹음한 추억을 모아 볼 수 있어요. 이 안내도 마이페이지의 사용 가이드에서 다시 볼 수 있어요.</string>
     <string name="guide_hall_add_title">사진 추가하기</string>
     <string name="guide_hall_add_body">+ 버튼을 눌러 전시관에 사진을 올려요.</string>
     <string name="guide_hall_exhibit_title">사진 열기</string>
@@ -321,14 +321,12 @@
     <string name="gallery_empty">아직 사진이 없어요.\n전시관에 사진을 올리면 여기에 모여요.</string>
     <string name="gallery_all">전체</string>
     <!-- 마이 -->
-    <string name="my_title">마이</string>
+    <string name="my_title">마이페이지</string>
     <string name="my_halls">내 전시관</string>
     <string name="my_memories">녹음한 추억</string>
     <string name="my_settings">설정</string>
     <string name="my_guide">사용 가이드</string>
     <string name="my_support">고객센터</string>
-    <string name="my_halls_count">내 전시관 · %1$d개</string>
-    <string name="my_memories_count">녹음한 추억 · %1$d개</string>
     <string name="my_halls_empty">아직 참여한 전시관이 없어요.\n홈에서 전시관을 열거나 초대 코드로 참여해 보세요.</string>
     <string name="my_memories_empty">아직 녹음한 추억이 없어요.\n사진을 열고 나의 이야기를 남겨 보세요.</string>
     <string name="my_memory_info">%1$s · %2$s · %3$s</string>
@@ -359,7 +357,7 @@
     <string-array name="support_answers">
         <item>휴대폰의 NFC가 켜져 있는지 확인하고, 휴대폰 뒷면을 태그에 잠시 그대로 대주세요. 금속 액자에서는 잘 읽히지 않아요. 아직 연결하지 않은 태그라면 사진의 ⋯ 메뉴에서 태그를 연결해 주세요.</item>
         <item>전시관 큐레이터가 전시관 오른쪽 위의 설정에서 6자리 초대 코드를 볼 수 있어요. 코드를 받은 사람은 홈의 \'초대 코드로 참여\'에서 입력하면 돼요.</item>
-        <item>마이의 \'녹음한 추억\'에서 ⋯을 누르면 제목을 고치거나 추억을 지울 수 있어요. 녹음한 소리는 바꿀 수 없으니 지우고 다시 남겨 주세요.</item>
+        <item>마이페이지의 \'녹음한 추억\'에서 ⋯을 누르면 제목을 고치거나 추억을 지울 수 있어요. 녹음한 소리는 바꿀 수 없으니 지우고 다시 남겨 주세요.</item>
         <item>같은 액자에 다시 폰을 대면 내가 남긴 추억을 들을 수 있어요. 다른 사람이 남긴 추억은 전시관 멤버만 들을 수 있으니 초대 코드로 참여해 주세요.</item>
         <item>사진을 올릴 때 정한 공개일에 열려요.</item>
         <item>전시관 오른쪽 위의 설정 맨 아래에서 나갈 수 있어요. 큐레이터라면 먼저 멤버 오른쪽 메뉴에서 다른 멤버에게 큐레이터 권한을 넘겨 주세요.</item>
