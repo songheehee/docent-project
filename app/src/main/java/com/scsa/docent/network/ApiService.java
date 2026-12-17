@@ -169,6 +169,10 @@ public interface ApiService {
     @DELETE("/api/exhibits/{exhibitId}")
     Call<Void> deleteExhibit(@Path("exhibitId") String exhibitId);
 
+    /** 시험용: 타임캡슐을 30초 뒤에 열기 (올린 사람) */
+    @POST("/api/exhibits/{exhibitId}/test-open")
+    Call<Void> testOpenCapsule(@Path("exhibitId") String exhibitId);
+
     // ───────── ⑤ NFC 태그로 들어왔을 때 ─────────
 
     /** 구성원이면 MEMBER(전시품 화면), 아니거나 남의 나만보기면 VISITOR(제목만) */

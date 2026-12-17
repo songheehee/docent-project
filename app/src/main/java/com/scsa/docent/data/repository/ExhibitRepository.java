@@ -23,6 +23,9 @@ public interface ExhibitRepository {
     /** 올린 사람 또는 ADMIN */
     void deleteExhibit(String exhibitId, ResultCallback<Void> callback);
 
+    /** 시험용: 잠긴 타임캡슐을 30초 뒤에 연다. 올린 사람만 */
+    void testOpenCapsule(String exhibitId, ResultCallback<Void> callback);
+
     /** NFC 태그로 들어왔을 때: 구성원 화면인지 방문자 화면인지 */
     void getEntry(String exhibitId, ResultCallback<ExhibitEntry> callback);
 }

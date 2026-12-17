@@ -43,6 +43,11 @@ public class FakeExhibitRepository implements ExhibitRepository {
     }
 
     @Override
+    public void testOpenCapsule(String exhibitId, ResultCallback<Void> callback) {
+        executor.runVoid(() -> store.openCapsule(exhibitId), callback);
+    }
+
+    @Override
     public void getEntry(String exhibitId, ResultCallback<ExhibitEntry> callback) {
         executor.run(() -> store.getEntry(exhibitId), callback);
     }

@@ -34,7 +34,8 @@ public final class TagNavigation {
     public static void openExhibit(NavController nav, String exhibitId) {
         NavDestination current = nav.getCurrentDestination();
         int currentId = current == null ? 0 : current.getId();
-        if (currentId == R.id.exhibitFragment || currentId == R.id.capsuleFragment) nav.popBackStack();
+        if (currentId == R.id.exhibitFragment || currentId == R.id.capsuleFragment
+                || currentId == R.id.nfcWriteFragment) nav.popBackStack();
         nav.navigate(R.id.exhibitFragment, args(exhibitId));
     }
 
