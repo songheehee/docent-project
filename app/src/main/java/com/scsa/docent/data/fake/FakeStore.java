@@ -278,9 +278,7 @@ public class FakeStore {
     }
 
     List<Memory> getMemories(String exhibitId) {
-        ExhibitRow e = requireReadable(exhibitId);
-        if (isLocked(e)) throw new IllegalStateException("아직 열리지 않은 타임캡슐이에요.");
-        return newestFirst(Collections.singletonList(e));
+        return newestFirst(Collections.singletonList(requireReadable(exhibitId)));
     }
 
     /** 잠긴 타임캡슐의 추억은 목소리 탭에도 나오지 않는다. */

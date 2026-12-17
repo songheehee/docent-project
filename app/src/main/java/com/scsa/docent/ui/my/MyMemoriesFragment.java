@@ -5,6 +5,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -86,13 +87,22 @@ public class MyMemoriesFragment extends Fragment implements MyMemoryAdapter.List
         DialogMemoryTitleBinding content = DialogMemoryTitleBinding.inflate(getLayoutInflater());
         content.titleInput.setText(memory.getTitle());
         content.titleInput.setSelection(content.titleInput.length());
-        new MaterialAlertDialogBuilder(requireContext())
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.my_memory_rename)
                 .setView(content.getRoot())
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.action_save, (dialog, which) ->
-                        viewModel.rename(memory, UiUtil.text(content.titleInput)))
+                .setPositiveButton(R.string.action_save, null)
                 .show();
+        // 제목이 비어 있으면 창을 닫지 않기 위해 버튼 동작을 직접 정한다
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String title = UiUtil.text(content.titleInput);
+            if (title.isEmpty()) {
+                UiUtil.toast(requireContext(), R.string.register_need_title);
+                return;
+            }
+            viewModel.rename(memory, title);
+            dialog.dismiss();
+        });
     }
 
     private void confirmDelete(Memory memory) {

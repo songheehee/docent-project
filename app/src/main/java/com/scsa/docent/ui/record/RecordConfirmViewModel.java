@@ -19,7 +19,6 @@ import com.scsa.docent.ui.common.LiveDataCallback;
 public class RecordConfirmViewModel extends AndroidViewModel {
     final HallNickname nickname = new HallNickname();
     final AudioPlayer player;
-    final MutableLiveData<Boolean> isSound = new MutableLiveData<>(false);
     private final MutableLiveData<Exhibit> exhibit = new MutableLiveData<>();
     private final MutableLiveData<Boolean> saving = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> saved = new MutableLiveData<>();
@@ -60,13 +59,16 @@ public class RecordConfirmViewModel extends AndroidViewModel {
 
     void save(String title) {
         if (Boolean.TRUE.equals(saving.getValue())) return;
+        if (title.isEmpty()) {
+            error.setValue(getApplication().getString(R.string.register_need_title));
+            return;
+        }
         player.pause();
         error.setValue(null);
         saving.setValue(true);
-        String type = recording.imported ? Memory.TYPE_IMPORTED
-                : Boolean.TRUE.equals(isSound.getValue()) ? Memory.TYPE_SOUND : Memory.TYPE_VOICE;
+        String type = recording.imported ? Memory.TYPE_IMPORTED : Memory.TYPE_VOICE;
         ServiceLocator.memoryRepository().addMemory(exhibitId, recording.file, recording.durationMs,
-                type, title.isEmpty() ? null : title, new ResultCallback<>() {
+                type, title, new ResultCallback<>() {
                     @Override
                     public void onSuccess(Memory memory) {
                         saved.setValue(true);
