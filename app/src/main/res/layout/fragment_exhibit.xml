@@ -110,15 +110,6 @@
                 android:textSize="28sp"
                 tools:text="우리의 여름날" />
 
-            <TextView
-                android:id="@+id/kindText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textAppearance="@style/Text.Remuse.Sub"
-                android:textColor="@color/night_sub"
-                tools:text="사진" />
-
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/subjects"
                 android:layout_width="match_parent"

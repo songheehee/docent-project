@@ -49,18 +49,9 @@
                 android:gravity="center_vertical">
 
                 <TextView
-                    android:id="@+id/categoryText"
-                    style="@style/Widget.Remuse.Tag"
-                    android:ellipsize="end"
-                    android:maxWidth="120dp"
-                    android:maxLines="1"
-                    tools:text="기념관" />
-
-                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/countText"
-                    android:layout_marginStart="6dp"
                     tools:text="전시품 12 · 추억 28"
                     android:textAppearance="@style/Text.Remuse.Caption" />
             </LinearLayout>

@@ -83,24 +83,6 @@
                 </LinearLayout>
             </FrameLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="11dp"
-                android:background="@drawable/bg_tag"
-                android:padding="4dp">
-
-                <TextView
-                    android:id="@+id/kindPhoto"
-                    style="@style/Widget.Remuse.Seg"
-                    android:text="@string/register_kind_photo" />
-
-                <TextView
-                    android:id="@+id/kindFrame"
-                    style="@style/Widget.Remuse.Seg"
-                    android:text="@string/register_kind_frame" />
-            </LinearLayout>
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -135,35 +117,6 @@
                 android:maxLength="1000"
                 android:minHeight="64dp"
                 android:paddingVertical="10dp" />
-
-            <LinearLayout
-                android:id="@+id/subjectsRow"
-                style="@style/Widget.Remuse.Row">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/register_subjects"
-                    android:textAppearance="@style/Text.Remuse.Label" />
-
-                <TextView
-                    android:id="@+id/subjectsText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="12dp"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:gravity="end"
-                    android:maxLines="1"
-                    android:textAppearance="@style/Text.Remuse.Sub"
-                    tools:text="엄마, 아빠" />
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_chevron" />
-            </LinearLayout>
 
             <LinearLayout style="@style/Widget.Remuse.Row">
 
@@ -240,14 +193,6 @@
                         android:layout_weight="1"
                         app:drawableStartCompat="@drawable/ic_calendar_small"
                         tools:text="2046.03.02" />
-
-                    <TextView
-                        android:id="@+id/recipientButton"
-                        style="@style/Widget.Remuse.Chip"
-                        android:layout_width="0dp"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        tools:text="받는 사람 · 송희" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

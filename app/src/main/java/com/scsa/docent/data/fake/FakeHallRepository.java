@@ -18,9 +18,9 @@ public class FakeHallRepository implements HallRepository {
     }
 
     @Override
-    public void createHall(String name, String category, String nickname, byte[] coverJpeg,
+    public void createHall(String name, String nickname, byte[] coverJpeg,
                            ResultCallback<Hall> callback) {
-        executor.run(() -> store.createHall(name, category, nickname, coverJpeg), callback);
+        executor.run(() -> store.createHall(name, nickname, coverJpeg), callback);
     }
 
     @Override
@@ -34,9 +34,8 @@ public class FakeHallRepository implements HallRepository {
     }
 
     @Override
-    public void updateHallInfo(String hallId, String name, String category,
-                               ResultCallback<Hall> callback) {
-        executor.run(() -> store.updateHallInfo(hallId, name, category), callback);
+    public void updateHallName(String hallId, String name, ResultCallback<Hall> callback) {
+        executor.run(() -> store.updateHallName(hallId, name), callback);
     }
 
     @Override

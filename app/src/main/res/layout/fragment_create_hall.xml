@@ -98,39 +98,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="@string/create_category"
-                android:textAppearance="@style/Text.Remuse.Label" />
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/categories"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:chipSpacing="8dp">
-
-                <TextView
-                    android:id="@+id/customChip"
-                    style="@style/Widget.Remuse.Chip"
-                    android:background="@drawable/bg_chip_dash"
-                    android:text="@string/create_custom"
-                    android:textColor="@color/chip_text" />
-            </com.google.android.material.chip.ChipGroup>
-
-            <EditText
-                android:id="@+id/categoryInput"
-                style="@style/Widget.Remuse.Input"
-                android:layout_marginTop="10dp"
-                android:hint="@string/create_category_hint"
-                android:imeOptions="actionDone"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLength="10"
-                android:visibility="gone" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:labelFor="@id/nicknameInput"
                 android:text="@string/create_nickname"
                 android:textAppearance="@style/Text.Remuse.Label" />

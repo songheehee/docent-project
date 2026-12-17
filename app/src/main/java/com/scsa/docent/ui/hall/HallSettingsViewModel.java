@@ -88,8 +88,8 @@ public class HallSettingsViewModel extends ViewModel {
         if (start()) halls.regenerateInviteCode(hallId, then(hall::setValue));
     }
 
-    void updateInfo(String name, String category) {
-        if (start()) halls.updateHallInfo(hallId, name, category, then(hall::setValue));
+    void updateName(String name) {
+        if (start()) halls.updateHallName(hallId, name, then(hall::setValue));
     }
 
     void setAdmin(Member member, boolean admin) {

@@ -36,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxWidth="180dp"
-                android:ellipsize="end"
+                android:ellipsize="middle"
                 android:maxLines="1"
                 android:textAppearance="@style/Text.Remuse.CardTitle"
                 android:textColor="@color/night_ink"

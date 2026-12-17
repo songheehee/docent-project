@@ -56,8 +56,8 @@ public class HallSettingsFragment extends Fragment {
             viewModel.visitorsExpanded = !viewModel.visitorsExpanded;
             showVisitorMemories();
         });
-        binding.infoRow.setOnClickListener(v -> HallInfoDialog.show(
-                requireContext(), viewModel.getHall().getValue(), viewModel::updateInfo));
+        binding.infoRow.setOnClickListener(v -> HallNameDialog.show(
+                requireContext(), viewModel.getHall().getValue(), viewModel::updateName));
         binding.leaveButton.setOnClickListener(v -> confirm(R.string.settings_leave_title,
                 getString(R.string.settings_leave_body), R.string.settings_leave_confirm, viewModel::leave));
 
@@ -141,8 +141,7 @@ public class HallSettingsFragment extends Fragment {
                 context, m.isMe() ? R.color.ssuk_bg : R.color.photo)));
         item.initialText.setTextColor(ContextCompat.getColor(
                 context, m.isMe() ? R.color.ssuk_text : R.color.avatar_text));
-        item.nameText.setText(m.isMe()
-                ? m.getNickname() + " " + getString(R.string.voice_me) : m.getNickname());
+        item.nameText.setText(Formats.nickname(context, m.getNickname(), m.isMe()));
         item.adminTag.setVisibility(m.isAdmin() ? View.VISIBLE : View.GONE);
 
         boolean canManage = isAdmin() && !m.isMe();

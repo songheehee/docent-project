@@ -76,7 +76,7 @@
                 android:id="@+id/nameText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
+                android:ellipsize="middle"
                 android:maxLines="1"
                 android:textAppearance="@style/Text.Remuse.CardTitle"
                 tools:text="엄마" />

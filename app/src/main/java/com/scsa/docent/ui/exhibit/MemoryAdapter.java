@@ -47,7 +47,7 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
         Context context = b.getRoot().getContext();
         String title = m.getTitle() == null || m.getTitle().isEmpty()
                 ? context.getString(R.string.memory_untitled) : m.getTitle();
-        b.nameText.setText(m.getAuthorNickname());
+        b.nameText.setText(Formats.nickname(context, m.getAuthorNickname(), m.isMine()));
         b.visitorTag.setVisibility(m.isVisitor() ? View.VISIBLE : View.GONE);
         b.infoText.setText(context.getString(
                 R.string.memory_info, title, Formats.monthDay(m.getCreatedAt())));

@@ -6,7 +6,6 @@ import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 
@@ -15,7 +14,6 @@ import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
 import com.scsa.docent.data.model.Member;
-import com.scsa.docent.data.model.Subject;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.ui.common.LiveDataCallback;
 import com.scsa.docent.ui.common.Photos;
@@ -38,20 +36,20 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
 
     /** 수정할 때는 서버에 있는 사진 주소 */
     final MutableLiveData<String> photoPath;
-    final MutableLiveData<String> kind;
+    /** 예전에 정한 값. 이제 고르지 않지만 수정할 때 그대로 돌려보낸다 */
+    private final MutableLiveData<String> kind;
+    private final MutableLiveData<String> recipientId;
+    private final MutableLiveData<ArrayList<String>> subjectUserIds;
+    private final MutableLiveData<ArrayList<String>> subjectIds;
     final MutableLiveData<Boolean> isPrivate;
     final MutableLiveData<Boolean> isCapsule;
     final MutableLiveData<String> openDate;
-    final MutableLiveData<String> recipientId;
-    final MutableLiveData<ArrayList<String>> subjectKeys;
 
     /** 수정할 전시품의 원래 값이 채워졌는지 */
     private final MutableLiveData<Boolean> filled;
     private final MutableLiveData<Exhibit> original = new MutableLiveData<>();
     private final MutableLiveData<Exhibit> updated = new MutableLiveData<>();
     private final MutableLiveData<List<Member>> members = new MutableLiveData<>();
-    private final MutableLiveData<List<Subject>> subjects = new MutableLiveData<>();
-    private final MediatorLiveData<List<Person>> people = new MediatorLiveData<>();
     private final MutableLiveData<Boolean> photoLoading = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> saving = new MutableLiveData<>(false);
     private final MutableLiveData<Exhibit> created = new MutableLiveData<>();
@@ -69,23 +67,13 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         isCapsule = state.getLiveData("isCapsule", false);
         openDate = state.getLiveData("openDate", null);
         recipientId = state.getLiveData("recipientId", null);
-        subjectKeys = state.getLiveData("subjectKeys", new ArrayList<>());
+        subjectUserIds = state.getLiveData("subjectUserIds", new ArrayList<>());
+        subjectIds = state.getLiveData("subjectIds", new ArrayList<>());
         filled = state.getLiveData("filled", false);
-        people.addSource(members, loaded -> combinePeople());
-        people.addSource(subjects, loaded -> combinePeople());
     }
 
-    /** 주인공 후보. 구성원 다음에 앱을 쓰지 않는 주인공이 온다. */
-    LiveData<List<Person>> getPeople() {
-        return people;
-    }
-
-    private void combinePeople() {
-        if (members.getValue() == null || subjects.getValue() == null) return;
-        List<Person> all = new ArrayList<>();
-        for (Member m : members.getValue()) all.add(new Person(m));
-        for (Subject s : subjects.getValue()) all.add(new Person(s));
-        people.setValue(all);
+    LiveData<List<Member>> getMembers() {
+        return members;
     }
 
     LiveData<Boolean> getPhotoLoading() {
@@ -125,31 +113,8 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         error.setValue(getApplication().getString(message));
     }
 
-    void loadPeople(String hallId) {
+    void loadMembers(String hallId) {
         ServiceLocator.hallRepository().getMembers(hallId, new LiveDataCallback<>(members, error));
-        loadSubjects(hallId);
-    }
-
-    private void loadSubjects(String hallId) {
-        ServiceLocator.hallRepository().getSubjects(hallId, new LiveDataCallback<>(subjects, error));
-    }
-
-    /** 추가한 주인공은 바로 골라진 상태가 된다. */
-    void addSubject(String hallId, String name, String start, String end) {
-        ServiceLocator.hallRepository().addSubject(hallId, name, start, end, null, new ResultCallback<>() {
-            @Override
-            public void onSuccess(Subject added) {
-                ArrayList<String> keys = new ArrayList<>(subjectKeys.getValue());
-                keys.add(added.getId());
-                subjectKeys.setValue(keys);
-                loadSubjects(hallId);
-            }
-
-            @Override
-            public void onError(Exception e) {
-                error.setValue(e.getMessage());
-            }
-        });
     }
 
     // ---- 수정 ----
@@ -167,9 +132,13 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 isCapsule.setValue(e.getOpenDate() != null);
                 openDate.setValue(e.getOpenDate());
                 recipientId.setValue(e.getRecipientId());
-                ArrayList<String> keys = new ArrayList<>();
-                for (Exhibit.SubjectRef s : e.getSubjects()) keys.add(s.getId());
-                subjectKeys.setValue(keys);
+                ArrayList<String> userIds = new ArrayList<>();
+                ArrayList<String> otherIds = new ArrayList<>();
+                for (Exhibit.SubjectRef s : e.getSubjects()) {
+                    (Exhibit.SubjectRef.TYPE_USER.equals(s.getType()) ? userIds : otherIds).add(s.getId());
+                }
+                subjectUserIds.setValue(userIds);
+                subjectIds.setValue(otherIds);
                 original.setValue(e);
                 filled.setValue(true);
             }
@@ -273,19 +242,24 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         form.privateExhibit = onlyMe;
         form.openDate = capsule ? openDate.getValue() : null;
         // 나만보기는 다른 사람이 볼 수 없으므로 받는 사람도 없다
-        Person recipient = capsule && !onlyMe ? recipient() : null;
-        form.recipientId = recipient == null ? null : recipient.id;
-        for (Person p : selectedPeople()) {
-            (p.isMember ? form.subjectUserIds : form.subjectIds).add(p.id);
+        Member recipient = capsule && !onlyMe ? recipient() : null;
+        form.recipientId = recipient == null ? null : recipient.getUserId();
+        for (String id : subjectUserIds.getValue()) {
+            if (member(id) != null) form.subjectUserIds.add(id);   // 전시관에서 나간 사람은 뺀다
         }
+        form.subjectIds.addAll(subjectIds.getValue());
         return form;
     }
 
     /** 타임캡슐을 받는 구성원. 모두이거나 전시관에서 나간 사람이면 null */
-    Person recipient() {
-        if (people.getValue() == null) return null;
-        for (Person p : people.getValue()) {
-            if (p.isMember && p.id.equals(recipientId.getValue())) return p;
+    private Member recipient() {
+        return member(recipientId.getValue());
+    }
+
+    private Member member(String userId) {
+        if (members.getValue() == null) return null;
+        for (Member m : members.getValue()) {
+            if (m.getUserId().equals(userId)) return m;
         }
         return null;
     }
@@ -307,15 +281,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 error.setValue(e.getMessage());
             }
         };
-    }
-
-    List<Person> selectedPeople() {
-        List<Person> result = new ArrayList<>();
-        if (people.getValue() == null) return result;
-        for (Person p : people.getValue()) {
-            if (subjectKeys.getValue().contains(p.id)) result.add(p);
-        }
-        return result;
     }
 
     @Override
