@@ -4,7 +4,6 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.HallRequests.NicknameRequest;
-import com.scsa.docent.data.model.HallRequests.RoleRequest;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Subject;
 import com.scsa.docent.data.repository.HallRepository;
@@ -90,8 +89,8 @@ public class RemoteHallRepository implements HallRepository {
     }
 
     @Override
-    public void setRole(String hallId, String userId, String role, ResultCallback<Void> callback) {
-        RemoteCall.enqueue(api.setRole(hallId, userId, new RoleRequest(role)), callback);
+    public void transferAdmin(String hallId, String userId, ResultCallback<Void> callback) {
+        RemoteCall.enqueue(api.transferAdmin(hallId, userId), callback);
     }
 
     @Override

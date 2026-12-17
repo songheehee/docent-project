@@ -111,10 +111,6 @@ public class VisitorFragment extends Fragment {
         boolean hasPhoto = visit.getPhotoUrl() != null;
         binding.photoImage.setVisibility(hasPhoto ? View.VISIBLE : View.GONE);
         if (hasPhoto) Photos.show(binding.photoImage, visit.getPhotoUrl(), R.drawable.ic_picture);
-        String count = visit.getMemoryCount() == 0 ? getString(R.string.exhibit_peek_empty)
-                : getString(R.string.visitor_count, visit.getMemoryCount());
-        binding.countText.setText(hasPhoto ? count : getString(R.string.visitor_no_photo, count));
-        binding.countText.setVisibility(View.VISIBLE);
 
         binding.myMemories.removeAllViews();
         binding.mySection.setVisibility(visit.getMemories().isEmpty() ? View.GONE : View.VISIBLE);

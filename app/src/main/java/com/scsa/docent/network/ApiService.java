@@ -14,7 +14,6 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.HallRequests.NicknameRequest;
-import com.scsa.docent.data.model.HallRequests.RoleRequest;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.model.Subject;
@@ -112,9 +111,9 @@ public interface ApiService {
     @GET("/api/halls/{hallId}/members")
     Call<List<Member>> getMembers(@Path("hallId") String hallId);
 
-    /** 관리자 지정/해제 (ADMIN) */
-    @PUT("/api/halls/{hallId}/members/{userId}/role")
-    Call<Void> setRole(@Path("hallId") String hallId, @Path("userId") String userId, @Body RoleRequest request);
+    /** 관리자 넘기기 (ADMIN). 나는 MEMBER 가 된다 */
+    @POST("/api/halls/{hallId}/members/{userId}/transfer-admin")
+    Call<Void> transferAdmin(@Path("hallId") String hallId, @Path("userId") String userId);
 
     /** 구성원 내보내기 (ADMIN) */
     @DELETE("/api/halls/{hallId}/members/{userId}")

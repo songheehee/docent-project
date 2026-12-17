@@ -8,7 +8,7 @@
     <string name="tab_my">마이</string>
 
     <string name="home_greeting">안녕하세요, %1$s님.</string>
-    <string name="home_question">오늘은 어떤 기억을 만나볼까요?</string>
+    <string name="home_question">오늘은 어떤 추억을 만나볼까요?</string>
     <string name="home_hall_counts">전시품 %1$d · 구성원 %2$d</string>
     <string name="home_empty">아직 전시관이 없어요.\n첫 전시관을 열어 보세요.</string>
     <string name="home_new_hall">새 전시관 열기</string>
@@ -48,11 +48,10 @@
     <string name="settings_members_hint">호칭은 각자 정해요</string>
     <string name="settings_admin">관리자</string>
     <string name="settings_member_more">%1$s 관리</string>
-    <string name="settings_promote">관리자로 지정</string>
-    <string name="settings_promote_title">관리자로 지정할까요?</string>
-    <string name="settings_promote_body">\'%1$s\' 님도 초대 코드와 구성원을 관리하고, 모든 전시품과 추억을 삭제할 수 있게 돼요.</string>
-    <string name="settings_promote_confirm">지정하기</string>
-    <string name="settings_demote">관리자에서 해제</string>
+    <string name="settings_transfer">관리자 넘기기</string>
+    <string name="settings_transfer_title">관리자를 넘길까요?</string>
+    <string name="settings_transfer_body">이제 \'%1$s\' 님이 초대 코드와 구성원을 관리해요. 나는 일반 구성원이 되고, 다시 관리자가 되려면 새 관리자가 넘겨 줘야 해요.</string>
+    <string name="settings_transfer_confirm">넘기기</string>
     <string name="settings_remove">내보내기</string>
     <string name="settings_remove_title">구성원을 내보낼까요?</string>
     <string name="settings_remove_body">\'%1$s\' 님은 더 이상 이 전시관의 추억을 들을 수 없어요. 남긴 전시품과 추억은 그대로 있어요.</string>
@@ -142,7 +141,7 @@
     <string name="nfc_error_too_small">저장 공간이 부족한 태그예요. NTAG213 이상을 써 주세요.</string>
     <string name="nfc_error_unsupported">기록할 수 없는 종류의 태그예요. 다른 태그를 써 주세요.</string>
     <string name="nfc_error_lost">기록이 끝나기 전에 떨어졌어요. 잠시 그대로 대주세요.</string>
-    <string name="nfc_read_title">기억을 불러오는 중</string>
+    <string name="nfc_read_title">추억을 불러오는 중</string>
     <string name="nfc_read_body">휴대폰 뒷면을 NFC 태그에\n가까이 대주세요.</string>
     <string name="nfc_read_bar" translatable="false">REMUSE NFC</string>
     <string name="nfc_read_tip_title" translatable="false">TIP</string>
@@ -212,26 +211,22 @@
     <string name="confirm_preview">미리 듣기</string>
     <string name="confirm_author">남기는 사람 · %1$s</string>
     <string name="confirm_title">추억 제목</string>
-    <string name="confirm_title_hint">예) 잊지 못할 여름의 기억</string>
+    <string name="confirm_title_hint">예) 잊지 못할 여름의 추억</string>
     <string name="confirm_redo">다시</string>
     <string name="confirm_save">등록하기</string>
     <string name="confirm_saved">추억을 남겼어요.</string>
-    <string name="visitor_frame">이 액자의 이름은</string>
-    <string name="visitor_body">이 사진에 얽힌 당신의 기억을 목소리로 남겨주세요.</string>
+    <string name="visitor_body">이 사진에 얽힌 당신의 추억을 목소리로 남겨주세요.</string>
     <string name="visitor_name">어떻게 불러드릴까요?</string>
     <string name="visitor_name_hint">예) 이모, 대학 동기 수진</string>
-    <string name="visitor_need_name">어떻게 불러드릴지 먼저 적어 주세요.</string>
-    <string name="visitor_send">녹음을 마치고 전달하기</string>
-    <string name="visitor_hint_recording">한 번 더 누르면 녹음을 마치고 보내요</string>
-    <string name="visitor_hint_paused">녹음이 멈췄어요 · 누르면 여기까지 보내요</string>
-    <string name="visitor_hint_sending">추억을 전달하는 중이에요</string>
-    <string name="visitor_hint_unsent">아직 전달하지 못했어요 · 누르면 다시 보내요</string>
-    <string name="visitor_notice">남긴 추억은 이 전시관의 구성원과 나만 들을 수 있어요. 다른 사람이 남긴 추억은 구성원만 들을 수 있어요.</string>
+    <string name="visitor_need_name">이름을 먼저 적어 주세요.</string>
+    <string name="visitor_send">보내기</string>
+    <string name="visitor_hint_recording">누르면 보내요</string>
+    <string name="visitor_hint_paused">누르면 보내요</string>
+    <string name="visitor_hint_sending">보내는 중</string>
+    <string name="visitor_hint_unsent">보내지 못했어요 · 다시 누르기</string>
     <string name="visitor_done_title">추억이 전달되었어요</string>
-    <string name="visitor_done_body">소중한 기억을 남겨주셔서 고마워요.\n이 추억은 구성원과 나만 들을 수 있어요.</string>
+    <string name="visitor_done_body">소중한 추억을 남겨주셔서 고마워요.</string>
     <string name="visitor_photo">전시품 사진</string>
-    <string name="visitor_count">지금까지 추억 %1$d개가 남겨졌어요</string>
-    <string name="visitor_no_photo">지금은 사진을 볼 수 없는 전시품이에요 · %1$s</string>
     <string name="visitor_mine">내가 남긴 추억</string>
     <string name="visitor_arrived">도착했어요</string>
     <string name="visitor_sent_info">%1$s · %2$s</string>
@@ -334,7 +329,7 @@
         <item>마이의 \'녹음한 추억\'에서 ⋯을 누르면 제목을 고치거나 추억을 지울 수 있어요. 녹음한 소리는 바꿀 수 없으니 지우고 다시 남겨 주세요.</item>
         <item>같은 액자에 다시 폰을 대면 내가 남긴 추억을 들을 수 있어요. 다른 사람이 남긴 추억은 전시관 구성원만 들을 수 있으니 초대 코드로 참여해 주세요.</item>
         <item>전시품을 올릴 때 정한 공개일에 열려요.</item>
-        <item>전시관 오른쪽 위의 설정 맨 아래에서 나갈 수 있어요. 관리자가 나뿐이라면 먼저 다른 구성원을 관리자로 지정해 주세요.</item>
+        <item>전시관 오른쪽 위의 설정 맨 아래에서 나갈 수 있어요. 관리자라면 먼저 구성원 오른쪽 메뉴에서 다른 구성원에게 관리자를 넘겨 주세요.</item>
     </string-array>
     <string name="my_logout">로그아웃</string>
     <string name="my_logout_confirm">로그아웃할까요?</string>

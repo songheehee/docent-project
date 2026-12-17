@@ -15,15 +15,6 @@ public final class HallRequests {
         }
     }
 
-    /** 관리자 지정/해제 (ADMIN) */
-    public static class RoleRequest {
-        private final String role;
-
-        public RoleRequest(String role) {
-            this.role = role;
-        }
-    }
-
     /** 이 전시관에서의 내 호칭. null 이면 기본 호칭을 쓴다 */
     public static class NicknameRequest {
         private final String nickname;

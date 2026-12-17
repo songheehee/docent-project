@@ -69,8 +69,8 @@ public class FakeHallRepository implements HallRepository {
     }
 
     @Override
-    public void setRole(String hallId, String userId, String role, ResultCallback<Void> callback) {
-        executor.runVoid(() -> store.setRole(hallId, userId, role), callback);
+    public void transferAdmin(String hallId, String userId, ResultCallback<Void> callback) {
+        executor.runVoid(() -> store.transferAdmin(hallId, userId), callback);
     }
 
     @Override

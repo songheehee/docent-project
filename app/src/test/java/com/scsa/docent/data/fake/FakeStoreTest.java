@@ -149,15 +149,17 @@ public class FakeStoreTest {
     @Test
     public void lastAdminCannotLeave() {
         assertThrows(IllegalStateException.class, () -> store.leaveHall("hall-family", true));
-        store.setRole("hall-family", "user-mom", Hall.ROLE_ADMIN);
+        store.transferAdmin("hall-family", "user-mom");
+        assertEquals(Hall.ROLE_MEMBER, store.getHall("hall-family").getMyRole());
         store.leaveHall("hall-family", false);
         assertEquals(1, store.getMyHalls().size());
     }
 
     @Test
     public void leavingKeepsOrDeletesMyMemories() {
-        store.setRole("hall-family", "user-mom", Hall.ROLE_ADMIN);
+        // 초대 코드는 관리자에게만 보이므로 넘기기 전에 받아 둔다
         String code = store.getHall("hall-family").getInviteCode();
+        store.transferAdmin("hall-family", "user-mom");
         int all = store.getMemories("exhibit-summer").size();
 
         store.leaveHall("hall-family", false);

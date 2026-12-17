@@ -167,10 +167,14 @@ public class FakeStore {
         return result;
     }
 
-    void setRole(String hallId, String userId, String role) {
+    /** 관리자는 한 명. 넘기면 나는 일반 구성원이 된다 */
+    void transferAdmin(String hallId, String userId) {
         HallRow row = requireAdmin(hallId);
-        if (!Hall.ROLE_ADMIN.equals(role)) requireAnotherAdmin(row, userId);
-        row.roles.replace(userId, role);
+        if (ME.equals(userId) || !row.roles.containsKey(userId)) {
+            throw new IllegalArgumentException("관리자를 넘길 구성원을 다시 골라 주세요.");
+        }
+        row.roles.put(ME, Hall.ROLE_MEMBER);
+        row.roles.put(userId, Hall.ROLE_ADMIN);
     }
 
     void removeMember(String hallId, String userId) {

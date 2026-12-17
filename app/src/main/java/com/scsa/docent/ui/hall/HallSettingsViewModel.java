@@ -92,10 +92,13 @@ public class HallSettingsViewModel extends ViewModel {
         if (start()) halls.updateHallName(hallId, name, then(hall::setValue));
     }
 
-    void setAdmin(Member member, boolean admin) {
+    /** 내 역할도 바뀌므로 전시관 정보(초대 코드·관리 메뉴)를 다시 받는다 */
+    void transferAdmin(Member member) {
         if (start()) {
-            halls.setRole(hallId, member.getUserId(), admin ? Hall.ROLE_ADMIN : Hall.ROLE_MEMBER,
-                    then(done -> loadMembers()));
+            halls.transferAdmin(hallId, member.getUserId(), then(done -> {
+                halls.getHall(hallId, new LiveDataCallback<>(hall, error));
+                loadMembers();
+            }));
         }
     }
 

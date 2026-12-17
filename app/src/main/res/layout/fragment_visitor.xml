@@ -27,58 +27,34 @@
                 android:text="@string/logo"
                 android:textAppearance="@style/Text.Remuse.Logo"
                 android:textSize="20sp" />
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_spark"
-                app:tint="@color/hwangto" />
         </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/visitor_frame"
-            android:textAppearance="@style/Text.Remuse.Sub" />
+            android:layout_marginTop="4dp"
+            android:text="@string/visitor_body"
+            android:textAppearance="@style/Text.Remuse.Sub"
+            android:textColor="@color/muk" />
 
         <TextView
             android:id="@+id/titleText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="10dp"
             android:textAppearance="@style/Text.Remuse.Title"
             tools:text="우리의 여름날" />
 
         <ImageView
             android:id="@+id/photoImage"
             android:layout_width="match_parent"
-            android:layout_height="210dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_photo"
             android:clipToOutline="true"
             android:contentDescription="@string/visitor_photo"
             android:visibility="gone"
             tools:visibility="visible" />
-
-        <TextView
-            android:id="@+id/countText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textAppearance="@style/Text.Remuse.Caption"
-            android:visibility="gone"
-            tools:text="지금까지 추억 4개가 남겨졌어요"
-            tools:visibility="visible" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/visitor_body"
-            android:textAppearance="@style/Text.Remuse.Sub"
-            android:textColor="@color/muk" />
 
         <LinearLayout
             android:id="@+id/form"
@@ -91,7 +67,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="32dp"
                 android:labelFor="@id/nameInput"
                 android:text="@string/visitor_name"
                 android:textAppearance="@style/Text.Remuse.Label" />
@@ -108,7 +84,7 @@
             <FrameLayout
                 android:layout_width="128dp"
                 android:layout_height="132dp"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="44dp"
                 android:background="@drawable/bg_visitor_ring">
 
                 <ImageButton
@@ -170,37 +146,6 @@
                 android:text="@string/record_redo"
                 android:visibility="invisible" />
 
-            <Space
-                android:layout_width="1dp"
-                android:layout_height="8dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_notice"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="12dp">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:layout_marginTop="1dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_lock"
-                    app:tint="@color/ssuk_text" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:lineSpacingMultiplier="1.2"
-                    android:text="@string/visitor_notice"
-                    android:textAppearance="@style/Text.Remuse.Body"
-                    android:textColor="@color/ssuk_ink"
-                    android:textSize="12sp" />
-            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout

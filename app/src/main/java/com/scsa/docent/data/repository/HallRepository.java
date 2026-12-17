@@ -43,8 +43,8 @@ public interface HallRepository {
 
     void getMembers(String hallId, ResultCallback<List<Member>> callback);
 
-    /** ADMIN: 관리자 지정(ADMIN)/해제(MEMBER) */
-    void setRole(String hallId, String userId, String role, ResultCallback<Void> callback);
+    /** ADMIN: 관리자 넘기기. 관리자는 한 명이라 나는 일반 구성원이 된다 */
+    void transferAdmin(String hallId, String userId, ResultCallback<Void> callback);
 
     /** ADMIN: 구성원 내보내기 */
     void removeMember(String hallId, String userId, ResultCallback<Void> callback);

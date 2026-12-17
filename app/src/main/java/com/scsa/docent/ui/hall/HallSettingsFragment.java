@@ -144,8 +144,6 @@ public class HallSettingsFragment extends Fragment {
         item.adminTag.setVisibility(m.isAdmin() ? View.VISIBLE : View.GONE);
 
         boolean canManage = isAdmin() && !m.isMe();
-        item.promoteButton.setVisibility(canManage && !m.isAdmin() ? View.VISIBLE : View.GONE);
-        item.promoteButton.setOnClickListener(v -> confirmPromote(m));
         item.moreButton.setVisibility(canManage ? View.VISIBLE : View.GONE);
         item.moreButton.setContentDescription(getString(R.string.settings_member_more, m.getNickname()));
         item.moreButton.setOnClickListener(v -> showMemberMenu(v, m));
@@ -153,12 +151,10 @@ public class HallSettingsFragment extends Fragment {
 
     private void showMemberMenu(View anchor, Member m) {
         PopupMenu menu = new PopupMenu(requireContext(), anchor);
-        if (m.isAdmin()) {
-            menu.getMenu().add(R.string.settings_demote).setOnMenuItemClickListener(item -> {
-                viewModel.setAdmin(m, false);
-                return true;
-            });
-        }
+        menu.getMenu().add(R.string.settings_transfer).setOnMenuItemClickListener(item -> {
+            confirmTransfer(m);
+            return true;
+        });
         menu.getMenu().add(R.string.settings_remove).setOnMenuItemClickListener(item -> {
             confirm(R.string.settings_remove_title, getString(R.string.settings_remove_body, m.getNickname()),
                     R.string.settings_remove, () -> viewModel.remove(m));
@@ -167,9 +163,10 @@ public class HallSettingsFragment extends Fragment {
         menu.show();
     }
 
-    private void confirmPromote(Member m) {
-        confirm(R.string.settings_promote_title, getString(R.string.settings_promote_body, m.getNickname()),
-                R.string.settings_promote_confirm, () -> viewModel.setAdmin(m, true));
+    /** 관리자는 한 명만. 넘기면 나는 일반 구성원이 된다 */
+    private void confirmTransfer(Member m) {
+        confirm(R.string.settings_transfer_title, getString(R.string.settings_transfer_body, m.getNickname()),
+                R.string.settings_transfer_confirm, () -> viewModel.transferAdmin(m));
     }
 
     // ---- 방문자 추억 ----
