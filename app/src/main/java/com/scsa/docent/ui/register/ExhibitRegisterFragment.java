@@ -17,7 +17,6 @@ import androidx.navigation.NavController;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
-import com.scsa.docent.BuildConfig;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.databinding.FragmentExhibitRegisterBinding;
@@ -76,8 +75,6 @@ public class ExhibitRegisterFragment extends Fragment {
         binding.capsuleSwitch.setOnCheckedChangeListener((v, on) -> vm.isCapsule.setValue(on));
         binding.openDateButton.setOnClickListener(v -> Dates.pick(requireContext(),
                 vm.openDate.getValue(), LocalDate.now().plusDays(1), vm::pickOpenDate));
-        // 배포용 앱에는 시험 버튼을 넣지 않는다
-        binding.testOpenButton.setVisibility(BuildConfig.DEBUG ? View.VISIBLE : View.GONE);
         binding.testOpenButton.setOnClickListener(v -> vm.pickTestOpen());
         binding.nextButton.setOnClickListener(v -> save());
         if (exhibitId != null) binding.titleText.setText(R.string.title_exhibit_edit);
