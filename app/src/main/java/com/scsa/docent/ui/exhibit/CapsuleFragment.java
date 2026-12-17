@@ -80,9 +80,12 @@ public class CapsuleFragment extends Fragment {
     private void showMenu() {
         PopupMenu menu = new PopupMenu(requireContext(), binding.moreButton);
         menu.inflate(R.menu.menu_exhibit);
+        menu.getMenu().findItem(R.id.edit).setVisible(viewModel.canEdit());
         menu.getMenu().findItem(R.id.delete).setVisible(viewModel.canDelete());
         menu.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment, null);
+            if (item.getItemId() == R.id.edit) {
+                nav.navigate(R.id.exhibitRegisterFragment, viewModel.editArgs());
+            } else if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment, null);
             else confirmDelete();
             return true;
         });

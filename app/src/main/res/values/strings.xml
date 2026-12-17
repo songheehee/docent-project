@@ -82,6 +82,7 @@
     <string name="settings_leave_confirm">나가기</string>
     <string name="settings_left">전시관에서 나왔어요.</string>
     <string name="title_exhibit_register">전시품 등록</string>
+    <string name="title_exhibit_edit">전시품 수정</string>
     <string name="title_nfc_write">태그 연결하기</string>
     <string name="title_nfc_read">NFC 읽기</string>
     <string name="title_exhibit">전시품</string>
@@ -131,6 +132,9 @@
     <string name="register_everyone">모두</string>
     <string name="register_next">다음: 태그 연결하기</string>
     <string name="register_saving">등록하는 중…</string>
+    <string name="edit_saving">저장하는 중…</string>
+    <string name="edit_saved">전시품을 수정했어요.</string>
+    <string name="edit_locked_description_hint">잠긴 동안에는 설명을 볼 수 없어요. 비워 두면 원래 설명이 그대로 남아요.</string>
     <string name="register_need_photo">사진을 먼저 골라 주세요.</string>
     <string name="register_need_title">제목을 적어 주세요.</string>
     <string name="register_need_date">타임캡슐이 열릴 날을 골라 주세요.</string>
@@ -174,7 +178,7 @@
     <string name="nfc_turn_on">NFC 켜기</string>
     <string name="nfc_none">이 폰은 NFC를 지원하지 않아요.</string>
 
-    <string name="exhibit_more">태그 연결, 삭제</string>
+    <string name="exhibit_more">수정, 태그 연결, 삭제</string>
     <string name="exhibit_memory_count">추억 %1$d</string>
     <string name="exhibit_peek">위로 밀어 추억 %1$d개 보기</string>
     <string name="exhibit_peek_empty">아직 남겨진 추억이 없어요</string>

@@ -208,6 +208,10 @@ public class FakeStore {
     Exhibit updateExhibit(String exhibitId, ExhibitForm form) {
         ExhibitRow e = requireReadable(exhibitId);
         if (!e.uploaderId.equals(ME)) throw new IllegalStateException("올린 사람만 고칠 수 있어요.");
+        // 잠긴 동안에는 설명이 보이지 않으므로 비어 있으면 원래 설명을 둔다
+        if (isLocked(e) && (form.description == null || form.description.isEmpty())) {
+            form.description = e.form.description;
+        }
         e.form = form;
         return toExhibit(e);
     }
@@ -398,7 +402,7 @@ public class FakeStore {
         }
         ExhibitForm f = e.form;
         return make(Exhibit.class, "id", e.id, "hallId", e.hallId, "title", f.title,
-                "description", f.description, "kind", f.kind,
+                "description", locked ? null : f.description, "kind", f.kind,
                 "photoUrl", locked ? null : e.photoUrl, "privateExhibit", f.privateExhibit,
                 "mine", e.uploaderId.equals(ME), "openDate", f.openDate,
                 "recipientId", f.recipientId, "recipientNickname", nicknames.get(f.recipientId),

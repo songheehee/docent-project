@@ -16,6 +16,7 @@ import androidx.core.graphics.Insets;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -179,6 +180,14 @@ public class ExhibitFragment extends Fragment {
     // ---- 내용 ----
 
     private void showExhibit(Exhibit e) {
+        // 수정하면서 타임캡슐로 바꿨으면 잠금 화면으로 옮긴다
+        if (e.isLocked()) {
+            Bundle args = new Bundle();
+            args.putString("exhibitId", exhibitId);
+            nav.navigate(R.id.capsuleFragment, args, new NavOptions.Builder()
+                    .setPopUpTo(R.id.exhibitFragment, true).build());
+            return;
+        }
         Photos.show(binding.photoImage, e.getPhotoUrl(), R.drawable.ic_picture);
         binding.titleText.setText(e.getTitle());
         binding.kindText.setText(Exhibit.KIND_FRAME.equals(e.getKind())
@@ -228,9 +237,12 @@ public class ExhibitFragment extends Fragment {
     private void showMenu() {
         PopupMenu menu = new PopupMenu(requireContext(), binding.moreButton);
         menu.inflate(R.menu.menu_exhibit);
+        menu.getMenu().findItem(R.id.edit).setVisible(viewModel.canEdit());
         menu.getMenu().findItem(R.id.delete).setVisible(viewModel.canDelete());
         menu.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment);
+            if (item.getItemId() == R.id.edit) {
+                nav.navigate(R.id.exhibitRegisterFragment, viewModel.editArgs());
+            } else if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment);
             else confirmDelete();
             return true;
         });

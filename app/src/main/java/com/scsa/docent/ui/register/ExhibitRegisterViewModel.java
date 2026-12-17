@@ -30,12 +30,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * 전시품 등록에 입력한 값. 카메라를 여는 동안 앱이 종료되어도 이어서 쓸 수 있게
+ * 전시품 등록·수정에 입력한 값. 카메라를 여는 동안 앱이 종료되어도 이어서 쓸 수 있게
  * 고른 값은 SavedStateHandle 에 둔다.
  */
 public class ExhibitRegisterViewModel extends AndroidViewModel {
     private static final String CAMERA_PATH = "cameraPath";
 
+    /** 수정할 때는 서버에 있는 사진 주소 */
     final MutableLiveData<String> photoPath;
     final MutableLiveData<String> kind;
     final MutableLiveData<Boolean> isPrivate;
@@ -44,6 +45,10 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
     final MutableLiveData<String> recipientId;
     final MutableLiveData<ArrayList<String>> subjectKeys;
 
+    /** 수정할 전시품의 원래 값이 채워졌는지 */
+    private final MutableLiveData<Boolean> filled;
+    private final MutableLiveData<Exhibit> original = new MutableLiveData<>();
+    private final MutableLiveData<Exhibit> updated = new MutableLiveData<>();
     private final MutableLiveData<List<Member>> members = new MutableLiveData<>();
     private final MutableLiveData<List<Subject>> subjects = new MutableLiveData<>();
     private final MediatorLiveData<List<Person>> people = new MediatorLiveData<>();
@@ -65,6 +70,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         openDate = state.getLiveData("openDate", null);
         recipientId = state.getLiveData("recipientId", null);
         subjectKeys = state.getLiveData("subjectKeys", new ArrayList<>());
+        filled = state.getLiveData("filled", false);
         people.addSource(members, loaded -> combinePeople());
         people.addSource(subjects, loaded -> combinePeople());
     }
@@ -88,6 +94,23 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
 
     LiveData<Boolean> getSaving() {
         return saving;
+    }
+
+    LiveData<Boolean> getFilled() {
+        return filled;
+    }
+
+    /** 입력칸을 채울 원래 값. 한 번 채우면 originalShown 으로 비운다. */
+    LiveData<Exhibit> getOriginal() {
+        return original;
+    }
+
+    void originalShown() {
+        original.setValue(null);
+    }
+
+    LiveData<Exhibit> getUpdated() {
+        return updated;
     }
 
     LiveData<Exhibit> getCreated() {
@@ -127,6 +150,43 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 error.setValue(e.getMessage());
             }
         });
+    }
+
+    // ---- 수정 ----
+
+    /** 화면을 다시 만들 때 고치던 값을 덮어쓰지 않도록 한 번만 채운다. */
+    void loadOriginal(String exhibitId) {
+        if (Boolean.TRUE.equals(filled.getValue())) return;
+        ServiceLocator.exhibitRepository().getExhibit(exhibitId, new ResultCallback<>() {
+            @Override
+            public void onSuccess(Exhibit e) {
+                if (Boolean.TRUE.equals(filled.getValue())) return;
+                photoPath.setValue(e.isLocked() ? e.getBlurPhotoUrl() : e.getPhotoUrl());
+                kind.setValue(e.getKind());
+                isPrivate.setValue(e.isPrivateExhibit());
+                isCapsule.setValue(e.getOpenDate() != null);
+                openDate.setValue(e.getOpenDate());
+                recipientId.setValue(e.getRecipientId());
+                ArrayList<String> keys = new ArrayList<>();
+                for (Exhibit.SubjectRef s : e.getSubjects()) keys.add(s.getId());
+                subjectKeys.setValue(keys);
+                original.setValue(e);
+                filled.setValue(true);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                error.setValue(e.getMessage());
+            }
+        });
+    }
+
+    void update(String exhibitId, String title, String description) {
+        if (Boolean.TRUE.equals(saving.getValue()) || !isValid(title)) return;
+        error.setValue(null);
+        saving.setValue(true);
+        ServiceLocator.exhibitRepository().updateExhibit(
+                exhibitId, form(title, description), savedTo(updated));
     }
 
     // ---- 사진 ----
@@ -171,34 +231,15 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
 
     void save(String hallId, String title, String description) {
         if (Boolean.TRUE.equals(saving.getValue())) return;
-        boolean capsule = Boolean.TRUE.equals(isCapsule.getValue());
         if (photoPath.getValue() == null) {
             showError(R.string.register_need_photo);
             return;
         }
-        if (title.isEmpty()) {
-            showError(R.string.register_need_title);
-            return;
-        }
-        if (capsule && openDate.getValue() == null) {
-            showError(R.string.register_need_date);
-            return;
-        }
+        if (!isValid(title)) return;
 
         error.setValue(null);
         saving.setValue(true);
-        boolean onlyMe = Boolean.TRUE.equals(isPrivate.getValue());
-        ExhibitForm form = new ExhibitForm();
-        form.title = title;
-        form.description = description;
-        form.kind = kind.getValue();
-        form.privateExhibit = onlyMe;
-        form.openDate = capsule ? openDate.getValue() : null;
-        // 나만보기는 다른 사람이 볼 수 없으므로 받는 사람도 없다
-        form.recipientId = capsule && !onlyMe ? recipientId.getValue() : null;
-        for (Person p : selectedPeople()) {
-            (p.isMember ? form.subjectUserIds : form.subjectIds).add(p.id);
-        }
+        ExhibitForm form = form(title, description);
         File photo = new File(photoPath.getValue());
         executor.execute(() -> {
             try {
@@ -210,11 +251,54 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         });
     }
 
+    private boolean isValid(String title) {
+        if (title.isEmpty()) {
+            showError(R.string.register_need_title);
+            return false;
+        }
+        if (Boolean.TRUE.equals(isCapsule.getValue()) && openDate.getValue() == null) {
+            showError(R.string.register_need_date);
+            return false;
+        }
+        return true;
+    }
+
+    private ExhibitForm form(String title, String description) {
+        boolean capsule = Boolean.TRUE.equals(isCapsule.getValue());
+        boolean onlyMe = Boolean.TRUE.equals(isPrivate.getValue());
+        ExhibitForm form = new ExhibitForm();
+        form.title = title;
+        form.description = description;
+        form.kind = kind.getValue();
+        form.privateExhibit = onlyMe;
+        form.openDate = capsule ? openDate.getValue() : null;
+        // 나만보기는 다른 사람이 볼 수 없으므로 받는 사람도 없다
+        Person recipient = capsule && !onlyMe ? recipient() : null;
+        form.recipientId = recipient == null ? null : recipient.id;
+        for (Person p : selectedPeople()) {
+            (p.isMember ? form.subjectUserIds : form.subjectIds).add(p.id);
+        }
+        return form;
+    }
+
+    /** 타임캡슐을 받는 구성원. 모두이거나 전시관에서 나간 사람이면 null */
+    Person recipient() {
+        if (people.getValue() == null) return null;
+        for (Person p : people.getValue()) {
+            if (p.isMember && p.id.equals(recipientId.getValue())) return p;
+        }
+        return null;
+    }
+
     private void upload(String hallId, ExhibitForm form, byte[] photo) {
-        ServiceLocator.exhibitRepository().createExhibit(hallId, form, photo, new ResultCallback<>() {
+        ServiceLocator.exhibitRepository().createExhibit(hallId, form, photo, savedTo(created));
+    }
+
+    private ResultCallback<Exhibit> savedTo(MutableLiveData<Exhibit> target) {
+        return new ResultCallback<>() {
             @Override
             public void onSuccess(Exhibit data) {
-                created.setValue(data);
+                target.setValue(data);
             }
 
             @Override
@@ -222,7 +306,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 saving.setValue(false);
                 error.setValue(e.getMessage());
             }
-        });
+        };
     }
 
     List<Person> selectedPeople() {
