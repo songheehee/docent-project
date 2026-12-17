@@ -171,14 +171,14 @@
     <string name="memory_info">%1$s · %2$s</string>
     <string name="memory_play">%1$s 추억 재생</string>
 
-    <string name="capsule_tag">특별전 · 타임캡슐</string>
     <string name="capsule_memories">담긴 추억</string>
     <string name="capsule_memory_locked">잠김</string>
-    <string name="capsule_count">추억 %1$d개가 잠겨 있어요</string>
-    <string name="capsule_days">%1$,d일</string>
+    <string name="capsule_days">D-%1$,d</string>
     <string name="capsule_date">%1$s에 열려요</string>
-    <string name="capsule_hint">열리는 날, 이 액자에 다시 폰을 대주세요.\n추억은 지금도 남길 수 있어요.</string>
     <string name="capsule_record">나도 추억 남기기</string>
+    <string name="capsule_channel">타임캡슐 열리는 날</string>
+    <string name="capsule_opened_title">타임캡슐이 열렸어요</string>
+    <string name="capsule_opened_body">\'%1$s\'에 담긴 추억을 지금 들을 수 있어요.</string>
 
     <string name="player_close">추억 목록으로</string>
     <string name="player_position">추억 %1$d / %2$d</string>

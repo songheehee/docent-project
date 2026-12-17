@@ -72,8 +72,6 @@ public class CapsuleFragment extends Fragment {
             return;
         }
         binding.titleText.setText(e.getTitle());
-        binding.countText.setText(e.getMemoryCount() == 0 ? getString(R.string.exhibit_peek_empty)
-                : getString(R.string.capsule_count, e.getMemoryCount()));
         binding.daysText.setText(getString(R.string.capsule_days, e.getDaysLeft()));
         binding.dateText.setText(getString(R.string.capsule_date, Formats.longDate(e.getOpenDate())));
         binding.content.setVisibility(View.VISIBLE);

@@ -30,6 +30,14 @@ public final class TagNavigation {
         nav.navigate(R.id.nfcReadFragment, args(exhibitId), replacing(R.id.nfcReadFragment));
     }
 
+    /** 알림을 눌렀을 때. 열려 있던 잠금 화면 대신 전시품을 새로 연다. */
+    public static void openExhibit(NavController nav, String exhibitId) {
+        NavDestination current = nav.getCurrentDestination();
+        int currentId = current == null ? 0 : current.getId();
+        if (currentId == R.id.exhibitFragment || currentId == R.id.capsuleFragment) nav.popBackStack();
+        nav.navigate(R.id.exhibitFragment, args(exhibitId));
+    }
+
     /** 서버가 알려준 접근 상태에 맞는 화면을 연다. */
     public static void openEntry(NavController nav, ExhibitEntry entry) {
         int destination = !entry.isMember() ? R.id.visitorFragment

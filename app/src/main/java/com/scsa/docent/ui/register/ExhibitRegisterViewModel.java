@@ -10,6 +10,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 
 import com.scsa.docent.R;
+import com.scsa.docent.capsule.CapsuleAlarms;
 import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
@@ -268,6 +269,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
             @Override
             public void onSuccess(Exhibit data) {
                 target.setValue(data);
+                CapsuleAlarms.sync();
             }
 
             @Override
