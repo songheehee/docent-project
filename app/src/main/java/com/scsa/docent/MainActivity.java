@@ -1,11 +1,15 @@
 package com.scsa.docent;
 
+import android.Manifest;
 import android.content.Intent;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -20,6 +24,7 @@ import androidx.navigation.NavDestination;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
+import com.scsa.docent.capsule.CapsuleAlarms;
 import com.scsa.docent.databinding.ActivityMainBinding;
 import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.nfc.NfcTags;
@@ -49,6 +54,9 @@ public class MainActivity extends AppCompatActivity {
             Arrays.asList(R.id.loginFragment, R.id.signupFragment, R.id.passwordResetFragment);
     private static final String PENDING_EXHIBIT = "pendingExhibit";
 
+    private final ActivityResultLauncher<String> notificationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+            });
     private ActivityMainBinding binding;
     /** 로그인이 만료되기 전에 확인하던 태그의 전시품. 다시 로그인해서 홈에 오면 이어서 연다. */
     private String pendingExhibitId;
@@ -85,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
             bars.setAppearanceLightStatusBars(!night);
             bars.setAppearanceLightNavigationBars(!night);
             ViewCompat.requestApplyInsets(binding.main);
+            if (destination.getId() == R.id.homeFragment) CapsuleAlarms.sync();
             if (destination.getId() == R.id.homeFragment && pendingExhibitId != null) {
                 String exhibitId = pendingExhibitId;
                 pendingExhibitId = null;
@@ -96,8 +105,14 @@ public class MainActivity extends AppCompatActivity {
             if (Boolean.TRUE.equals(expired)) onSessionExpired();
         });
 
+        CapsuleAlarms.getNeedsPermission().observe(this, needed -> {
+            if (!needed || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+            CapsuleAlarms.permissionAsked();
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        });
+
         nfcAdapter = NfcAdapter.getDefaultAdapter(this);
-        if (savedInstanceState == null) openTagFrom(getIntent());
+        if (savedInstanceState == null) openFrom(getIntent());
         else pendingExhibitId = savedInstanceState.getString(PENDING_EXHIBIT);
     }
 
@@ -137,7 +152,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        openTagFrom(intent);
+        openFrom(intent);
     }
 
     /** 앱이 켜져 있는 동안에는 다른 앱 대신 리뮤즈가 태그를 직접 읽는다. */
@@ -171,9 +186,26 @@ public class MainActivity extends AppCompatActivity {
         if (exhibitId != null) runOnUiThread(() -> openTag(exhibitId));
     }
 
-    private void openTagFrom(Intent intent) {
+    /** 태그를 대거나 타임캡슐 알림을 눌러서 열렸으면 그 전시품으로 간다. */
+    private void openFrom(Intent intent) {
+        String opened = CapsuleAlarms.readExhibitId(intent);
+        if (opened != null) {
+            openCapsule(opened);
+            return;
+        }
         String exhibitId = NfcTags.readExhibitId(intent);
         if (exhibitId != null) openTag(exhibitId);
+    }
+
+    private void openCapsule(String exhibitId) {
+        NavDestination current = nav.getCurrentDestination();
+        if (ServiceLocator.authRepository().isLoggedIn()
+                && current != null && TAG_OPENS_FROM.contains(current.getId())) {
+            TagNavigation.openExhibit(nav, exhibitId);
+        } else {
+            // 입력이나 녹음을 마치고 홈에 오면 연다
+            pendingExhibitId = exhibitId;
+        }
     }
 
     /** 로그인하지 않았어도 방문자로 바로 추억을 남길 수 있다 (뒤로 가면 로그인 화면) */
