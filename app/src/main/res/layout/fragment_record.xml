@@ -59,28 +59,16 @@
                     android:textSize="13sp"
                     tools:text="송" />
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/nameText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="12dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/record_author_hint"
-                        android:textAppearance="@style/Text.Remuse.Caption" />
-
-                    <TextView
-                        android:id="@+id/nameText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:textAppearance="@style/Text.Remuse.CardTitle"
-                        tools:text="막내딸" />
-                </LinearLayout>
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/Text.Remuse.CardTitle"
+                    tools:text="막내딸" />
 
                 <TextView
                     style="@style/Widget.Remuse.Tag"
@@ -102,14 +90,14 @@
                     android:layout_weight="1" />
 
                 <FrameLayout
-                    android:layout_width="168dp"
-                    android:layout_height="168dp"
+                    android:layout_width="156dp"
+                    android:layout_height="156dp"
                     android:background="@drawable/bg_record_rings">
 
                     <ImageButton
                         android:id="@+id/mainButton"
-                        android:layout_width="96dp"
-                        android:layout_height="96dp"
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
                         android:layout_gravity="center"
                         android:background="@drawable/bg_record_button"
                         android:contentDescription="@string/record_start"
@@ -126,7 +114,7 @@
                     android:fontFeatureSettings="tnum"
                     android:letterSpacing="0.04"
                     android:textAppearance="@style/Text.Remuse.Body"
-                    android:textSize="28sp"
+                    android:textSize="22sp"
                     tools:text="00:00" />
 
                 <TextView

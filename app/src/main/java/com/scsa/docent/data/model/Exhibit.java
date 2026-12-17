@@ -18,11 +18,9 @@ public class Exhibit {
     private boolean mine;             // 내가 올림
     private String openDate;          // 타임캡슐 공개일 "yyyy-MM-dd" (없으면 null)
     private String recipientId;       // 받는 사람
-    private String recipientNickname;
     private boolean locked;           // 나에게 잠겨 있음
     private long daysLeft;            // 공개까지 남은 일수
     private long memoryCount;
-    private String uploaderNickname;
     private List<SubjectRef> subjects = new ArrayList<>();
     private String createdAt;
 
@@ -39,17 +37,11 @@ public class Exhibit {
     public boolean isMine() { return mine; }
     public String getOpenDate() { return openDate; }
     public String getRecipientId() { return recipientId; }
-    public String getRecipientNickname() { return recipientNickname; }
     public boolean isLocked() { return locked; }
     public long getDaysLeft() { return daysLeft; }
     public long getMemoryCount() { return memoryCount; }
-    public String getUploaderNickname() { return uploaderNickname; }
     public List<SubjectRef> getSubjects() { return subjects; }
     public String getCreatedAt() { return createdAt; }
-
-    public boolean isTimeCapsule() {
-        return openDate != null;
-    }
 
     /** 전시품의 주인공 한 명 (구성원 USER 또는 앱을 쓰지 않는 SUBJECT) */
     public static class SubjectRef {

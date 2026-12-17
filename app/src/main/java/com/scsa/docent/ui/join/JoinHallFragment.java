@@ -61,7 +61,6 @@ public class JoinHallFragment extends Fragment {
             String name = Formats.displayName(user);
             binding.initialText.setText(Formats.initial(name));
             if (binding.nicknameInput.length() == 0) binding.nicknameInput.setText(user.getNickname());
-            binding.nameText.setText(getString(R.string.join_my_name, name));
         });
         me.loadIfNeeded();
 

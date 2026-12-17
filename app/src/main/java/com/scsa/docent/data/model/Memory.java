@@ -14,7 +14,6 @@ public class Memory {
     private String hallId;
     private String authorId;
     private String authorNickname;
-    private String authorPhotoUrl;
     private boolean visitor;      // 방문자가 남김 → 목록에 "방문자" 표시
     private String title;         // 선택
     private long durationMs;
@@ -31,7 +30,6 @@ public class Memory {
     public String getHallId() { return hallId; }
     public String getAuthorId() { return authorId; }
     public String getAuthorNickname() { return authorNickname; }
-    public String getAuthorPhotoUrl() { return authorPhotoUrl; }
     public boolean isVisitor() { return visitor; }
     public String getTitle() { return title; }
     public long getDurationMs() { return durationMs; }

@@ -102,24 +102,14 @@
                 android:text="@string/name_label"
                 android:textSize="@dimen/text_subtitle" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layout_name"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
-                app:counterEnabled="true"
-                app:counterMaxLength="30"
-                app:helperText="@string/name_help">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:autofillHints="name"
-                    android:imeOptions="actionDone"
-                    android:inputType="textPersonName"
-                    android:maxLength="30" />
-            </com.google.android.material.textfield.TextInputLayout>
+                android:autofillHints="name"
+                android:imeOptions="actionDone"
+                android:inputType="textPersonName"
+                android:maxLength="30" />
 
             <!-- 전시관별 미리보기 -->
             <TextView

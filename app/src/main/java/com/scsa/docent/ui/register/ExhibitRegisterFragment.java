@@ -17,7 +17,9 @@ import androidx.navigation.NavController;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.scsa.docent.R;
+import com.scsa.docent.databinding.SheetPhotoSourceBinding;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.databinding.FragmentExhibitRegisterBinding;
 import com.scsa.docent.ui.common.CoachMarks;
@@ -43,6 +45,7 @@ public class ExhibitRegisterFragment extends Fragment {
                     taken -> viewModel().onCameraResult(taken));
 
     private FragmentExhibitRegisterBinding binding;
+    private BottomSheetDialog photoSheet;
     private ExhibitRegisterViewModel viewModel;
     private String hallId;
     /** 새로 등록하는 중이면 null */
@@ -69,11 +72,16 @@ public class ExhibitRegisterFragment extends Fragment {
         ExhibitRegisterViewModel vm = viewModel();
 
         binding.closeButton.setOnClickListener(v -> nav.popBackStack());
-        binding.galleryButton.setOnClickListener(v -> gallery.launch(
-                new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                        .build()));
-        binding.cameraButton.setOnClickListener(v -> openCamera());
+        if (exhibitId == null) {
+            binding.photoBox.setOnClickListener(v -> showPhotoSheet());
+            binding.photoBox.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+            binding.photoImage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            binding.addPhoto.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            binding.changePhoto.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+        updatePhotoActions();
+        binding.privateRow.setOnClickListener(v -> binding.privateSwitch.performClick());
+        binding.capsuleRow.setOnClickListener(v -> binding.capsuleSwitch.performClick());
         binding.privateSwitch.setOnCheckedChangeListener((v, on) -> vm.isPrivate.setValue(on));
         binding.capsuleSwitch.setOnCheckedChangeListener((v, on) -> vm.isCapsule.setValue(on));
         binding.openDateButton.setOnClickListener(v -> Dates.pick(requireContext(),
@@ -101,6 +109,38 @@ public class ExhibitRegisterFragment extends Fragment {
                         R.string.guide_register_next_title, R.string.guide_register_next_body));
     }
 
+    private void showPhotoSheet() {
+        if (photoSheet != null) return;
+        BottomSheetDialog sheet = new BottomSheetDialog(requireContext());
+        SheetPhotoSourceBinding options = SheetPhotoSourceBinding.inflate(getLayoutInflater());
+        sheet.setContentView(options.getRoot());
+        options.galleryButton.setOnClickListener(v -> {
+            sheet.dismiss();
+            gallery.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+        options.cameraButton.setOnClickListener(v -> {
+            sheet.dismiss();
+            openCamera();
+        });
+        photoSheet = sheet;
+        sheet.setOnDismissListener(dialog -> photoSheet = null);
+        sheet.show();
+    }
+
+    private void updatePhotoActions() {
+        boolean hasPhoto = viewModel.photoPath.getValue() != null;
+        boolean available = exhibitId == null
+                && !Boolean.TRUE.equals(viewModel.getPhotoLoading().getValue())
+                && !Boolean.TRUE.equals(viewModel.getSaving().getValue());
+        binding.photoBox.setEnabled(available);
+        binding.addPhoto.setVisibility(available && !hasPhoto ? View.VISIBLE : View.GONE);
+        binding.changePhoto.setVisibility(available && hasPhoto ? View.VISIBLE : View.GONE);
+        binding.photoBox.setContentDescription(available ? getString(hasPhoto
+                ? R.string.register_change_photo : R.string.register_add_photo) : null);
+    }
+
     private void save() {
         String title = UiUtil.text(binding.titleInput);
         String description = UiUtil.text(binding.descriptionInput);
@@ -120,16 +160,11 @@ public class ExhibitRegisterFragment extends Fragment {
         vm.photoPath.observe(getViewLifecycleOwner(), path -> {
             binding.photoImage.setVisibility(path == null ? View.GONE : View.VISIBLE);
             if (path != null) Photos.show(binding.photoImage, path, R.drawable.ic_picture);
-            // 사진을 고르면 크게 보여주고 바꾸기 버튼은 아래로 내린다
-            float density = getResources().getDisplayMetrics().density;
-            binding.photoBox.getLayoutParams().height = (int) ((path == null ? 104 : 220) * density);
-            binding.photoBox.requestLayout();
-            binding.photoButtons.setTranslationY(path == null ? 0 : 76 * density);
+            updatePhotoActions();
         });
         vm.getPhotoLoading().observe(getViewLifecycleOwner(), loading -> {
             binding.photoProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
-            binding.photoButtons.setVisibility(
-                    loading || exhibitId != null ? View.INVISIBLE : View.VISIBLE);
+            updatePhotoActions();
             updateNextButton();
         });
         vm.isPrivate.observe(getViewLifecycleOwner(), on -> binding.privateSwitch.setChecked(on));
@@ -146,7 +181,10 @@ public class ExhibitRegisterFragment extends Fragment {
             UiUtil.toast(requireContext(), R.string.edit_saved);
             nav.popBackStack();
         });
-        vm.getSaving().observe(getViewLifecycleOwner(), saving -> updateNextButton());
+        vm.getSaving().observe(getViewLifecycleOwner(), saving -> {
+            updatePhotoActions();
+            updateNextButton();
+        });
         vm.getError().observe(getViewLifecycleOwner(), message -> {
             binding.errorText.setText(message);
             binding.errorText.setVisibility(message == null ? View.GONE : View.VISIBLE);
@@ -201,6 +239,7 @@ public class ExhibitRegisterFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
+        if (photoSheet != null) photoSheet.dismiss();
         binding = null;
         super.onDestroyView();
     }

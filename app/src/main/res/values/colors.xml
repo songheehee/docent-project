@@ -19,13 +19,12 @@
     <color name="daechu_shadow">#4F2A1E</color>
     <color name="ssuk">#6B7150</color>
     <color name="ssuk_bg">#E3E4D2</color>
-    <color name="ssuk_line">#D2D4BC</color>
-    <color name="ssuk_ink">#3F4430</color>
+
     <color name="ssuk_text">#4E5339</color>
     <color name="logo_ink">#3F3027</color>
     <color name="logo_background">#F3EBDD</color>
-    <color name="switch_on">#2E8B45</color>
-    <color name="switch_off">#A39C94</color>
+    <color name="switch_on">#294C35</color>
+    <color name="switch_off">#BCB6AE</color>
     <color name="hwangto">#B0865A</color>
     <color name="avatar_icon">#9A7A57</color>
     <!-- 밤 (재생 모드, 전시품 시트) -->
@@ -40,7 +39,7 @@
     <color name="night_line">#45382E</color>
     <color name="night_text">#E4D6C1</color>
     <color name="night_tag_text">#D9C7AE</color>
-    <color name="night_photo">#3A2E25</color>
+
     <color name="night_pill">#B82A211B</color>
     <color name="gold_shadow">#9E7B52</color>
     <color name="wave_off">#5A4A3E</color>
@@ -56,14 +55,10 @@
     <!-- 로그인·마이 화면에서 쓰는 이름. 값은 위 색을 그대로 따른다 -->
     <color name="border">@color/line</color>
     <color name="ink">@color/muk</color>
-    <color name="ink_soft">@color/muk_light</color>
-    <color name="ink_disabled">#A89C8D</color>
+
     <color name="jujube">@color/daechu</color>
-    <color name="mugwort">@color/ssuk</color>
-    <color name="ocher">@color/hwangto</color>
-    <color name="photo_placeholder">@color/photo</color>
-    <color name="chestnut">@color/night</color>
+
     <color name="error">#9A3B2E</color>
-    <color name="black">#FF000000</color>
+
     <color name="white">#FFFFFFFF</color>
 </resources>

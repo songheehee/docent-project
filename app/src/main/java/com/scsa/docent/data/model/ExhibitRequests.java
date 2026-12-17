@@ -51,7 +51,6 @@ public final class ExhibitRequests {
         private String title;
         private boolean locked;
 
-        public String getMode() { return mode; }
         public String getHallId() { return hallId; }
         public String getExhibitId() { return exhibitId; }
         public String getTitle() { return title; }

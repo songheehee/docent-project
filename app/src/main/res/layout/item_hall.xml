@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textAppearance="@style/Text.Remuse.Caption"
-            tools:text="전시품 12 · 구성원 4" />
+            tools:text="사진 12장 · 멤버 4" />
     </LinearLayout>
 
     <ImageView

@@ -16,7 +16,6 @@ public class Member {
     public String getNickname() { return nickname; }
     public String getName() { return name; }
     public String getPhotoUrl() { return photoUrl; }
-    public String getRole() { return role; }
     public boolean isMe() { return me; }
 
     public boolean isAdmin() {

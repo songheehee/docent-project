@@ -43,7 +43,7 @@
             <FrameLayout
                 android:id="@+id/photoBox"
                 android:layout_width="match_parent"
-                android:layout_height="104dp"
+                android:layout_height="220dp"
                 android:background="@drawable/bg_photo"
                 android:clipToOutline="true">
 
@@ -52,7 +52,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@string/register_photo_desc"
-                    android:scaleType="centerCrop"
+                    android:scaleType="fitCenter"
                     android:visibility="gone" />
 
                 <ProgressBar
@@ -62,25 +62,29 @@
                     android:layout_gravity="center"
                     android:visibility="gone" />
 
-                <LinearLayout
-                    android:id="@+id/photoButtons"
+                <TextView
+                    android:id="@+id/addPhoto"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center">
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:drawablePadding="6dp"
+                    android:text="@string/register_add_photo"
+                    android:textAppearance="@style/Text.Remuse.Body"
+                    android:textSize="17sp"
+                    app:drawableTopCompat="@drawable/ic_plus" />
 
-                    <TextView
-                        android:id="@+id/galleryButton"
-                        style="@style/Widget.Remuse.Chip"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/register_gallery"
-                        app:drawableStartCompat="@drawable/ic_gallery_small" />
-
-                    <TextView
-                        android:id="@+id/cameraButton"
-                        style="@style/Widget.Remuse.Chip"
-                        android:text="@string/register_camera"
-                        app:drawableStartCompat="@drawable/ic_camera_small" />
-                </LinearLayout>
+                <ImageView
+                    android:id="@+id/changePhoto"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/bg_btn_line"
+                    android:padding="7dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_edit"
+                    android:visibility="gone" />
             </FrameLayout>
 
             <TextView
@@ -118,7 +122,10 @@
                 android:minHeight="64dp"
                 android:paddingVertical="10dp" />
 
-            <LinearLayout style="@style/Widget.Remuse.Row">
+            <LinearLayout
+                android:id="@+id/privateRow"
+                android:importantForAccessibility="no"
+                style="@style/Widget.Remuse.Row">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -146,6 +153,8 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/capsuleRow"
+                android:importantForAccessibility="no"
                 style="@style/Widget.Remuse.Row"
                 android:orientation="vertical">
 

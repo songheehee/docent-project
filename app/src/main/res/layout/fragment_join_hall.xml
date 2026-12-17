@@ -172,7 +172,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/Text.Remuse.Caption"
-                        tools:text="기념관 · 구성원 5" />
+                        tools:text="멤버 5" />
                 </LinearLayout>
 
                 <ImageView
@@ -208,33 +208,19 @@
                     android:textSize="18sp"
                     tools:text="송" />
 
-                <LinearLayout
+                <EditText
+                    android:id="@+id/nicknameInput"
+                    style="@style/Widget.Remuse.Input"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <EditText
-                        android:id="@+id/nicknameInput"
-                        style="@style/Widget.Remuse.Input"
-                        android:layout_marginTop="0dp"
-                        android:hint="@string/hall_nickname_hint"
-                        android:imeOptions="actionDone"
-                        android:importantForAutofill="no"
-                        android:inputType="text"
-                        android:maxLength="30"
-                        tools:text="막내딸" />
-
-                    <TextView
-                        android:id="@+id/nameText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textAppearance="@style/Text.Remuse.Sub"
-                        android:textSize="12sp"
-                        tools:text="송희 · 내 호칭" />
-                </LinearLayout>
+                    android:layout_marginTop="0dp"
+                    android:hint="@string/hall_nickname_hint"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLength="30"
+                    tools:text="막내딸" />
             </LinearLayout>
 
             <LinearLayout

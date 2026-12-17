@@ -113,9 +113,9 @@ public class NicknameFragment extends Fragment {
 
     private void save() {
         String name = UiUtil.text(binding.editName);
-        binding.layoutName.setError(null);
+        binding.editName.setError(null);
         if (name.isEmpty()) {
-            binding.layoutName.setError(getString(R.string.error_required));
+            binding.editName.setError(getString(R.string.error_required));
             return;
         }
         UiUtil.hideKeyboard(binding.getRoot());

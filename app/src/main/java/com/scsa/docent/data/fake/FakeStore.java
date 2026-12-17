@@ -165,7 +165,7 @@ public class FakeStore {
     void transferAdmin(String hallId, String userId) {
         HallRow row = requireAdmin(hallId);
         if (ME.equals(userId) || !row.roles.containsKey(userId)) {
-            throw new IllegalArgumentException("관리자를 넘길 구성원을 다시 골라 주세요.");
+            throw new IllegalArgumentException("큐레이터 권한을 넘길 멤버를 다시 골라 주세요.");
         }
         row.roles.put(ME, Hall.ROLE_MEMBER);
         row.roles.put(userId, Hall.ROLE_ADMIN);
@@ -175,7 +175,7 @@ public class FakeStore {
     void deleteHall(String hallId) {
         HallRow row = requireAdmin(hallId);
         if (row.roles.size() > 1) {
-            throw new IllegalStateException("다른 구성원이 모두 나간 뒤에 삭제할 수 있어요.");
+            throw new IllegalStateException("다른 멤버가 모두 나간 뒤에 삭제할 수 있어요.");
         }
         memories.values().removeIf(m -> exhibits.get(m.exhibitId).hallId.equals(hallId));
         exhibits.values().removeIf(e -> e.hallId.equals(hallId));
@@ -370,14 +370,14 @@ public class FakeStore {
     private HallRow requireMember(String hallId) {
         HallRow row = halls.get(hallId);
         if (row == null) throw new IllegalStateException("전시관을 찾을 수 없어요.");
-        if (!row.roles.containsKey(ME)) throw new IllegalStateException("전시관 구성원만 볼 수 있어요.");
+        if (!row.roles.containsKey(ME)) throw new IllegalStateException("전시관 멤버만 볼 수 있어요.");
         return row;
     }
 
     private HallRow requireAdmin(String hallId) {
         HallRow row = requireMember(hallId);
         if (!Hall.ROLE_ADMIN.equals(row.roles.get(ME))) {
-            throw new IllegalStateException("관리자만 할 수 있어요.");
+            throw new IllegalStateException("큐레이터만 할 수 있어요.");
         }
         return row;
     }
@@ -386,12 +386,12 @@ public class FakeStore {
         for (Map.Entry<String, String> other : row.roles.entrySet()) {
             if (!other.getKey().equals(userId) && Hall.ROLE_ADMIN.equals(other.getValue())) return;
         }
-        throw new IllegalStateException("다른 관리자를 먼저 정해 주세요.");
+        throw new IllegalStateException("다른 큐레이터를 먼저 정해 주세요.");
     }
 
     private ExhibitRow requireExhibit(String exhibitId) {
         ExhibitRow e = exhibits.get(exhibitId);
-        if (e == null) throw new IllegalStateException("전시품을 찾을 수 없어요.");
+        if (e == null) throw new IllegalStateException("사진을 찾을 수 없어요.");
         return e;
     }
 
@@ -410,7 +410,7 @@ public class FakeStore {
 
     private void requireOwnerOrAdmin(String ownerId, String hallId) {
         if (!ME.equals(ownerId) && !Hall.ROLE_ADMIN.equals(halls.get(hallId).roles.get(ME))) {
-            throw new IllegalStateException("남긴 사람이나 관리자만 삭제할 수 있어요.");
+            throw new IllegalStateException("남긴 사람이나 큐레이터만 삭제할 수 있어요.");
         }
     }
 
@@ -457,10 +457,9 @@ public class FakeStore {
                 "description", locked ? null : f.description,
                 "photoUrl", locked ? null : e.photoUrl, "privateExhibit", f.privateExhibit,
                 "mine", e.uploaderId.equals(ME), "openDate", f.openDate,
-                "recipientId", f.recipientId, "recipientNickname", nickname(e.hallId, f.recipientId),
-                "locked", locked, "daysLeft", locked ? daysLeft(e) : 0, "memoryCount", memoryCount,
-                "uploaderNickname", nickname(e.hallId, e.uploaderId), "subjects", subjects,
-                "createdAt", e.createdAt);
+                "recipientId", f.recipientId, "locked", locked,
+                "daysLeft", locked ? daysLeft(e) : 0, "memoryCount", memoryCount,
+                "subjects", subjects, "createdAt", e.createdAt);
     }
 
     private static Map<String, String> subject(String type, String id, String name,

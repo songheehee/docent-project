@@ -117,19 +117,6 @@
                 android:layout_marginTop="12dp"
                 app:chipSpacing="8dp" />
 
-            <TextView
-                android:id="@+id/peekText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:textAppearance="@style/Text.Remuse.Body"
-                android:textColor="@color/night_sub"
-                android:textSize="12sp"
-                app:drawableTopCompat="@drawable/ic_up_small"
-                app:drawableTint="@color/night_sub"
-                tools:text="위로 밀어 추억 4개 보기" />
         </LinearLayout>
 
         <androidx.core.widget.NestedScrollView
@@ -147,52 +134,51 @@
                 android:paddingHorizontal="20dp"
                 android:paddingTop="4dp">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/night_line" />
-
                 <TextView
                     android:id="@+id/descriptionText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="6dp"
                     android:lineSpacingMultiplier="1.35"
                     android:textAppearance="@style/Text.Remuse.Body"
                     android:textColor="@color/night_text"
                     android:textSize="13.5sp" />
 
-                <LinearLayout
+                <View
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="1dp"
                     android:layout_marginTop="14dp"
-                    android:layout_marginBottom="2dp"
-                    android:gravity="center_vertical">
+                    android:background="@color/night_line" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/exhibit_stories"
-                        android:textAppearance="@style/Text.Remuse.CardTitle"
-                        android:textColor="@color/night_ink" />
-
-                    <TextView
-                        android:id="@+id/storiesHint"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/exhibit_stories_hint"
-                        android:textAppearance="@style/Text.Remuse.Caption"
-                        android:textColor="@color/night_sub" />
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/memoryList"
+                <FrameLayout
+                    android:id="@+id/storyHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:listitem="@layout/item_memory" />
+                    android:layout_marginTop="4dp">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/memoryList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_memory" />
+
+                    <TextView
+                        android:id="@+id/peekText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="4dp"
+                        android:gravity="center"
+                        android:textAppearance="@style/Text.Remuse.Body"
+                        android:textColor="@color/night_sub"
+                        android:textSize="12sp"
+                        app:drawableTopCompat="@drawable/ic_up_small"
+                        app:drawableTint="@color/night_sub"
+                        tools:text="위로 밀어 추억 4개 보기" />
+                </FrameLayout>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

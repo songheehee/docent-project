@@ -124,6 +124,7 @@ public class ExhibitFragment extends Fragment {
             }
         });
         binding.header.setOnClickListener(v -> toggleSheet());
+        binding.peekText.setOnClickListener(v -> toggleSheet());
         binding.handle.setOnClickListener(v -> toggleSheet());
         requireActivity().getOnBackPressedDispatcher()
                 .addCallback(getViewLifecycleOwner(), collapseOnBack);
@@ -141,6 +142,11 @@ public class ExhibitFragment extends Fragment {
         };
         binding.getRoot().addOnLayoutChangeListener(relayout);
         binding.header.addOnLayoutChangeListener(relayout);
+        binding.storyHeader.addOnLayoutChangeListener((v, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (top != oldTop) v.post(this::sizeSheet);
+        });
+        binding.peekText.addOnLayoutChangeListener(relayout);
         binding.footer.addOnLayoutChangeListener(relayout);
     }
 
@@ -149,19 +155,21 @@ public class ExhibitFragment extends Fragment {
                 ? BottomSheetBehavior.STATE_COLLAPSED : BottomSheetBehavior.STATE_EXPANDED);
     }
 
-    /** 접으면 제목과 주인공까지만, 펼치면 위쪽 버튼 바로 아래까지 올라온다. */
+    /** 설명 아래의 안내까지 보여주되 긴 설명은 펼쳐서 스크롤할 수 있게 한다. */
     private void sizeSheet() {
         if (binding == null) return;
         int height = binding.getRoot().getHeight();
         int expanded = height - bars.top - dp(60);
-        int peek = Math.min(expanded, binding.header.getHeight() + binding.footer.getHeight());
+        int fixedHeight = binding.header.getHeight() + binding.footer.getHeight();
+        int preview = Math.min(binding.storyHeader.getTop() + binding.peekText.getHeight(), height / 4);
+        int peek = Math.min(expanded, fixedHeight + preview);
         setHeight(binding.sheet, expanded);
         // 시트의 둥근 모서리 뒤까지 사진이 이어지게 조금 겹친다
         setHeight(binding.photoImage, height - peek + dp(30));
         sheet.setPeekHeight(peek);
         binding.scrollContent.setPadding(binding.scrollContent.getPaddingLeft(),
                 binding.scrollContent.getPaddingTop(), binding.scrollContent.getPaddingRight(),
-                binding.footer.getHeight() + binding.peekText.getHeight());
+                binding.footer.getHeight());
         binding.sheet.post(() -> {
             if (binding == null) return;
             followSheet(sheet.getState() == BottomSheetBehavior.STATE_EXPANDED ? 1 : 0);
@@ -175,9 +183,11 @@ public class ExhibitFragment extends Fragment {
         binding.dim.setAlpha(open * 0.45f);
         binding.pills.setY(binding.sheet.getTop() - dp(44));
         binding.pills.setAlpha(1 - open);
-        // 안내 문구는 사라지고 그 자리까지 본문이 올라온다
+        // 같은 자리에서 펼치기 안내와 추억 목록을 전환한다.
         binding.peekText.setAlpha(1 - open);
-        binding.scroll.setTranslationY(-open * binding.peekText.getHeight());
+        binding.memoryList.setAlpha(open);
+        binding.peekText.setVisibility(open == 1 ? View.INVISIBLE : View.VISIBLE);
+        binding.memoryList.setVisibility(open == 0 ? View.INVISIBLE : View.VISIBLE);
     }
 
     private static void setHeight(View view, int height) {
@@ -229,8 +239,6 @@ public class ExhibitFragment extends Fragment {
         binding.countPill.setText(getString(R.string.exhibit_memory_count, count));
         binding.peekText.setText(count == 0 ? getString(R.string.exhibit_peek_empty)
                 : getString(R.string.exhibit_peek, count));
-        binding.storiesHint.setText(count == 0
-                ? R.string.exhibit_stories_empty : R.string.exhibit_stories_hint);
         adapter.submit(memories);
     }
 

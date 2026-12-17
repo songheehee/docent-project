@@ -20,8 +20,6 @@ public final class ImageUtil {
 
     /** 프로필 사진 업로드 크기 (긴 쪽) */
     public static final int PROFILE_MAX_SIDE = 1024;
-    /** 전시품·대표 사진 업로드 크기 (긴 쪽) */
-    public static final int PHOTO_MAX_SIDE = 2048;
 
     /** 사진 변환처럼 오래 걸리는 일을 메인 스레드 밖에서 처리 */
     public static final ExecutorService IO = Executors.newSingleThreadExecutor();

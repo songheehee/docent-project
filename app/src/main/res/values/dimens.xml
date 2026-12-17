@@ -16,18 +16,16 @@
     <dimen name="space_m">16dp</dimen>
     <dimen name="space_l">24dp</dimen>
     <dimen name="space_xl">32dp</dimen>
-    <dimen name="space_xxl">48dp</dimen>
-    <dimen name="button_height">52dp</dimen>
-    <dimen name="corner_button">26dp</dimen>
+
     <dimen name="corner_card">16dp</dimen>
     <dimen name="corner_input">12dp</dimen>
     <dimen name="stroke">1dp</dimen>
-    <dimen name="avatar_l">96dp</dimen>
-    <dimen name="avatar_m">48dp</dimen>
+    <dimen name="avatar_l">80dp</dimen>
+
     <dimen name="avatar_s">36dp</dimen>
-    <dimen name="text_logo">40sp</dimen>
+
     <dimen name="text_display">26sp</dimen>
-    <dimen name="text_title">20sp</dimen>
+
     <dimen name="text_subtitle">17sp</dimen>
     <dimen name="text_body">15sp</dimen>
     <dimen name="text_caption">13sp</dimen>

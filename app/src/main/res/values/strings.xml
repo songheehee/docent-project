@@ -7,9 +7,9 @@
     <string name="tab_gallery">갤러리</string>
     <string name="tab_my">마이</string>
 
-    <string name="home_greeting">안녕하세요, %1$s님.</string>
+    <string name="home_greeting">안녕하세요, %1$s님</string>
     <string name="home_question">오늘은 어떤 추억을 만나볼까요?</string>
-    <string name="home_hall_counts">전시품 %1$d · 구성원 %2$d</string>
+    <string name="home_hall_counts">사진 %1$d장 · 멤버 %2$d</string>
     <string name="home_empty">아직 전시관이 없어요.\n첫 전시관을 열어 보세요.</string>
     <string name="home_new_hall">새 전시관 열기</string>
     <string name="home_join">초대 코드로 참여</string>
@@ -22,27 +22,25 @@
     <string name="guide_home_welcome_title">리뮤즈에 오신 걸 환영해요</string>
     <string name="guide_home_welcome_body">사진에 얽힌 추억을 목소리로 남기고, 소중한 사람들과 함께 듣는 전시관이에요. 하나씩 알려 드릴게요.</string>
     <string name="guide_home_create_title">전시관 만들기</string>
-    <string name="guide_home_create_body">여기를 눌러 우리만의 전시관을 열어요. 만든 사람이 관리자가 돼요.</string>
+    <string name="guide_home_create_body">여기를 눌러 우리만의 전시관을 열어요. 만든 사람이 큐레이터가 돼요.</string>
     <string name="guide_home_join_title">초대받았다면</string>
     <string name="guide_home_join_body">6자리 초대 코드를 받았으면 여기에 입력해요.</string>
     <string name="guide_home_nfc_title">태그로 바로 열기</string>
-    <string name="guide_home_nfc_body">이 버튼을 누르고 폰 뒷면을 NFC 태그에 대면 연결된 전시품이 열려요.</string>
+    <string name="guide_home_nfc_body">이 버튼을 누르고 폰 뒷면을 NFC 태그에 대면 연결된 사진이 열려요.</string>
     <string name="guide_home_gallery_title">모아 보기</string>
-    <string name="guide_home_gallery_body">갤러리에서는 내가 참여한 전시관의 전시품을 한 번에 볼 수 있어요.</string>
+    <string name="guide_home_gallery_body">갤러리에서는 내가 참여한 전시관의 사진을 한 번에 볼 수 있어요.</string>
     <string name="guide_home_my_title">내 정보</string>
     <string name="guide_home_my_body">프로필과 호칭을 바꾸고, 내가 녹음한 추억을 모아 볼 수 있어요. 이 안내도 마이의 사용 가이드에서 다시 볼 수 있어요.</string>
-    <string name="guide_hall_add_title">전시품 추가하기</string>
-    <string name="guide_hall_add_body">+ 버튼을 눌러 사진을 올리면 전시품이 돼요.</string>
-    <string name="guide_hall_exhibit_title">전시품 열기</string>
-    <string name="guide_hall_exhibit_body">누르면 전시품이 열려요. 길게 누르면 NFC 태그를 연결할 수 있어요.</string>
-    <string name="guide_hall_voices_title">목소리로 찾기</string>
-    <string name="guide_hall_voices_body">누가 어떤 추억을 남겼는지 사람별로 모아서 들을 수 있어요.</string>
+    <string name="guide_hall_add_title">사진 추가하기</string>
+    <string name="guide_hall_add_body">+ 버튼을 눌러 전시관에 사진을 올려요.</string>
+    <string name="guide_hall_exhibit_title">사진 열기</string>
+    <string name="guide_hall_exhibit_body">사진을 누르면 크게 볼 수 있어요. 길게 누르면 NFC 태그를 연결할 수 있어요.</string>
     <string name="guide_hall_settings_title">함께할 사람 초대하기</string>
-    <string name="guide_hall_settings_body">전시관 설정에서 구성원을 볼 수 있어요. 관리자에게는 초대 코드도 보여요.</string>
+    <string name="guide_hall_settings_body">전시관 설정에서 멤버을 볼 수 있어요. 큐레이터에게는 초대 코드도 보여요.</string>
     <string name="guide_register_photo_title">사진 고르기</string>
     <string name="guide_register_photo_body">갤러리에서 고르거나 카메라로 바로 찍어요.</string>
     <string name="guide_register_private_title">나만 보기</string>
-    <string name="guide_register_private_body">켜 두면 이 전시품은 나만 볼 수 있어요.</string>
+    <string name="guide_register_private_body">켜 두면 이 사진은 나만 볼 수 있어요.</string>
     <string name="guide_register_capsule_title">타임캡슐</string>
     <string name="guide_register_capsule_body">켜고 날짜를 고르면 그날까지 잠겨 있다가, 열리는 날 알림이 와요.</string>
     <string name="guide_register_next_title">태그 연결하기</string>
@@ -52,7 +50,7 @@
     <string name="guide_exhibit_list_title">추억 듣기</string>
     <string name="guide_exhibit_list_body">위로 밀어 올리면 추억 목록이 나와요. 듣고 싶은 추억을 누르면 바로 재생돼요.</string>
     <string name="guide_exhibit_more_title">더 보기</string>
-    <string name="guide_exhibit_more_body">전시품 수정과 삭제, NFC 태그 연결은 여기에 있어요.</string>
+    <string name="guide_exhibit_more_body">여기서 사진을 수정하거나 삭제하고 NFC 태그를 연결할 수 있어요.</string>
 
     <string name="back">뒤로</string>
 
@@ -67,42 +65,41 @@
     <string name="color_muk">먹색</string>
     <string name="create_name">전시관 이름</string>
     <string name="create_name_hint">예) 우리 가족의 이야기</string>
-    <string name="create_nickname">이 전시관에서 나를 부르는 이름</string>
-    <string name="create_notice">전시관을 연 사람은 관리자가 되고, 초대 코드가 바로 만들어져요.</string>
+    <string name="create_nickname">나의 호칭</string>
+    <string name="create_notice">전시관을 연 사람은 큐레이터가 되고, 초대 코드가 바로 만들어져요.</string>
     <string name="create_save">전시관 열기</string>
     <string name="create_saving">전시관을 여는 중…</string>
     <string name="create_need_name">전시관 이름을 적어 주세요.</string>
-    <string name="join_body">전시관 관리자에게 받은 6자리 코드를 입력해 주세요.</string>
+    <string name="join_body">전시관 큐레이터에게 받은 6자리 코드를 입력해 주세요.</string>
     <string name="join_code">초대 코드 6자리</string>
-    <string name="join_profile">이 전시관에서 나를 부르는 이름</string>
-    <string name="join_my_name">%1$s · 비워 두면 기본 호칭으로 보여요</string>
-    <string name="join_notice">호칭은 전시관마다 다르게 정할 수 있어요. 나중에 마이의 내 호칭에서 바꿀 수 있어요.</string>
+    <string name="join_profile">나의 호칭</string>
+    <string name="join_notice">호칭은 전시관마다 다르게 정할 수 있어요.</string>
     <string name="join_save">참여하기</string>
     <string name="join_saving">참여하는 중…</string>
     <string name="join_open">이미 참여했어요 · 전시관 보기</string>
     <string name="title_hall">전시관</string>
     <string name="title_hall_settings">전시관 설정</string>
     <string name="settings_code">초대 코드</string>
-    <string name="settings_code_hint">이 코드를 받은 사람은 구성원으로 참여해요.</string>
+    <string name="settings_code_hint">이 코드를 받은 사람은 멤버로 참여해요.</string>
     <string name="settings_copy">초대 코드 복사</string>
     <string name="settings_copied">초대 코드를 복사했어요.</string>
     <string name="settings_redo">다시 만들기</string>
     <string name="settings_redo_title">초대 코드를 다시 만들까요?</string>
-    <string name="settings_redo_body">지금 코드로는 더 이상 참여할 수 없어요. 이미 참여한 구성원은 그대로예요.</string>
-    <string name="settings_members">구성원 %1$d</string>
+    <string name="settings_redo_body">지금 코드로는 더 이상 참여할 수 없어요. 이미 참여한 멤버는 그대로예요.</string>
+    <string name="settings_members">멤버 %1$d</string>
     <string name="settings_members_hint">호칭은 각자 정해요</string>
-    <string name="settings_admin">관리자</string>
+    <string name="settings_admin">큐레이터</string>
     <string name="settings_member_more">%1$s 관리</string>
-    <string name="settings_transfer">관리자 넘기기</string>
-    <string name="settings_transfer_title">관리자를 넘길까요?</string>
-    <string name="settings_transfer_body">이제 \'%1$s\' 님이 초대 코드와 구성원을 관리해요. 나는 일반 구성원이 되고, 다시 관리자가 되려면 새 관리자가 넘겨 줘야 해요.</string>
+    <string name="settings_transfer">큐레이터 권한 넘기기</string>
+    <string name="settings_transfer_title">큐레이터 권한을 넘길까요?</string>
+    <string name="settings_transfer_body">이제 \'%1$s\' 님이 초대 코드와 멤버를 관리해요. 나는 멤버가 되고, 다시 큐레이터가 되려면 새 큐레이터가 권한을 넘겨 줘야 해요.</string>
     <string name="settings_transfer_confirm">넘기기</string>
     <string name="settings_remove">내보내기</string>
-    <string name="settings_remove_title">구성원을 내보낼까요?</string>
-    <string name="settings_remove_body">\'%1$s\' 님은 더 이상 이 전시관의 추억을 들을 수 없어요. 남긴 전시품과 추억은 그대로 있어요.</string>
-    <string name="settings_visitors">방문자 추억 관리</string>
+    <string name="settings_remove_title">멤버를 내보낼까요?</string>
+    <string name="settings_remove_body">\'%1$s\' 님은 더 이상 이 전시관의 추억을 들을 수 없어요. 남긴 사진과 추억은 그대로 있어요.</string>
+    <string name="settings_visitors">게스트 추억 관리</string>
     <string name="settings_visitor_count">· %1$d개</string>
-    <string name="settings_visitors_empty">아직 방문자가 남긴 추억이 없어요.</string>
+    <string name="settings_visitors_empty">아직 게스트가 남긴 추억이 없어요.</string>
     <string name="settings_visitor_info">%1$s · %2$s · %3$s</string>
     <string name="settings_visitor_delete">%1$s 추억 삭제</string>
     <string name="settings_visitor_delete_title">추억을 삭제할까요?</string>
@@ -110,47 +107,43 @@
     <string name="settings_info">전시관 이름 바꾸기</string>
     <string name="settings_leave">전시관 나가기</string>
     <string name="settings_leave_title">전시관에서 나갈까요?</string>
-    <string name="settings_leave_body">더 이상 이 전시관의 추억을 들을 수 없어요. 초대 코드로 다시 참여할 수 있어요.\n\n내 추억(녹음)을 삭제하면 되돌릴 수 없어요. 내가 올린 전시품은 어느 쪽을 골라도 그대로 남아요.</string>
+    <string name="settings_leave_body">더 이상 이 전시관의 추억을 들을 수 없어요. 초대 코드로 다시 참여할 수 있어요.\n\n내 추억(녹음)을 삭제하면 되돌릴 수 없어요. 내가 올린 사진은 어느 쪽을 골라도 그대로 남아요.</string>
     <string name="settings_leave_keep">추억은 두고 나가기</string>
     <string name="settings_leave_delete">내 추억도 삭제하고 나가기</string>
     <string name="settings_left">전시관에서 나왔어요.</string>
     <string name="settings_delete">전시관 삭제</string>
     <string name="settings_delete_title">전시관을 삭제할까요?</string>
-    <string name="settings_delete_body">\'%1$s\'의 전시품과 추억이 모두 지워지고 되돌릴 수 없어요.</string>
+    <string name="settings_delete_body">\'%1$s\'의 사진과 추억이 모두 지워지고 되돌릴 수 없어요.</string>
     <string name="settings_deleted">전시관을 삭제했어요.</string>
-    <string name="title_exhibit_register">전시품 등록</string>
-    <string name="title_exhibit_edit">전시품 수정</string>
+    <string name="title_exhibit_register">사진 등록</string>
+    <string name="title_exhibit_edit">사진 수정</string>
     <string name="title_nfc_write">태그 연결하기</string>
     <string name="title_nfc_read">NFC 읽기</string>
-    <string name="title_exhibit">전시품</string>
+    <string name="title_exhibit">사진</string>
     <string name="title_capsule">타임캡슐</string>
     <string name="title_record">추억 남기기</string>
-    <string name="title_visitor">추억 남기기 (방문자)</string>
+    <string name="title_visitor">추억 남기기 (게스트)</string>
 
-    <string name="hall_tag">구성원 %1$d</string>
-    <string name="hall_tab_exhibits">전시품 %1$d</string>
-    <string name="hall_tab_voices">목소리 %1$d</string>
-    <string name="hall_add_exhibit">전시품 추가</string>
-    <string name="hall_private">나만보기</string>
+    <string name="hall_tag">멤버 %1$d</string>
+
+    <string name="hall_add_exhibit">사진 추가</string>
+    <string name="hall_private">나만 보기</string>
     <string name="hall_days_left">D-%1$,d</string>
     <string name="hall_exhibit_info">추억 %1$d · %2$s</string>
     <string name="hall_capsule_info">타임캡슐 · %1$s년 공개</string>
-    <string name="hall_exhibits_empty">아직 전시품이 없어요.\n+ 버튼을 눌러 첫 전시품을 올려 보세요.</string>
-    <string name="hall_voices_empty">아직 들을 수 있는 추억이 없어요.</string>
+    <string name="hall_exhibits_empty">아직 사진이 없어요.\n+ 버튼을 눌러 첫 사진을 올려 보세요.</string>
+
     <string name="me_badge">나</string>
-    <string name="voice_counts">추억 %1$d · 전시품 %2$d</string>
-    <string name="voice_visitor_title">방문자가 남긴 추억</string>
-    <string name="voice_visitor_hint">구성원만 들을 수 있어요</string>
-    <string name="voice_visitor_count">방문자 추억 %1$d개</string>
-    <string name="voice_visitor_more">%1$s 외 %2$d명</string>
-    <string name="voice_footer">호칭은 각자 이 전시관에서 정한 이름으로 보여요</string>
+
     <string name="memory_untitled">제목 없는 추억</string>
 
     <string name="close">닫기</string>
     <string name="cancel">취소</string>
-    <string name="confirm">확인</string>
-    <string name="register_gallery">갤러리</string>
-    <string name="register_camera">카메라</string>
+
+    <string name="register_gallery">갤러리에서 선택</string>
+    <string name="register_camera">카메라로 촬영</string>
+    <string name="register_add_photo">사진을 추가해 주세요</string>
+    <string name="register_change_photo">사진 변경</string>
     <string name="register_photo_desc">고른 사진</string>
     <string name="register_title">제목</string>
     <string name="register_title_hint">우리의 여름날</string>
@@ -162,7 +155,7 @@
     <string name="register_next">태그 연결하기</string>
     <string name="register_saving">등록하는 중…</string>
     <string name="edit_saving">저장하는 중…</string>
-    <string name="edit_saved">전시품을 수정했어요.</string>
+    <string name="edit_saved">사진을 수정했어요.</string>
     <string name="edit_locked_description_hint">잠긴 동안에는 설명을 볼 수 없어요. 비워 두면 원래 설명이 그대로 남아요.</string>
     <string name="register_need_photo">사진을 먼저 골라 주세요.</string>
     <string name="register_need_title">제목을 적어 주세요.</string>
@@ -184,7 +177,7 @@
     <string name="nfc_write_done_body">이제 액자에 폰을 대면\n\'%1$s\'의 추억이 열려요.</string>
     <string name="nfc_write_done">완료</string>
     <string name="nfc_write_overwrite_title">이미 연결된 태그예요</string>
-    <string name="nfc_write_overwrite_body">다른 전시품이 연결되어 있어요. \'%1$s\'(으)로 바꾸면 원래 전시품은 이 태그로 열 수 없어요.</string>
+    <string name="nfc_write_overwrite_body">다른 사진이 연결되어 있어요. \'%1$s\'(으)로 바꾸면 원래 사진은 이 태그로 열 수 없어요.</string>
     <string name="nfc_write_overwrite">바꾸기</string>
     <string name="nfc_write_again">같은 태그에 폰을 한 번 더 대주세요.</string>
     <string name="nfc_error_read_only">잠긴 태그라 기록할 수 없어요. 다른 태그를 써 주세요.</string>
@@ -195,7 +188,7 @@
     <string name="nfc_read_body">휴대폰 뒷면을 NFC 태그에\n가까이 대주세요.</string>
     <string name="nfc_read_bar" translatable="false">REMUSE NFC</string>
     <string name="nfc_read_tip_title" translatable="false">TIP</string>
-    <string name="nfc_read_tip">구성원은 추억 목록이, 처음 온 분은\n추억 남기기 화면이 열려요.</string>
+    <string name="nfc_read_tip">멤버에게는 추억 목록이, 게스트에게는\n추억 남기기 화면이 열려요.</string>
     <string name="nfc_read_unknown">리뮤즈에 연결된 태그가 아니에요.</string>
     <string name="nfc_off">폰의 NFC가 꺼져 있어요.</string>
     <string name="nfc_turn_on">NFC 켜기</string>
@@ -208,15 +201,13 @@
     <string name="exhibit_expand">추억 목록 펼치기</string>
     <string name="exhibit_collapse">추억 목록 접기</string>
     <string name="exhibit_years">함께한 %1$d년</string>
-    <string name="exhibit_stories">이 사진의 이야기</string>
-    <string name="exhibit_stories_hint">골라서 들어요</string>
-    <string name="exhibit_stories_empty">첫 번째 이야기를 남겨 보세요.</string>
+
     <string name="exhibit_leave_memory">나의 이야기 남기기</string>
-    <string name="exhibit_delete">전시품 삭제</string>
-    <string name="exhibit_delete_title">전시품을 삭제할까요?</string>
+    <string name="exhibit_delete">사진 삭제</string>
+    <string name="exhibit_delete_title">사진을 삭제할까요?</string>
     <string name="exhibit_delete_body">\'%1$s\'에 남겨진 추억도 모두 함께 사라지고, 되돌릴 수 없어요.</string>
     <string name="delete">삭제</string>
-    <string name="visitor">방문자</string>
+    <string name="visitor">게스트</string>
     <string name="memory_info">%1$s · %2$s</string>
     <string name="memory_play">%1$s 추억 재생</string>
 
@@ -233,7 +224,7 @@
     <string name="mini_pause">일시정지</string>
     <string name="mini_next">다음 추억</string>
     <string name="mini_close">그만 듣기</string>
-    <string name="record_author_hint">이 이름으로 남겨요</string>
+
     <string name="record_self">본인 녹음</string>
     <string name="record_start">녹음 시작</string>
     <string name="record_pause">일시정지</string>
@@ -270,7 +261,7 @@
     <string name="visitor_hint_unsent">보내지 못했어요 · 다시 누르기</string>
     <string name="visitor_done_title">추억이 전달되었어요</string>
     <string name="visitor_done_body">소중한 추억을 남겨주셔서 고마워요.</string>
-    <string name="visitor_photo">전시품 사진</string>
+    <string name="visitor_photo">사진</string>
     <string name="visitor_mine">내가 남긴 추억</string>
     <string name="visitor_arrived">도착했어요</string>
     <string name="visitor_sent_info">%1$s · %2$s</string>
@@ -281,10 +272,9 @@
     <string name="action_back">뒤로</string>
     <string name="action_save">저장</string>
     <string name="action_cancel">취소</string>
-    <string name="action_retry">다시 시도</string>
-    <string name="optional">(선택)</string>
+
     <string name="error_network">서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.</string>
-    <string name="loading">불러오는 중…</string>
+
     <!-- 로그인·가입 -->
     <string name="email">이메일</string>
     <string name="password">비밀번호</string>
@@ -310,26 +300,25 @@
     <string name="reset_submit">비밀번호 바꾸기</string>
     <string name="reset_done">비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.</string>
     <!-- 내 호칭 -->
-    <string name="nickname_hint">예: 막내딸, 큰아들, 할머니</string>
-    <string name="nickname_help">전시관마다 다르게 정할 수도 있어요.</string>
+
     <string name="nickname_base_used">호칭을 정하지 않아 이름으로 보여요</string>
     <string name="hall_nickname_hint">비워 두면 이름으로 보여요</string>
     <string name="hall_nickname_title">\'%1$s\'에서의 호칭</string>
     <string name="name_label">이름</string>
-    <string name="name_help">호칭을 정하지 않은 전시관에서는 이름으로 보여요.</string>
-    <string name="nickname_title">내 호칭</string>
+    <string name="nickname_title">내 프로필</string>
     <string name="nickname_photo_change">사진 바꾸기</string>
     <string name="nickname_photo_delete">사진 지우기</string>
     <string name="nickname_preview_title">전시관별 호칭</string>
     <string name="nickname_preview_no_hall">전시관에 참여하면 여기에서 전시관마다 호칭을 정할 수 있어요.</string>
-    <string name="nickname_saved">내 호칭을 저장했어요.</string>
+    <string name="nickname_saved">전시관 호칭을 저장했어요.</string>
+    <string name="profile_name_saved">이름을 저장했어요.</string>
     <string name="photo_saved">사진을 바꿨어요.</string>
     <string name="photo_deleted">사진을 지웠어요.</string>
     <string name="photo_error">사진을 읽을 수 없어요.</string>
     <!-- 홈 -->
     <!-- 갤러리 -->
     <string name="gallery_title">갤러리</string>
-    <string name="gallery_empty">아직 전시품이 없어요.\n전시관에 전시품을 올리면 여기에 모여요.</string>
+    <string name="gallery_empty">아직 사진이 없어요.\n전시관에 사진을 올리면 여기에 모여요.</string>
     <string name="gallery_all">전체</string>
     <!-- 마이 -->
     <string name="my_title">마이</string>
@@ -341,13 +330,13 @@
     <string name="my_halls_count">내 전시관 · %1$d개</string>
     <string name="my_memories_count">녹음한 추억 · %1$d개</string>
     <string name="my_halls_empty">아직 참여한 전시관이 없어요.\n홈에서 전시관을 열거나 초대 코드로 참여해 보세요.</string>
-    <string name="my_memories_empty">아직 녹음한 추억이 없어요.\n전시품을 열고 나의 이야기를 남겨 보세요.</string>
+    <string name="my_memories_empty">아직 녹음한 추억이 없어요.\n사진을 열고 나의 이야기를 남겨 보세요.</string>
     <string name="my_memory_info">%1$s · %2$s · %3$s</string>
     <string name="my_memory_more">%1$s 제목 수정, 삭제</string>
     <string name="my_memory_rename">제목 수정</string>
     <string name="my_memory_locked">타임캡슐이 아직 열리지 않아서 들을 수 없어요.</string>
     <string name="my_memory_delete_title">이 추억을 삭제할까요?</string>
-    <string name="my_memory_delete_body">\'%1$s\' 추억이 전시품에서도 사라지고, 되돌릴 수 없어요.</string>
+    <string name="my_memory_delete_body">\'%1$s\' 추억이 사진에서도 사라지고, 되돌릴 수 없어요.</string>
     <string name="app_settings_mic">마이크 권한</string>
     <string name="app_settings_nfc">NFC</string>
     <string name="app_settings_version">앱 버전</string>
@@ -363,17 +352,17 @@
         <item>태그를 대도 열리지 않아요</item>
         <item>전시관에 어떻게 초대하나요?</item>
         <item>내가 남긴 추억을 고치거나 지울 수 있나요?</item>
-        <item>방문자로 남긴 추억은 어디서 듣나요?</item>
+        <item>게스트로 남긴 추억은 어디서 듣나요?</item>
         <item>타임캡슐은 언제 열리나요?</item>
         <item>전시관에서 나가고 싶어요</item>
     </string-array>
     <string-array name="support_answers">
-        <item>휴대폰의 NFC가 켜져 있는지 확인하고, 휴대폰 뒷면을 태그에 잠시 그대로 대주세요. 금속 액자에서는 잘 읽히지 않아요. 아직 연결하지 않은 태그라면 전시품의 ⋯ 메뉴에서 태그를 연결해 주세요.</item>
-        <item>전시관 관리자가 전시관 오른쪽 위의 설정에서 6자리 초대 코드를 볼 수 있어요. 코드를 받은 사람은 홈의 \'초대 코드로 참여\'에서 입력하면 돼요.</item>
+        <item>휴대폰의 NFC가 켜져 있는지 확인하고, 휴대폰 뒷면을 태그에 잠시 그대로 대주세요. 금속 액자에서는 잘 읽히지 않아요. 아직 연결하지 않은 태그라면 사진의 ⋯ 메뉴에서 태그를 연결해 주세요.</item>
+        <item>전시관 큐레이터가 전시관 오른쪽 위의 설정에서 6자리 초대 코드를 볼 수 있어요. 코드를 받은 사람은 홈의 \'초대 코드로 참여\'에서 입력하면 돼요.</item>
         <item>마이의 \'녹음한 추억\'에서 ⋯을 누르면 제목을 고치거나 추억을 지울 수 있어요. 녹음한 소리는 바꿀 수 없으니 지우고 다시 남겨 주세요.</item>
-        <item>같은 액자에 다시 폰을 대면 내가 남긴 추억을 들을 수 있어요. 다른 사람이 남긴 추억은 전시관 구성원만 들을 수 있으니 초대 코드로 참여해 주세요.</item>
-        <item>전시품을 올릴 때 정한 공개일에 열려요.</item>
-        <item>전시관 오른쪽 위의 설정 맨 아래에서 나갈 수 있어요. 관리자라면 먼저 구성원 오른쪽 메뉴에서 다른 구성원에게 관리자를 넘겨 주세요.</item>
+        <item>같은 액자에 다시 폰을 대면 내가 남긴 추억을 들을 수 있어요. 다른 사람이 남긴 추억은 전시관 멤버만 들을 수 있으니 초대 코드로 참여해 주세요.</item>
+        <item>사진을 올릴 때 정한 공개일에 열려요.</item>
+        <item>전시관 오른쪽 위의 설정 맨 아래에서 나갈 수 있어요. 큐레이터라면 먼저 멤버 오른쪽 메뉴에서 다른 멤버에게 큐레이터 권한을 넘겨 주세요.</item>
     </string-array>
     <string name="my_logout">로그아웃</string>
     <string name="my_logout_confirm">로그아웃할까요?</string>
