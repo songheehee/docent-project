@@ -2,7 +2,7 @@ package com.scsa.docent.data.model;
 
 /**
  * 사용자 (서버 UserResponse 와 필드명이 같아야 Gson 이 자동으로 매핑합니다).
- * nickname = 내 호칭 (예: 막내딸). 모든 전시관에 똑같이 보인다.
+ * nickname = 기본 호칭 (예: 막내딸). 전시관별로 정한 호칭은 Hall.myNickname 에 있다.
  */
 public class User {
     private String id;

@@ -103,6 +103,11 @@ public class MainActivity extends AppCompatActivity {
         outState.putString(PENDING_EXHIBIT, pendingExhibitId);
     }
 
+    /** 아래 탭에서 마이를 누른 것과 같다. */
+    public void openMyTab() {
+        binding.bottomNav.setSelectedItemId(R.id.myFragment);
+    }
+
     /** 로그아웃하거나 로그인이 만료되었을 때: 모든 화면을 지우고 로그인 화면으로 */
     public void goToLogin() {
         ServiceLocator.authRepository().logout();

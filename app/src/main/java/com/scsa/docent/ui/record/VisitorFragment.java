@@ -3,6 +3,7 @@ package com.scsa.docent.ui.record;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -16,13 +17,17 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
 import com.scsa.docent.audio.VoiceRecorder;
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
+import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.FragmentVisitorBinding;
+import com.scsa.docent.databinding.ItemVisitorSentBinding;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.util.UiUtil;
 
 /**
- * 18. 추억 남기기 (방문자). 이름을 적고 녹음해서 전달하기만 한다.
- * 사진과 다른 추억은 보여주지 않고, 남긴 추억도 다시 들을 수 없다.
+ * 18. 추억 남기기 (방문자). 사진을 보고, 이름을 적고 녹음해서 전달한다.
+ * 다른 사람의 추억은 개수만 보여주고, 내가 남긴 추억은 잘 도착했는지 확인하고 다시 들을 수 있다.
  */
 public class VisitorFragment extends Fragment {
     private final MicPermission mic = new MicPermission(this, () -> viewModel().start(),
@@ -65,6 +70,17 @@ public class VisitorFragment extends Fragment {
         binding.redoButton.setOnClickListener(v -> confirmDiscard(viewModel::redo));
         binding.homeButton.setOnClickListener(v -> nav.popBackStack());
 
+        viewModel.getVisit().observe(getViewLifecycleOwner(), this::showVisit);
+        viewModel.getPlayingId().observe(getViewLifecycleOwner(), id -> showPlaying());
+        viewModel.player.getPlaying().observe(getViewLifecycleOwner(), playing -> showPlaying());
+        viewModel.getMessage().observe(getViewLifecycleOwner(), event -> {
+            String message = event.getIfNotHandled();
+            if (message != null) UiUtil.toast(requireContext(), message);
+        });
+        if (viewModel.getVisit().getValue() == null) {
+            viewModel.loadVisit(requireArguments().getString("exhibitId"));
+        }
+
         viewModel.getStep().observe(getViewLifecycleOwner(), step -> showState());
         recorder.getState().observe(getViewLifecycleOwner(), state -> showState());
         recorder.getElapsed().observe(getViewLifecycleOwner(), elapsed -> showTime());
@@ -77,7 +93,10 @@ public class VisitorFragment extends Fragment {
     /** 화면을 벗어나면 마이크를 쓸 수 없으므로 잠시 멈춘다. */
     @Override
     public void onStop() {
-        if (!requireActivity().isChangingConfigurations()) viewModel.recorder.pause();
+        if (!requireActivity().isChangingConfigurations()) {
+            viewModel.recorder.pause();
+            viewModel.player.pause();
+        }
         super.onStop();
     }
 
@@ -85,6 +104,40 @@ public class VisitorFragment extends Fragment {
     public void onDestroyView() {
         binding = null;
         super.onDestroyView();
+    }
+
+    private void showVisit(Visit visit) {
+        binding.titleText.setText(visit.getTitle());
+        boolean hasPhoto = visit.getPhotoUrl() != null;
+        binding.photoImage.setVisibility(hasPhoto ? View.VISIBLE : View.GONE);
+        if (hasPhoto) Photos.show(binding.photoImage, visit.getPhotoUrl(), R.drawable.ic_picture);
+        String count = visit.getMemoryCount() == 0 ? getString(R.string.exhibit_peek_empty)
+                : getString(R.string.visitor_count, visit.getMemoryCount());
+        binding.countText.setText(hasPhoto ? count : getString(R.string.visitor_no_photo, count));
+        binding.countText.setVisibility(View.VISIBLE);
+
+        binding.myMemories.removeAllViews();
+        binding.mySection.setVisibility(visit.getMemories().isEmpty() ? View.GONE : View.VISIBLE);
+        for (Memory m : visit.getMemories()) {
+            ItemVisitorSentBinding item = ItemVisitorSentBinding.inflate(
+                    getLayoutInflater(), binding.myMemories, true);
+            item.getRoot().setTag(m.getId());
+            item.nameText.setText(m.getAuthorNickname());
+            item.infoText.setText(getString(R.string.visitor_sent_info,
+                    Formats.dateTime(m.getCreatedAt()), Formats.duration(m.getDurationMs())));
+            item.getRoot().setOnClickListener(v -> viewModel.play(m));
+        }
+        showPlaying();
+    }
+
+    private void showPlaying() {
+        boolean playing = Boolean.TRUE.equals(viewModel.player.getPlaying().getValue());
+        for (int i = 0; i < binding.myMemories.getChildCount(); i++) {
+            View row = binding.myMemories.getChildAt(i);
+            boolean on = playing && row.getTag().equals(viewModel.getPlayingId().getValue());
+            ((ImageView) row.findViewById(R.id.playIcon))
+                    .setImageResource(on ? R.drawable.ic_pause : R.drawable.ic_play);
+        }
     }
 
     /** 처음 누르면 녹음을 시작하고, 다시 누르면 마치고 바로 전달한다. */

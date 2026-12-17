@@ -21,6 +21,7 @@ import java.util.concurrent.Executors;
 
 /** 화면을 돌려도 녹음이 이어지도록 녹음기를 여기서 갖는다. */
 public class RecordViewModel extends AndroidViewModel {
+    final HallNickname nickname = new HallNickname();
     final VoiceRecorder recorder;
     final MutableLiveData<Boolean> importTab = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> importing = new MutableLiveData<>(false);

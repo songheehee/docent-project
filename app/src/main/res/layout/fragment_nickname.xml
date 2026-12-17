@@ -99,7 +99,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
-                android:text="@string/nickname_label"
+                android:text="@string/nickname_base_label"
                 android:textSize="@dimen/text_subtitle" />
 
             <com.google.android.material.textfield.TextInputLayout

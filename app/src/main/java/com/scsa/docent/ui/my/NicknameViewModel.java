@@ -20,12 +20,13 @@ import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.util.Event;
 import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.util.Resource;
+import com.scsa.docent.util.UiUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 9 내 호칭: 호칭·이름 저장, 프로필 사진 바꾸기/지우기, 참여한 전시관별 미리보기.
+ * 9 내 호칭: 호칭·이름 저장, 프로필 사진 바꾸기/지우기, 전시관별 호칭.
  * 저장에 성공하면 바뀐 User 를 돌려주고, 화면은 그것을 MeViewModel 에 넣어 다른 화면도 갱신한다.
  */
 public class NicknameViewModel extends AndroidViewModel {
@@ -38,6 +39,7 @@ public class NicknameViewModel extends AndroidViewModel {
     private final MutableLiveData<Event<Resource<User>>> saveResult = new MutableLiveData<>();
     private final MutableLiveData<Integer> successMessage = new MutableLiveData<>();
     private final MutableLiveData<List<Hall>> halls = new MutableLiveData<>();
+    private final MutableLiveData<Event<String>> hallMessage = new MutableLiveData<>();
 
     public NicknameViewModel(@NonNull Application application) {
         super(application);
@@ -56,12 +58,33 @@ public class NicknameViewModel extends AndroidViewModel {
         return halls;
     }
 
+    /** 전시관 호칭을 저장한 결과 안내 */
+    public LiveData<Event<String>> getHallMessage() {
+        return hallMessage;
+    }
+
+    /** @param nickname null 이면 기본 호칭을 쓴다 */
+    public void saveHallNickname(String hallId, String nickname) {
+        hallRepository.updateMyNickname(hallId, nickname, new ResultCallback<Hall>() {
+            @Override
+            public void onSuccess(Hall result) {
+                hallMessage.setValue(new Event<>(getApplication().getString(R.string.nickname_saved)));
+                loadHalls();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                hallMessage.setValue(new Event<>(UiUtil.message(getApplication(), e)));
+            }
+        });
+    }
+
     public boolean isBusy() {
         Event<Resource<User>> e = saveResult.getValue();
         return e != null && e.peek().isLoading();
     }
 
-    /** 전시관별 미리보기용 목록. 실패하면 빈 목록 (미리보기만 안 보인다) */
+    /** 전시관별 호칭 목록. 실패하면 빈 목록 */
     public void loadHalls() {
         hallRepository.getMyHalls(new ResultCallback<List<Hall>>() {
             @Override

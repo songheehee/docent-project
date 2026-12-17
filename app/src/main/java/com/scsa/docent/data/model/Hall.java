@@ -13,6 +13,7 @@ public class Hall {
     private int memberCount;
     private int exhibitCount;
     private String myRole;       // ADMIN / MEMBER
+    private String myNickname;   // 이 전시관에서만 쓰는 내 호칭 (기본 호칭을 쓰면 null)
     private String createdAt;
 
     public Hall() {
@@ -26,6 +27,7 @@ public class Hall {
     public int getMemberCount() { return memberCount; }
     public int getExhibitCount() { return exhibitCount; }
     public String getMyRole() { return myRole; }
+    public String getMyNickname() { return myNickname; }
     public String getCreatedAt() { return createdAt; }
 
     public boolean isAdmin() {

@@ -52,14 +52,15 @@ public class JoinHallFragment extends Fragment {
             }
         });
         showCode(binding.codeInput.getText().toString());
-        binding.joinButton.setOnClickListener(v -> viewModel.join());
 
         MeViewModel me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
+        binding.joinButton.setOnClickListener(v ->
+                viewModel.join(me.hallNickname(UiUtil.text(binding.nicknameInput))));
         me.getMe().observe(getViewLifecycleOwner(), user -> {
             if (user == null) return;
             String name = Formats.displayName(user);
             binding.initialText.setText(Formats.initial(name));
-            binding.nicknameText.setText(user.getNickname());
+            if (binding.nicknameInput.length() == 0) binding.nicknameInput.setText(user.getNickname());
             binding.nameText.setText(getString(R.string.join_my_name, name));
         });
         me.loadIfNeeded();
@@ -101,6 +102,8 @@ public class JoinHallFragment extends Fragment {
         boolean member = preview != null && preview.isAlreadyMember();
         binding.joinButton.setEnabled(enabled);
         binding.joinButton.setAlpha(enabled ? 1f : 0.5f);
+        // 이미 참여한 전시관의 호칭은 내 호칭 화면에서 바꾼다
+        binding.nicknameInput.setEnabled(!joining && !member);
         binding.joinButton.setText(joining ? R.string.join_saving
                 : member ? R.string.join_open : R.string.join_save);
     }

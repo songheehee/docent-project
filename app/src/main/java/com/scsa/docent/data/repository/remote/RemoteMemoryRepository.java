@@ -6,6 +6,7 @@ import android.os.Looper;
 import androidx.annotation.NonNull;
 
 import com.scsa.docent.App;
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.repository.MemoryRepository;
 import com.scsa.docent.data.repository.ResultCallback;
@@ -54,6 +55,11 @@ public class RemoteMemoryRepository implements MemoryRepository {
                 RemoteCall.audio("audio", audioFile),
                 RemoteCall.text(String.valueOf(durationMs)),
                 RemoteCall.text(visitorName)), callback);
+    }
+
+    @Override
+    public void getVisit(String exhibitId, ResultCallback<Visit> callback) {
+        RemoteCall.enqueue(api.getVisit(exhibitId), callback);
     }
 
     @Override

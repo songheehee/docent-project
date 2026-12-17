@@ -20,6 +20,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
 import com.scsa.docent.audio.Recording;
 import com.scsa.docent.audio.VoiceRecorder;
+import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentRecordBinding;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
@@ -79,9 +80,11 @@ public class RecordFragment extends Fragment {
         me.getMe().observe(getViewLifecycleOwner(), user -> {
             if (user == null) return;
             binding.initialText.setText(Formats.initial(Formats.displayName(user)));
-            binding.nameText.setText(user.getNickname());
+            showNickname(user);
         });
         me.loadIfNeeded();
+        viewModel.nickname.get().observe(getViewLifecycleOwner(), own -> showNickname(me.getMe().getValue()));
+        viewModel.nickname.load(requireArguments().getString("exhibitId"));
 
         viewModel.importTab.observe(getViewLifecycleOwner(), tab -> showState());
         viewModel.getImporting().observe(getViewLifecycleOwner(), importing -> showState());
@@ -96,6 +99,12 @@ public class RecordFragment extends Fragment {
             Recording recording = event.getIfNotHandled();
             if (recording != null) openConfirm(recording);
         });
+    }
+
+    private void showNickname(User user) {
+        String own = viewModel.nickname.get().getValue();
+        if (own != null) binding.nameText.setText(own);
+        else if (user != null) binding.nameText.setText(user.getNickname());
     }
 
     /** 화면을 벗어나면 마이크를 쓸 수 없으므로 잠시 멈춘다. */

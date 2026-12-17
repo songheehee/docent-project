@@ -7,9 +7,11 @@ import com.scsa.docent.data.model.AuthRequests.SignupRequest;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitEntry;
 import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
+import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
+import com.scsa.docent.data.model.HallRequests.NicknameRequest;
 import com.scsa.docent.data.model.HallRequests.RoleRequest;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Memory;
@@ -65,6 +67,7 @@ public interface ApiService {
     @POST("/api/halls")
     Call<Hall> createHall(@Part("name") RequestBody name,
                           @Part("category") RequestBody category,
+                          @Part("nickname") RequestBody nickname,
                           @Part MultipartBody.Part cover);
 
     @GET("/api/halls")
@@ -90,7 +93,11 @@ public interface ApiService {
 
     /** 초대 코드로 참여 → MEMBER */
     @POST("/api/invites/{code}/join")
-    Call<Hall> joinHall(@Path("code") String code);
+    Call<Hall> joinHall(@Path("code") String code, @Body NicknameRequest request);
+
+    /** 이 전시관에서의 내 호칭 */
+    @PUT("/api/halls/{hallId}/members/me/nickname")
+    Call<Hall> updateMyNickname(@Path("hallId") String hallId, @Body NicknameRequest request);
 
     @GET("/api/halls/{hallId}/members")
     Call<List<Member>> getMembers(@Path("hallId") String hallId);
@@ -167,13 +174,17 @@ public interface ApiService {
                            @Part("type") RequestBody type,
                            @Part("title") RequestBody title);
 
-    /** 방문자 추억 남기기 (이름 + 녹음만. 남긴 뒤 다시 들을 수 없음) */
+    /** 방문자 추억 남기기 (이름 + 녹음만) */
     @Multipart
     @POST("/api/exhibits/{exhibitId}/visitor-memories")
     Call<Void> addVisitorMemory(@Path("exhibitId") String exhibitId,
                                 @Part MultipartBody.Part audio,
                                 @Part("durationMs") RequestBody durationMs,
                                 @Part("visitorName") RequestBody visitorName);
+
+    /** 방문자 화면: 사진, 추억 개수, 내가 남긴 추억 */
+    @GET("/api/exhibits/{exhibitId}/visit")
+    Call<Visit> getVisit(@Path("exhibitId") String exhibitId);
 
     /** 전시품의 추억 목록 (구성원만) */
     @GET("/api/exhibits/{exhibitId}/memories")
