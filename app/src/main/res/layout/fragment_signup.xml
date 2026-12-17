@@ -36,13 +36,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/signup_title" />
 
-            <TextView
-                style="@style/Text.Remuse.Caption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xs"
-                android:text="@string/signup_subtitle" />
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_email"
                 android:layout_width="match_parent"
@@ -65,8 +58,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
                 android:hint="@string/password"
-                app:endIconMode="password_toggle"
-                app:helperText="@string/error_password_length">
+                app:endIconMode="password_toggle">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edit_password"
@@ -94,40 +86,12 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <TextView
-                style="@style/Text.Remuse.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
-                android:text="@string/nickname_label"
-                android:textSize="@dimen/text_subtitle" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layout_nickname"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
-                android:hint="@string/nickname_hint"
-                app:counterEnabled="true"
-                app:counterMaxLength="30"
-                app:helperText="@string/nickname_help">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_nickname"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:imeOptions="actionNext"
-                    android:inputType="text"
-                    android:maxLength="30" />
-            </com.google.android.material.textfield.TextInputLayout>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
-                android:hint="@string/name_label"
-                app:helperText="@string/name_help">
+                android:hint="@string/name_label">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edit_name"

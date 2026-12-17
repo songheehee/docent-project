@@ -9,13 +9,11 @@ public final class AuthRequests {
     public static class SignupRequest {
         private final String email;
         private final String password;
-        private final String nickname;
         private final String name;
 
-        public SignupRequest(String email, String password, String nickname, String name) {
+        public SignupRequest(String email, String password, String name) {
             this.email = email;
             this.password = password;
-            this.nickname = nickname;
             this.name = name;
         }
     }

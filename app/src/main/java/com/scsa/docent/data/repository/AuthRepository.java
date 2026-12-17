@@ -11,7 +11,7 @@ public interface AuthRepository {
     String getMyUserId();
 
     /** 가입하면서 내 호칭(nickname)도 함께 정한다. 성공하면 바로 로그인 상태 */
-    void signUp(String email, String password, String nickname, String name, ResultCallback<User> callback);
+    void signUp(String email, String password, String name, ResultCallback<User> callback);
 
     void login(String email, String password, ResultCallback<User> callback);
 

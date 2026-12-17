@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
 
     /** 태그를 대면 바로 전시품으로 이동하는 화면. 입력이나 녹음 중에는 이동하지 않는다. */
     private static final List<Integer> TAG_OPENS_FROM = Arrays.asList(
-            R.id.splashFragment, R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
+            R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
             R.id.hallFragment, R.id.exhibitFragment, R.id.capsuleFragment,
             R.id.myHallsFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
 
@@ -46,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
 
     /** 로그인 없이 보는 화면 */
     private static final List<Integer> AUTH_SCREENS =
-            Arrays.asList(R.id.splashFragment, R.id.loginFragment, R.id.signupFragment);
+            Arrays.asList(R.id.loginFragment, R.id.signupFragment);
     private static final String PENDING_EXHIBIT = "pendingExhibit";
 
     private ActivityMainBinding binding;
@@ -71,6 +71,10 @@ public class MainActivity extends AppCompatActivity {
 
         NavHostFragment host = binding.navHost.getFragment();
         nav = host.getNavController();
+        // 처음 화면은 홈이다. 로그인하지 않았으면 홈이 보이기 전에 로그인으로 바꾼다
+        if (savedInstanceState == null && !ServiceLocator.authRepository().isLoggedIn()) {
+            nav.navigate(R.id.action_global_login);
+        }
         NavigationUI.setupWithNavController(binding.bottomNav, nav);
         nav.addOnDestinationChangedListener((controller, destination, args) -> {
             boolean isTab = TAB_SCREENS.contains(destination.getId());
@@ -112,6 +116,8 @@ public class MainActivity extends AppCompatActivity {
     public void goToLogin() {
         ServiceLocator.authRepository().logout();
         new ViewModelProvider(this).get(MeViewModel.class).clear();
+        // 다음에 로그인한 사람에게 앞사람의 탭 화면이 남지 않게 한다
+        for (int tab : TAB_SCREENS) nav.clearBackStack(tab);
         nav.navigate(R.id.action_global_login);
     }
 

@@ -19,10 +19,7 @@ public final class TagNavigation {
     public static void open(NavController nav, String exhibitId) {
         NavDestination current = nav.getCurrentDestination();
         int currentId = current == null ? 0 : current.getId();
-        if (currentId == R.id.splashFragment) {
-            // 전시품에서 뒤로 가면 홈이 나오도록 먼저 깔아 둔다
-            nav.navigate(R.id.homeFragment, null, replacing(currentId));
-        } else if (currentId == R.id.exhibitFragment || currentId == R.id.capsuleFragment) {
+        if (currentId == R.id.exhibitFragment || currentId == R.id.capsuleFragment) {
             // 태그에 폰을 계속 대고 있으면 같은 전시품이 다시 읽힌다
             NavBackStackEntry entry = nav.getCurrentBackStackEntry();
             Bundle shown = entry == null ? null : entry.getArguments();

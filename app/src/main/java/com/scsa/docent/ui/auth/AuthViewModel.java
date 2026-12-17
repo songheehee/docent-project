@@ -32,10 +32,10 @@ public class AuthViewModel extends ViewModel {
         authRepository.login(email, password, callback());
     }
 
-    public void signUp(String email, String password, String nickname, String name) {
+    public void signUp(String email, String password, String name) {
         if (isLoading()) return;
         result.setValue(new Event<>(Resource.loading()));
-        authRepository.signUp(email, password, nickname, name, callback());
+        authRepository.signUp(email, password, name, callback());
     }
 
     private ResultCallback<User> callback() {
