@@ -79,8 +79,8 @@ public class FakeHallRepository implements HallRepository {
     }
 
     @Override
-    public void leaveHall(String hallId, ResultCallback<Void> callback) {
-        executor.runVoid(() -> store.leaveHall(hallId), callback);
+    public void leaveHall(String hallId, boolean deleteMemories, ResultCallback<Void> callback) {
+        executor.runVoid(() -> store.leaveHall(hallId, deleteMemories), callback);
     }
 
     @Override

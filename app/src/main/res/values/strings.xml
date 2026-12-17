@@ -66,8 +66,9 @@
     <string name="settings_info">전시관 이름 바꾸기</string>
     <string name="settings_leave">전시관 나가기</string>
     <string name="settings_leave_title">전시관에서 나갈까요?</string>
-    <string name="settings_leave_body">더 이상 이 전시관의 추억을 들을 수 없어요. 내가 남긴 전시품과 추억은 그대로 있고, 초대 코드로 다시 참여할 수 있어요.</string>
-    <string name="settings_leave_confirm">나가기</string>
+    <string name="settings_leave_body">더 이상 이 전시관의 추억을 들을 수 없어요. 초대 코드로 다시 참여할 수 있어요.\n\n내 추억(녹음)을 삭제하면 되돌릴 수 없어요. 내가 올린 전시품은 어느 쪽을 골라도 그대로 남아요.</string>
+    <string name="settings_leave_keep">추억은 두고 나가기</string>
+    <string name="settings_leave_delete">내 추억도 삭제하고 나가기</string>
     <string name="settings_left">전시관에서 나왔어요.</string>
     <string name="title_exhibit_register">전시품 등록</string>
     <string name="title_exhibit_edit">전시품 수정</string>
@@ -186,8 +187,6 @@
     <string name="player_next_name">다음 추억 · %1$s</string>
     <string name="player_play">재생</string>
     <string name="player_pause">일시정지</string>
-    <string name="record_tab_voice">직접 녹음</string>
-    <string name="record_tab_import">파일 가져오기</string>
     <string name="record_author_hint">이 이름으로 남겨요</string>
     <string name="record_self">본인 녹음</string>
     <string name="record_start">녹음 시작</string>
@@ -199,11 +198,6 @@
     <string name="record_hint_recording">녹음 중이에요 · 다시 누르면 멈춰요</string>
     <string name="record_hint_paused">완료를 누르면 확인 화면으로 넘어가요</string>
     <string name="record_hint_full">3분을 모두 채웠어요 · 완료를 눌러 주세요</string>
-    <string name="record_import">오디오 파일 고르기</string>
-    <string name="record_import_hint">눌러서 폰에 있는 오디오 파일을 골라요</string>
-    <string name="record_importing">파일을 가져오는 중이에요</string>
-    <string name="record_import_failed">이 파일은 가져올 수 없어요. 다른 오디오 파일을 골라 주세요.</string>
-    <string name="record_no_file_app">파일을 고를 수 있는 앱이 없어요.</string>
     <string name="record_failed">녹음을 시작하지 못했어요. 마이크를 쓰는 다른 앱이 있는지 확인해 주세요.</string>
     <string name="record_too_short">녹음이 너무 짧아요. 1초 이상 남겨 주세요.</string>
     <string name="record_need_permission">녹음하려면 마이크 권한이 필요해요</string>

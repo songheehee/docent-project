@@ -42,7 +42,12 @@ public class PlayerFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(PlayerViewModel.class);
         NavController nav = NavHostFragment.findNavController(this);
 
-        Screens.onBars(view, bars -> view.setPadding(bars.left, bars.top, bars.right, bars.bottom));
+        Screens.onBars(view, bars -> {
+            int side = dp(12);
+            binding.topBar.setPadding(bars.left + side, bars.top + dp(10), bars.right + side, dp(32));
+            side = getResources().getDimensionPixelSize(R.dimen.screen_padding);
+            binding.panel.setPadding(bars.left + side, dp(84), bars.right + side, bars.bottom);
+        });
         binding.closeButton.setOnClickListener(v -> nav.popBackStack());
         binding.previousButton.setOnClickListener(v -> viewModel.move(-1));
         binding.nextButton.setOnClickListener(v -> viewModel.move(1));
@@ -79,6 +84,10 @@ public class PlayerFragment extends Fragment {
         handler.removeCallbacks(tick);
         binding = null;
         super.onDestroyView();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void showMemory(int index) {

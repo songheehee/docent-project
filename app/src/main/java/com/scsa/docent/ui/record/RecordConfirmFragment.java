@@ -56,8 +56,7 @@ public class RecordConfirmFragment extends Fragment {
         Bundle args = requireArguments();
         File file = new File(args.getString("audioPath"));
         durationMs = args.getLong("durationMs");
-        boolean imported = args.getBoolean("imported");
-        viewModel.load(args.getString("exhibitId"), new Recording(file, durationMs, imported));
+        viewModel.load(args.getString("exhibitId"), new Recording(file, durationMs));
 
         requireActivity().getOnBackPressedDispatcher()
                 .addCallback(getViewLifecycleOwner(), blockBack);
