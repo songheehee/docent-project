@@ -15,6 +15,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.MainActivity;
 import com.scsa.docent.R;
 import com.scsa.docent.databinding.FragmentMyBinding;
+import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.util.ImageUtil;
@@ -57,6 +58,11 @@ public class MyFragment extends Fragment {
         openOnClick(binding.rowHalls, R.id.myHallsFragment);
         openOnClick(binding.rowMemories, R.id.myMemoriesFragment);
         openOnClick(binding.rowSettings, R.id.settingsFragment);
+        // 안내는 홈에서 시작한다
+        binding.rowGuide.setOnClickListener(v -> {
+            CoachMarks.reset();
+            ((MainActivity) requireActivity()).openHomeTab();
+        });
         openOnClick(binding.rowSupport, R.id.supportFragment);
 
         binding.buttonLogout.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())

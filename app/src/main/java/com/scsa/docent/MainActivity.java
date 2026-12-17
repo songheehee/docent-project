@@ -202,6 +202,10 @@ public class MainActivity extends AppCompatActivity {
                 : (int) Math.min(1000, position * 1000 / duration));
     }
 
+    public void openHomeTab() {
+        binding.bottomNav.setSelectedItemId(R.id.homeFragment);
+    }
+
     /** 아래 탭에서 마이를 누른 것과 같다. */
     public void openMyTab() {
         binding.bottomNav.setSelectedItemId(R.id.myFragment);
