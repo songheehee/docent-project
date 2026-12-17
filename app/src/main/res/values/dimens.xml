@@ -25,6 +25,8 @@
     <dimen name="avatar_s">36dp</dimen>
 
     <dimen name="text_display">26sp</dimen>
+    <!-- 갤러리, 마이페이지 제목 -->
+    <dimen name="text_tab_title">20sp</dimen>
 
     <dimen name="text_subtitle">17sp</dimen>
     <dimen name="text_body">15sp</dimen>

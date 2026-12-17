@@ -14,7 +14,12 @@
         <item name="colorSurface">@color/hanji</item>
         <item name="colorOnSurface">@color/muk</item>
         <item name="colorOnSurfaceVariant">@color/muk_light</item>
-        <item name="colorSurfaceContainer">@color/hanji_light</item>
+        <item name="colorSurfaceContainer">@color/popup</item>
+        <!-- 팝업과 아래에서 올라오는 창의 배경. 정하지 않으면 기본 보라색이 나온다 -->
+        <item name="colorSurfaceContainerLowest">@color/hanji_light</item>
+        <item name="colorSurfaceContainerLow">@color/popup</item>
+        <item name="colorSurfaceContainerHigh">@color/popup</item>
+        <item name="colorSurfaceContainerHighest">@color/sand</item>
         <item name="colorOutline">@color/line</item>
         <item name="colorOutlineVariant">@color/line</item>
         <item name="colorControlNormal">@color/muk</item>

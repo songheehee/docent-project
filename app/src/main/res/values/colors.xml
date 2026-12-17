@@ -3,6 +3,8 @@
     <!-- 바탕과 종이 -->
     <color name="hanji">#EFE5D3</color>
     <color name="hanji_light">#F7F0E3</color>
+    <!-- 팝업 배경. 입력칸(hanji_light)보다 한 단계 밝은 아이보리 -->
+    <color name="popup">#FCF7EA</color>
     <color name="line">#DCCDB4</color>
     <color name="line_dash">#C6B190</color>
     <color name="sand">#E6D8C1</color>

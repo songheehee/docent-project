@@ -156,6 +156,9 @@
     </style>
 
     <!-- 로그인·마이 화면 -->
+    <style name="Text.Remuse.TabTitle" parent="Text.Remuse.Title">
+        <item name="android:textSize">@dimen/text_tab_title</item>
+    </style>
     <style name="Text.Remuse.Display" parent="Text.Remuse.Title">
         <item name="android:textSize">@dimen/text_display</item>
     </style>

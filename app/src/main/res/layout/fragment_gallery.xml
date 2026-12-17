@@ -9,7 +9,7 @@
     android:paddingTop="@dimen/screen_padding">
 
     <TextView
-        style="@style/Text.Remuse.Display"
+        style="@style/Text.Remuse.TabTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_padding"
