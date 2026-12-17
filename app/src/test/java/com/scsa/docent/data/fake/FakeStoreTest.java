@@ -133,7 +133,7 @@ public class FakeStoreTest {
     public void recordedAudioIsKeptAfterTheScreenDeletesIt() throws IOException {
         File recording = File.createTempFile("recording", ".m4a");
         Files.write(recording.toPath(), new byte[]{1, 2, 3});
-        Memory m = store.addMemory("exhibit-summer", recording, 3000, Memory.TYPE_SOUND, "파도 소리");
+        Memory m = store.addMemory("exhibit-summer", recording, 3000, "파도 소리");
         assertTrue(recording.delete());
         assertEquals(3, store.getAudio(m.getId()).length());
         assertEquals("파도 소리", store.getMemories("exhibit-summer").get(0).getTitle());
@@ -148,10 +148,27 @@ public class FakeStoreTest {
 
     @Test
     public void lastAdminCannotLeave() {
-        assertThrows(IllegalStateException.class, () -> store.leaveHall("hall-family"));
+        assertThrows(IllegalStateException.class, () -> store.leaveHall("hall-family", true));
         store.setRole("hall-family", "user-mom", Hall.ROLE_ADMIN);
-        store.leaveHall("hall-family");
+        store.leaveHall("hall-family", false);
         assertEquals(1, store.getMyHalls().size());
+    }
+
+    @Test
+    public void leavingKeepsOrDeletesMyMemories() {
+        store.setRole("hall-family", "user-mom", Hall.ROLE_ADMIN);
+        String code = store.getHall("hall-family").getInviteCode();
+        int all = store.getMemories("exhibit-summer").size();
+
+        store.leaveHall("hall-family", false);
+        store.joinHall(code, null);
+        assertEquals(all, store.getMemories("exhibit-summer").size());
+
+        store.leaveHall("hall-family", true);
+        store.joinHall(code, null);
+        List<Memory> left = store.getMemories("exhibit-summer");
+        assertEquals(all - 1, left.size());
+        for (Memory m : left) assertFalse(m.isMine());
     }
 
     @Test

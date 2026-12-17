@@ -1,10 +1,12 @@
 package com.scsa.docent.ui.player;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -42,7 +44,17 @@ public class PlayerFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(PlayerViewModel.class);
         NavController nav = NavHostFragment.findNavController(this);
 
-        Screens.onBars(view, bars -> view.setPadding(bars.left, bars.top, bars.right, bars.bottom));
+        boolean landscape = getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE;
+        if (landscape) splitSideways();
+        Screens.onBars(view, bars -> {
+            int side = dp(12);
+            binding.topBar.setPadding(bars.left + side, bars.top + dp(10),
+                    landscape ? side : bars.right + side, dp(32));
+            side = getResources().getDimensionPixelSize(R.dimen.screen_padding);
+            binding.panel.setPadding(landscape ? side : bars.left + side,
+                    landscape ? bars.top : dp(20), bars.right + side, bars.bottom);
+        });
         binding.closeButton.setOnClickListener(v -> nav.popBackStack());
         binding.previousButton.setOnClickListener(v -> viewModel.move(-1));
         binding.nextButton.setOnClickListener(v -> viewModel.move(1));
@@ -79,6 +91,19 @@ public class PlayerFragment extends Fragment {
         handler.removeCallbacks(tick);
         binding = null;
         super.onDestroyView();
+    }
+
+    /** 가로 화면은 낮아서 사진을 왼쪽 절반에 둔다. */
+    private void splitSideways() {
+        binding.getRoot().setOrientation(LinearLayout.HORIZONTAL);
+        for (View half : new View[]{binding.photoArea, binding.panelScroll}) {
+            half.setLayoutParams(new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1));
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void showMemory(int index) {

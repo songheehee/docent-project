@@ -191,8 +191,6 @@
         <argument android:name="exhibitId" app:argType="string" />
         <argument android:name="audioPath" app:argType="string" />
         <argument android:name="durationMs" app:argType="long" />
-        <!-- 폰에 있던 파일을 가져온 것인지 -->
-        <argument android:name="imported" app:argType="boolean" />
     </fragment>
 
     <!-- 18 추억 남기기, 방문자 (B) -->

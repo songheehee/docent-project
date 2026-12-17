@@ -7,6 +7,8 @@ import android.content.SharedPreferences;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.scsa.docent.capsule.CapsuleAlarms;
+
 /**
  * 앱 전역 객체 (AndroidManifest.xml 의 android:name=".App").
  * 로그인 토큰과 내 사용자 id 를 SharedPreferences 에 보관한다
@@ -54,6 +56,7 @@ public class App extends Application {
 
     public void logout() {
         prefs.edit().clear().apply();
+        CapsuleAlarms.clear();
     }
 
     /** 로그인한 상태에서 401 을 받았을 때 (토큰 만료). 로그인 전 실패(비밀번호 틀림)는 무시 */

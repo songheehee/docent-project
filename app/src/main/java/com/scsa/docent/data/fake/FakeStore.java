@@ -179,11 +179,15 @@ public class FakeStore {
         row.roles.remove(userId);
     }
 
-    void leaveHall(String hallId) {
+    void leaveHall(String hallId, boolean deleteMemories) {
         HallRow row = requireMember(hallId);
         requireAnotherAdmin(row, ME);
         row.roles.remove(ME);
         row.nicknames.remove(ME);
+        if (deleteMemories) {
+            memories.values().removeIf(m -> isMine(m)
+                    && exhibits.get(m.exhibitId).hallId.equals(hallId));
+        }
     }
 
     List<Subject> getSubjects(String hallId) {

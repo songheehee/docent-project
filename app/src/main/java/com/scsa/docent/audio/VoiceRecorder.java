@@ -120,7 +120,7 @@ public class VoiceRecorder {
         if (recordedMs >= MIN_DURATION_MS) {
             try {
                 recorder.stop();
-                result = new Recording(file, recordedMs, false);
+                result = new Recording(file, recordedMs);
                 file = null; // 이제 확인 화면이 맡는다
             } catch (RuntimeException ignored) {
                 // 저장된 소리가 없다. 파일은 discard 가 지운다

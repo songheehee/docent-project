@@ -1,13 +1,10 @@
 package com.scsa.docent.ui.record;
 
-import android.content.ActivityNotFoundException;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -25,14 +22,10 @@ import com.scsa.docent.databinding.FragmentRecordBinding;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
 
-/** 16. 추억 남기기 (구성원). 직접 녹음하거나 오디오 파일을 가져온다. */
+/** 16. 추억 남기기 (구성원). */
 public class RecordFragment extends Fragment {
     private final MicPermission mic = new MicPermission(this, () -> viewModel().start(),
             () -> viewModel().showError(R.string.record_need_permission));
-    private final ActivityResultLauncher<String> filePicker = registerForActivityResult(
-            new ActivityResultContracts.GetContent(), uri -> {
-                if (uri != null) viewModel().importFile(uri);
-            });
 
     /** 녹음한 것이 있으면 뒤로 가기 전에 물어본다. */
     private final OnBackPressedCallback confirmBack = new OnBackPressedCallback(false) {
@@ -50,7 +43,7 @@ public class RecordFragment extends Fragment {
         super(R.layout.fragment_record);
     }
 
-    /** 파일 선택 결과는 화면이 만들어지기 전에 올 수도 있다. */
+    /** 권한 요청 결과는 화면이 만들어지기 전에 올 수도 있다. */
     private RecordViewModel viewModel() {
         if (viewModel == null) viewModel = new ViewModelProvider(this).get(RecordViewModel.class);
         return viewModel;
@@ -66,12 +59,7 @@ public class RecordFragment extends Fragment {
                 .addCallback(getViewLifecycleOwner(), confirmBack);
         binding.backButton.setOnClickListener(v ->
                 requireActivity().getOnBackPressedDispatcher().onBackPressed());
-        binding.recordTab.setOnClickListener(v -> viewModel.importTab.setValue(false));
-        binding.importTab.setOnClickListener(v -> viewModel.importTab.setValue(true));
-        binding.mainButton.setOnClickListener(v -> {
-            if (Boolean.TRUE.equals(viewModel.importTab.getValue())) pickFile();
-            else toggleRecording();
-        });
+        binding.mainButton.setOnClickListener(v -> toggleRecording());
         binding.pauseButton.setOnClickListener(v -> toggleRecording());
         binding.redoButton.setOnClickListener(v -> confirmDiscard(recorder::discard));
         binding.doneButton.setOnClickListener(v -> viewModel.finish());
@@ -86,8 +74,6 @@ public class RecordFragment extends Fragment {
         viewModel.nickname.get().observe(getViewLifecycleOwner(), own -> showNickname(me.getMe().getValue()));
         viewModel.nickname.load(requireArguments().getString("exhibitId"));
 
-        viewModel.importTab.observe(getViewLifecycleOwner(), tab -> showState());
-        viewModel.getImporting().observe(getViewLifecycleOwner(), importing -> showState());
         recorder.getState().observe(getViewLifecycleOwner(), state -> showState());
         recorder.getElapsed().observe(getViewLifecycleOwner(), elapsed ->
                 binding.timeText.setText(Formats.duration(elapsed)));
@@ -130,14 +116,6 @@ public class RecordFragment extends Fragment {
         }
     }
 
-    private void pickFile() {
-        try {
-            filePicker.launch("audio/*");
-        } catch (ActivityNotFoundException e) {
-            viewModel.showError(R.string.record_no_file_app);
-        }
-    }
-
     private void confirmDiscard(Runnable onDiscard) {
         viewModel.recorder.pause();
         new MaterialAlertDialogBuilder(requireContext())
@@ -152,8 +130,6 @@ public class RecordFragment extends Fragment {
 
     private void showState() {
         VoiceRecorder.State state = viewModel.recorder.getState().getValue();
-        boolean importTab = Boolean.TRUE.equals(viewModel.importTab.getValue());
-        boolean importing = Boolean.TRUE.equals(viewModel.getImporting().getValue());
         boolean full = viewModel.recorder.isFull();
         boolean idle = state == VoiceRecorder.State.IDLE;
         boolean recording = state == VoiceRecorder.State.RECORDING;
@@ -161,21 +137,13 @@ public class RecordFragment extends Fragment {
 
         confirmBack.setEnabled(!idle);
         binding.getRoot().setKeepScreenOn(recording);
-        binding.recordTab.setSelected(!importTab);
-        binding.importTab.setSelected(importTab);
-        // 녹음한 것이 있는 동안에는 탭을 바꾸지 않는다
-        setEnabled(binding.importTab, idle);
-        setEnabled(binding.recordTab, !importing);
         setEnabled(binding.redoButton, !idle);
         setEnabled(binding.pauseButton, !idle && !full);
         setEnabled(binding.doneButton, !idle);
 
         int hint;
         int action;
-        if (importTab) {
-            hint = importing ? R.string.record_importing : R.string.record_import_hint;
-            action = R.string.record_import;
-        } else if (recording) {
+        if (recording) {
             hint = R.string.record_hint_recording;
             action = R.string.record_pause;
         } else if (idle) {
@@ -187,14 +155,9 @@ public class RecordFragment extends Fragment {
         }
         binding.hintText.setText(hint);
         binding.mainButton.setContentDescription(getString(action));
-        binding.mainButton.setImageResource(
-                importTab ? R.drawable.ic_upload_large : R.drawable.ic_mic_large);
         binding.mainButton.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(
                 requireContext(), recording ? R.color.daechu_light : R.color.daechu)));
-        binding.mainButton.setEnabled(!importing && !full);
-        binding.importProgress.setVisibility(importing ? View.VISIBLE : View.GONE);
-        binding.timeText.setVisibility(importTab ? View.INVISIBLE : View.VISIBLE);
-        binding.controls.setVisibility(importTab ? View.INVISIBLE : View.VISIBLE);
+        binding.mainButton.setEnabled(!full);
 
         int pauseLabel = paused ? R.string.record_resume : R.string.record_pause;
         binding.pauseButton.setImageResource(paused ? R.drawable.ic_mic : R.drawable.ic_pause);
@@ -212,7 +175,6 @@ public class RecordFragment extends Fragment {
         args.putString("exhibitId", requireArguments().getString("exhibitId"));
         args.putString("audioPath", recording.file.getAbsolutePath());
         args.putLong("durationMs", recording.durationMs);
-        args.putBoolean("imported", recording.imported);
         nav.navigate(R.id.recordConfirmFragment, args);
     }
 }

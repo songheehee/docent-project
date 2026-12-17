@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.scsa.docent.capsule.CapsuleAlarms;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Memory;
@@ -83,6 +84,7 @@ public class ExhibitViewModel extends ViewModel {
             @Override
             public void onSuccess(Void data) {
                 deleted.setValue(true);
+                CapsuleAlarms.sync();
             }
 
             @Override

@@ -46,60 +46,21 @@
             android:visibility="invisible"
             tools:visibility="visible">
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="170dp"
-                android:background="@drawable/bg_photo"
-                android:clipToOutline="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="70dp"
-                        android:layout_height="70dp"
-                        android:background="@drawable/bg_avatar"
-                        android:backgroundTint="@color/hanji_light"
-                        android:importantForAccessibility="no"
-                        android:padding="19dp"
-                        android:src="@drawable/ic_lock"
-                        app:tint="@color/daechu" />
-
-                    <TextView
-                        style="@style/Widget.Remuse.Tag"
-                        android:layout_marginTop="10dp"
-                        android:backgroundTint="@color/hanji_light"
-                        android:text="@string/capsule_tag" />
-                </LinearLayout>
-            </FrameLayout>
-
             <TextView
                 android:id="@+id/titleText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
                 android:gravity="center"
                 android:textAppearance="@style/Text.Remuse.Title"
                 tools:text="스무 살의 송희에게" />
 
-            <TextView
-                android:id="@+id/countText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
-                android:textAppearance="@style/Text.Remuse.Sub"
-                tools:text="추억 1개가 잠겨 있어요" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_card"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_photo"
                 android:gravity="center"
+                android:minHeight="200dp"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -107,27 +68,21 @@
                     android:id="@+id/daysText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:maxLines="1"
                     android:textAppearance="@style/Text.Remuse.Title"
                     android:textColor="@color/daechu"
-                    android:textSize="40sp"
-                    tools:text="7,016일" />
+                    android:textSize="52sp"
+                    tools:text="D-30" />
 
                 <TextView
                     android:id="@+id/dateText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
                     android:textAppearance="@style/Text.Remuse.Body"
                     tools:text="2046년 3월 2일에 열려요" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:text="@string/capsule_hint"
-                android:textAppearance="@style/Text.Remuse.Sub" />
 
             <TextView
                 android:id="@+id/memoriesLabel"

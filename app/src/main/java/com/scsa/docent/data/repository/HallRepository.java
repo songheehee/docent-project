@@ -49,8 +49,8 @@ public interface HallRepository {
     /** ADMIN: 구성원 내보내기 */
     void removeMember(String hallId, String userId, ResultCallback<Void> callback);
 
-    /** 전시관 나가기 (마지막 관리자는 나갈 수 없음) */
-    void leaveHall(String hallId, ResultCallback<Void> callback);
+    /** 전시관 나가기 (마지막 관리자는 나갈 수 없음). deleteMemories 면 내가 남긴 추억도 지운다 */
+    void leaveHall(String hallId, boolean deleteMemories, ResultCallback<Void> callback);
 
     // ── 주인공 (앱을 쓰지 않는 대상) ──
 

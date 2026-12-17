@@ -110,8 +110,8 @@ public class HallSettingsViewModel extends ViewModel {
         }
     }
 
-    void leave() {
-        if (start()) halls.leaveHall(hallId, then(done -> left.setValue(true)));
+    void leave(boolean deleteMemories) {
+        if (start()) halls.leaveHall(hallId, deleteMemories, then(done -> left.setValue(true)));
     }
 
     private boolean start() {

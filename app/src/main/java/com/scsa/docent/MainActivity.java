@@ -46,11 +46,11 @@ public class MainActivity extends AppCompatActivity {
 
     /** 로그인 없이 보는 화면 */
     private static final List<Integer> AUTH_SCREENS =
-            Arrays.asList(R.id.loginFragment, R.id.signupFragment, R.id.passwordResetFragment);
+            Arrays.asList(R.id.loginFragment, R.id.signupFragment);
     private static final String PENDING_EXHIBIT = "pendingExhibit";
 
     private ActivityMainBinding binding;
-    /** 로그인이 만료되기 전에 확인하던 태그의 전시품. 다시 로그인해서 홈에 오면 이어서 연다. */
+    /** 로그인하기 전에 읽은 태그의 전시품. 로그인해서 홈에 오면 이어서 연다. */
     private String pendingExhibitId;
     private boolean night;
     private NavController nav;
@@ -176,11 +176,13 @@ public class MainActivity extends AppCompatActivity {
         if (exhibitId != null) openTag(exhibitId);
     }
 
-    /** 로그인하지 않았어도 방문자로 바로 추억을 남길 수 있다 (뒤로 가면 로그인 화면) */
     private void openTag(String exhibitId) {
+        if (!ServiceLocator.authRepository().isLoggedIn()) {
+            pendingExhibitId = exhibitId;
+            return;
+        }
         NavDestination current = nav.getCurrentDestination();
-        List<Integer> from = ServiceLocator.authRepository().isLoggedIn() ? TAG_OPENS_FROM : AUTH_SCREENS;
-        if (current != null && from.contains(current.getId())) {
+        if (current != null && TAG_OPENS_FROM.contains(current.getId())) {
             TagNavigation.open(nav, exhibitId);
         }
     }

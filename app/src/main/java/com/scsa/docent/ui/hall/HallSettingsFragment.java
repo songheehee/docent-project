@@ -58,8 +58,7 @@ public class HallSettingsFragment extends Fragment {
         });
         binding.infoRow.setOnClickListener(v -> HallNameDialog.show(
                 requireContext(), viewModel.getHall().getValue(), viewModel::updateName));
-        binding.leaveButton.setOnClickListener(v -> confirm(R.string.settings_leave_title,
-                getString(R.string.settings_leave_body), R.string.settings_leave_confirm, viewModel::leave));
+        binding.leaveButton.setOnClickListener(v -> confirmLeave());
 
         viewModel.getHall().observe(getViewLifecycleOwner(), this::showHall);
         viewModel.getMembers().observe(getViewLifecycleOwner(), members -> showMembers());
@@ -207,6 +206,17 @@ public class HallSettingsFragment extends Fragment {
         args.putString("exhibitId", m.getExhibitId());
         args.putString("memoryId", m.getId());
         nav.navigate(R.id.playerFragment, args);
+    }
+
+    /** 내 추억을 남길지 지울지 고르고 나간다. */
+    private void confirmLeave() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.settings_leave_title)
+                .setMessage(R.string.settings_leave_body)
+                .setPositiveButton(R.string.settings_leave_keep, (dialog, which) -> viewModel.leave(false))
+                .setNegativeButton(R.string.settings_leave_delete, (dialog, which) -> viewModel.leave(true))
+                .setNeutralButton(R.string.cancel, null)
+                .show();
     }
 
     private void confirm(@StringRes int title, String body, @StringRes int action, Runnable onConfirm) {
