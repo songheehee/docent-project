@@ -15,6 +15,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.MainActivity;
 import com.scsa.docent.R;
 import com.scsa.docent.databinding.FragmentMyBinding;
+import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.util.ImageUtil;
 
@@ -38,10 +39,7 @@ public class MyFragment extends Fragment {
         meViewModel = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
         meViewModel.getMe().observe(getViewLifecycleOwner(), me -> {
             if (me == null) return;
-            binding.textNickname.setText(me.getNickname());
-            boolean hasName = me.getName() != null && !me.getName().isEmpty();
-            binding.textName.setText(hasName ? me.getName() : "");
-            binding.textName.setVisibility(hasName ? View.VISIBLE : View.GONE);
+            binding.textName.setText(Formats.displayName(me));
             ImageUtil.loadAvatar(binding.imageAvatar, me.getPhotoUrl());
         });
         meViewModel.refresh();
