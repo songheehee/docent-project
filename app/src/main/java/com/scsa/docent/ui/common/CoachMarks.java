@@ -8,6 +8,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,52 +19,81 @@ import android.widget.FrameLayout;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
+import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.App;
 import com.scsa.docent.R;
 import com.scsa.docent.databinding.ViewCoachBubbleBinding;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * 화면 안내. 화면을 어둡게 덮고 버튼을 하나씩 밝히며 설명한다.
- * 화면마다 처음 들어갔을 때 한 번 뜨고, 마이의 사용 가이드를 누르면 모든 화면의 안내가 다시 뜬다.
+ * 사용 가이드. 화면을 어둡게 덮고 버튼을 하나씩 밝히며 설명한다.
+ * 홈에서 시작해 예시 전시관(GuideSample)의 화면들을 저절로 차례로 열고, 끝나면 홈으로 돌아온다.
+ * 처음 홈에 왔을 때 한 번 뜨고, 마이페이지의 사용 가이드를 누르면 다시 뜬다.
  */
 @SuppressLint("ViewConstructor")
 public final class CoachMarks extends FrameLayout {
-    public static final String HOME = "home";
-    public static final String HALL = "hall";
-    /** 전시관에 첫 전시품이 생겼을 때. 전시관 안내와 겹치면 다음에 들어올 때 뜬다 */
-    public static final String HALL_EXHIBIT = "hallExhibit";
-    public static final String REGISTER = "register";
-    public static final String EXHIBIT = "exhibit";
 
-    /** 안내 한 장. target 이 없으면 화면 가운데에 설명만 보여준다. */
-    public static final class Step {
-        @Nullable private final Supplier<View> target;
-        @StringRes private final int title;
-        @StringRes private final int body;
+    /** 안내하는 화면. 적힌 순서대로 넘어간다. {제목, 설명} 순서는 각 화면이 넘기는 버튼 순서와 같다. */
+    public enum Screen {
+        HOME(R.id.homeFragment, new int[][]{
+                {R.string.guide_home_welcome_title, R.string.guide_home_welcome_body},
+                {R.string.guide_home_create_title, R.string.guide_home_create_body},
+                {R.string.guide_home_join_title, R.string.guide_home_join_body},
+                {R.string.guide_home_nfc_title, R.string.guide_home_nfc_body},
+                {R.string.guide_home_gallery_title, R.string.guide_home_gallery_body},
+                {R.string.guide_home_my_title, R.string.guide_home_my_body}}),
+        HALL(R.id.hallFragment, new int[][]{
+                {R.string.guide_hall_exhibit_title, R.string.guide_hall_exhibit_body},
+                {R.string.guide_hall_settings_title, R.string.guide_hall_settings_body},
+                {R.string.guide_hall_add_title, R.string.guide_hall_add_body}}),
+        REGISTER(R.id.exhibitRegisterFragment, new int[][]{
+                {R.string.guide_register_photo_title, R.string.guide_register_photo_body},
+                {R.string.guide_register_private_title, R.string.guide_register_private_body},
+                {R.string.guide_register_capsule_title, R.string.guide_register_capsule_body},
+                {R.string.guide_register_next_title, R.string.guide_register_next_body}}),
+        EXHIBIT(R.id.exhibitFragment, new int[][]{
+                {R.string.guide_exhibit_record_title, R.string.guide_exhibit_record_body},
+                {R.string.guide_exhibit_list_title, R.string.guide_exhibit_list_body},
+                {R.string.guide_exhibit_more_title, R.string.guide_exhibit_more_body}});
 
-        public Step(@Nullable Supplier<View> target, @StringRes int title, @StringRes int body) {
-            this.target = target;
-            this.title = title;
-            this.body = body;
+        private final int destination;
+        private final int[][] texts;
+
+        Screen(int destination, int[][] texts) {
+            this.destination = destination;
+            this.texts = texts;
         }
 
+        /** 다음 화면. 마지막이면 null */
         @Nullable
-        private View findTarget() {
-            View view = target == null ? null : target.get();
-            return view != null && view.isShown() && view.getWidth() > 0 ? view : null;
+        private Screen next() {
+            return ordinal() + 1 < values().length ? values()[ordinal() + 1] : null;
+        }
+
+        /** 앞 화면들에서 보여준 장수 */
+        private int offset() {
+            int sum = 0;
+            for (Screen s : values()) if (s.ordinal() < ordinal()) sum += s.texts.length;
+            return sum;
+        }
+
+        private static int total() {
+            int sum = 0;
+            for (Screen s : values()) sum += s.texts.length;
+            return sum;
         }
     }
 
@@ -71,11 +101,13 @@ public final class CoachMarks extends FrameLayout {
     /** 로그아웃해도 지워지지 않게 로그인 정보와 따로 둔다 */
     private static final String PREFS = "remuse_guide";
     private static final int DIM = 0xCC1A140F;
-    /** 화면이 바뀌고 목록이 그려질 때까지 기다린다 */
+    /** 새 화면을 보여주는 동안에는 옅게 덮는다 */
+    private static final int DIM_MOVING = 0x4D1A140F;
+    /** 홈이 그려질 때까지 기다리는 시간 */
     private static final long DELAY_MS = 400;
+    /** 다음 화면으로 넘어가면 설명하기 전에 새 화면을 잠시 보여주는 시간 */
+    private static final long SCREEN_MS = 500;
 
-    private final String screen;
-    private final List<Step> steps;
     private final ViewCoachBubbleBinding bubble;
     private final Paint border = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path dim = new Path();
@@ -93,56 +125,96 @@ public final class CoachMarks extends FrameLayout {
             finish();
         }
     };
+    private final Runnable begin = this::begin;
+    private Screen screen;
+    private List<Supplier<View>> targets;
+    private NavController nav;
+    private LifecycleOwner owner;
     private int index;
+    /** 다음 화면이 그려지기를 기다리는 중. 어둡게 덮은 채로 누르지 못하게 한다 */
+    private boolean moving;
+    /** 안내가 스스로 다음 화면을 여는 중. 이때는 앞 화면이 사라져도 덮개를 남긴다 */
+    private boolean opening;
 
     // ---- 띄우기 ----
 
-    /** 이 폰에서 이 계정으로 이 화면의 안내를 끝까지 보거나 건너뛴 적이 없으면 띄운다. */
-    public static void showOnce(Fragment fragment, String screen, List<Step> steps) {
-        View view = fragment.getView();
-        String key = key(screen);
-        if (view == null || key == null || prefs().getBoolean(key, false)) return;
+    /** 홈에서 부른다. 이 폰에서 이 계정으로 끝까지 보거나 건너뛴 적이 없으면 시작한다. */
+    public static void startOnce(Fragment home, List<Supplier<View>> targets) {
+        View view = home.getView();
+        if (view == null || !isNeeded()) return;
         view.postDelayed(() -> {
-            if (fragment.getView() == view && !prefs().getBoolean(key, false)) {
-                attach(fragment, screen, steps);
+            if (home.getView() == view && isNeeded() && find(home) == null) {
+                show(home, Screen.HOME, targets);
             }
         }, DELAY_MS);
     }
 
-    /** 모든 화면의 안내가 다음에 들어갈 때 다시 뜨게 한다. */
-    public static void reset() {
-        SharedPreferences.Editor edit = prefs().edit();
-        for (String s : new String[]{HOME, HALL, HALL_EXHIBIT, REGISTER, EXHIBIT}) {
-            String key = key(s);
-            if (key != null) edit.remove(key);
-        }
-        edit.apply();
+    /** 예시로 연 화면에서 부른다. 앞 화면에서 덮은 것을 이어 쓴다. */
+    public static void continueTour(Fragment fragment, Screen screen, List<Supplier<View>> targets) {
+        CoachMarks marks = find(fragment);
+        if (marks != null && marks.screen == screen) return;
+        show(fragment, screen, targets);
     }
 
-    private static void attach(Fragment fragment, String screen, List<Step> all) {
-        ViewGroup content = fragment.requireActivity().findViewById(android.R.id.content);
-        if (content.findViewWithTag(TAG) != null) return;
-        // 지금 화면에 없는 버튼(권한이 없거나 목록이 비었을 때)은 건너뛴다
-        List<Step> steps = new ArrayList<>();
-        for (Step step : all) {
-            if (step.target == null || step.findTarget() != null) steps.add(step);
-        }
-        if (steps.isEmpty()) return;
+    /** 다음에 홈에 가면 처음부터 다시 보여준다. */
+    public static void reset() {
+        String key = key();
+        if (key != null) prefs().edit().remove(key).apply();
+    }
 
-        CoachMarks marks = new CoachMarks(fragment.requireContext(), screen, steps);
-        content.addView(marks, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        hideBehind(content, true);
-        LifecycleOwner owner = fragment.getViewLifecycleOwner();
-        fragment.requireActivity().getOnBackPressedDispatcher().addCallback(owner, marks.closeOnBack);
-        // 안내 도중 태그를 대는 등 다른 화면으로 넘어가면 함께 사라지고, 다음에 다시 뜬다
-        owner.getLifecycle().addObserver(new DefaultLifecycleObserver() {
+    private static boolean isNeeded() {
+        String key = key();
+        return key != null && !prefs().getBoolean(key, false);
+    }
+
+    @Nullable
+    private static CoachMarks find(Fragment fragment) {
+        return fragment.requireActivity().findViewById(android.R.id.content).findViewWithTag(TAG);
+    }
+
+    private static void show(Fragment fragment, Screen screen, List<Supplier<View>> targets) {
+        CoachMarks marks = find(fragment);
+        if (marks == null) {
+            marks = new CoachMarks(fragment.requireContext());
+            ViewGroup content = fragment.requireActivity().findViewById(android.R.id.content);
+            content.addView(marks, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            hideBehind(content, true);
+        }
+        marks.enter(fragment, screen, targets);
+    }
+
+    private void enter(Fragment fragment, Screen newScreen, List<Supplier<View>> newTargets) {
+        bubble.getRoot().setVisibility(INVISIBLE);
+        opening = false;
+        screen = newScreen;
+        targets = newTargets;
+        index = 0;
+        nav = NavHostFragment.findNavController(fragment);
+        LifecycleOwner view = fragment.getViewLifecycleOwner();
+        owner = view;
+        closeOnBack.remove();
+        fragment.requireActivity().getOnBackPressedDispatcher().addCallback(view, closeOnBack);
+        // 안내 도중 태그를 대는 등 다른 화면으로 넘어가면 함께 사라진다
+        view.getLifecycle().addObserver(new DefaultLifecycleObserver() {
             @Override
             public void onDestroy(@NonNull LifecycleOwner o) {
-                marks.remove();
+                if (owner == view && !opening) remove();
             }
         });
-        marks.showStep(0);
+        moving = true;
+        removeCallbacks(begin);
+        // 홈은 이미 기다렸다
+        postDelayed(begin, newScreen == Screen.HOME ? 0 : SCREEN_MS);
+    }
+
+    private void begin() {
+        removeCallbacks(begin);
+        if (!moving || opening || !isAttachedToWindow()
+                || owner.getLifecycle().getCurrentState() == Lifecycle.State.DESTROYED) return;
+        moving = false;
+        bubble.getRoot().setVisibility(VISIBLE);
+        showStep(0);
     }
 
     /** 화면 읽기 기능이 덮인 화면을 읽지 않게 한다. */
@@ -156,17 +228,15 @@ public final class CoachMarks extends FrameLayout {
     }
 
     @Nullable
-    private static String key(String screen) {
+    private static String key() {
         String userId = App.getInstance().getUserId();
-        return userId == null ? null : userId + "/" + screen;
+        return userId == null ? null : userId + "/tour";
     }
 
     // ---- 화면 ----
 
-    private CoachMarks(Context context, String screen, List<Step> steps) {
+    private CoachMarks(Context context) {
         super(context);
-        this.screen = screen;
-        this.steps = steps;
         setTag(TAG);
         setWillNotDraw(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -185,22 +255,43 @@ public final class CoachMarks extends FrameLayout {
     }
 
     private void next() {
-        if (index + 1 < steps.size()) showStep(index + 1);
+        if (moving) return;
+        if (index + 1 < screen.texts.length) showStep(index + 1);
+        else if (screen.next() != null) open(screen.next());
         else finish();
+    }
+
+    /** 앞의 예시 화면은 지우고 연다. 언제 그만두어도 홈으로 돌아간다. */
+    private void open(Screen next) {
+        opening = true;
+        moving = true;
+        bubble.getRoot().setVisibility(INVISIBLE);
+        invalidate();
+        Bundle args = new Bundle();
+        args.putString("hallId", GuideSample.ID);
+        if (next == Screen.EXHIBIT) args.putString("exhibitId", GuideSample.ID);
+        nav.navigate(next.destination, args, new NavOptions.Builder()
+                .setPopUpTo(Screen.HOME.destination, false).build());
+    }
+
+    /** 지금 설명하는 버튼. 설명만 있거나 화면에 없으면 null */
+    @Nullable
+    private View findTarget() {
+        Supplier<View> target = targets.get(index);
+        View view = target == null ? null : target.get();
+        return view != null && view.isShown() && view.getWidth() > 0 ? view : null;
     }
 
     private void showStep(int newIndex) {
         index = newIndex;
-        Step step = steps.get(newIndex);
-        boolean last = newIndex == steps.size() - 1;
-        bubble.titleText.setText(step.title);
-        bubble.bodyText.setText(step.body);
+        boolean last = newIndex == screen.texts.length - 1 && screen.next() == null;
+        bubble.titleText.setText(screen.texts[newIndex][0]);
+        bubble.bodyText.setText(screen.texts[newIndex][1]);
         bubble.countText.setText(getResources().getString(
-                R.string.guide_count, newIndex + 1, steps.size()));
-        bubble.countText.setVisibility(steps.size() == 1 ? INVISIBLE : VISIBLE);
+                R.string.guide_count, screen.offset() + newIndex + 1, Screen.total()));
         bubble.skipButton.setVisibility(last ? GONE : VISIBLE);
         bubble.nextButton.setText(last ? R.string.guide_done : R.string.guide_next);
-        View target = step.findTarget();
+        View target = findTarget();
         if (target != null) {
             target.requestRectangleOnScreen(
                     new Rect(0, 0, target.getWidth(), target.getHeight()), true);
@@ -209,9 +300,10 @@ public final class CoachMarks extends FrameLayout {
     }
 
     private void finish() {
-        String key = key(screen);
+        String key = key();
         if (key != null) prefs().edit().putBoolean(key, true).apply();
         remove();
+        if (screen != Screen.HOME) nav.popBackStack(Screen.HOME.destination, false);
     }
 
     private void remove() {
@@ -236,7 +328,14 @@ public final class CoachMarks extends FrameLayout {
 
     /** 목록을 다시 불러와 버튼이 움직여도 밝은 자리와 말풍선이 따라간다. */
     private void followTarget() {
-        View target = steps.get(index).findTarget();
+        if (moving) {
+            if (!hole.isEmpty()) {
+                hole.setEmpty();
+                invalidate();
+            }
+            return;
+        }
+        View target = findTarget();
         measured.setEmpty();
         if (target != null) {
             getLocationInWindow(here);
@@ -283,7 +382,7 @@ public final class CoachMarks extends FrameLayout {
         if (!hole.isEmpty()) dim.addRoundRect(hole, radius, radius, Path.Direction.CW);
         canvas.save();
         canvas.clipPath(dim);
-        canvas.drawColor(DIM);
+        canvas.drawColor(moving ? DIM_MOVING : DIM);
         canvas.restore();
         if (!hole.isEmpty()) canvas.drawRoundRect(hole, radius, radius, border);
     }

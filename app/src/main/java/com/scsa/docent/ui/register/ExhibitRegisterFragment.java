@@ -26,6 +26,7 @@ import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Dates;
 import com.scsa.docent.ui.common.HallColors;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.util.UiUtil;
 
@@ -34,6 +35,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** 10. 전시품 등록. exhibitId 를 받으면 그 전시품을 수정한다. 사진은 수정할 때 바꿀 수 없다. */
 public class ExhibitRegisterFragment extends Fragment {
@@ -93,22 +95,21 @@ public class ExhibitRegisterFragment extends Fragment {
         if (exhibitId != null) binding.titleText.setText(R.string.title_exhibit_edit);
 
         observe(vm, nav);
+        if (GuideSample.is(hallId)) {
+            CoachMarks.continueTour(this, CoachMarks.Screen.REGISTER, guideTargets());
+            return;
+        }
         vm.loadMembers(hallId);
         if (exhibitId != null) vm.loadOriginal(exhibitId);
-        else CoachMarks.showOnce(this, CoachMarks.REGISTER, guide());
     }
 
-    /** 처음 등록하는 사람에게 밝혀서 알려 줄 곳들 */
-    private List<CoachMarks.Step> guide() {
+    /** 사용 가이드에서 차례로 밝힐 곳들 */
+    private List<Supplier<View>> guideTargets() {
         return Arrays.asList(
-                new CoachMarks.Step(() -> binding.photoBox,
-                        R.string.guide_register_photo_title, R.string.guide_register_photo_body),
-                new CoachMarks.Step(() -> (View) binding.privateSwitch.getParent(),
-                        R.string.guide_register_private_title, R.string.guide_register_private_body),
-                new CoachMarks.Step(() -> (View) binding.capsuleSwitch.getParent(),
-                        R.string.guide_register_capsule_title, R.string.guide_register_capsule_body),
-                new CoachMarks.Step(() -> binding.nextButton,
-                        R.string.guide_register_next_title, R.string.guide_register_next_body));
+                () -> binding.photoBox,
+                () -> binding.privateRow,
+                () -> binding.capsuleRow,
+                () -> binding.nextButton);
     }
 
     private void showPhotoSheet() {

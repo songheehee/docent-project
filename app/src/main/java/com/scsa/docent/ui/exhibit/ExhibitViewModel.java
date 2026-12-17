@@ -13,6 +13,7 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.di.ServiceLocator;
+import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.LiveDataCallback;
 
 import java.util.List;
@@ -72,6 +73,11 @@ public class ExhibitViewModel extends ViewModel {
     }
 
     void load(String exhibitId) {
+        if (GuideSample.is(exhibitId)) {
+            exhibit.setValue(GuideSample.exhibit());
+            memories.setValue(GuideSample.memories());
+            return;
+        }
         ServiceLocator.exhibitRepository().getExhibit(exhibitId, new ResultCallback<>() {
             @Override
             public void onSuccess(Exhibit data) {
