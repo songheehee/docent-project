@@ -2,6 +2,9 @@ package com.scsa.docent.ui.hall;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -13,9 +16,12 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.data.model.Member;
 import com.scsa.docent.databinding.FragmentHallBinding;
 import com.scsa.docent.ui.common.CoachMarks;
+import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.GuideSample;
+import com.scsa.docent.util.ImageUtil;
 
 import java.util.Arrays;
 import java.util.List;
@@ -45,6 +51,8 @@ public class HallFragment extends Fragment {
 
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.settingsButton.setOnClickListener(v -> openWithHall(R.id.hallSettingsFragment));
+        binding.memberRow.setOnClickListener(v -> openWithHall(R.id.hallMembersFragment));
+        viewModel.getMembers().observe(getViewLifecycleOwner(), this::showMembers);
         binding.addButton.setOnClickListener(v -> openWithHall(R.id.exhibitRegisterFragment));
 
         viewModel.getHall().observe(getViewLifecycleOwner(), this::showHall);
@@ -75,15 +83,45 @@ public class HallFragment extends Fragment {
     private List<Supplier<View>> guideTargets() {
         return Arrays.asList(
                 () -> binding.exhibitList.getChildAt(0),
+                () -> binding.memberRow,
                 () -> binding.settingsButton,
                 () -> binding.addButton);
     }
 
     private void showHall(Hall hall) {
         binding.tagText.setText(getString(R.string.hall_tag, hall.getMemberCount()));
-        binding.tagText.setVisibility(View.VISIBLE);
+        binding.memberRow.setContentDescription(getString(R.string.members_title) + ", " + binding.tagText.getText());
         binding.nameText.setText(hall.getName());
         binding.settingsButton.setVisibility(View.VISIBLE);
+    }
+
+    private void showMembers(List<Member> members) {
+        LinearLayout stack = binding.avatars;
+        stack.removeAllViews();
+        float density = getResources().getDisplayMetrics().density;
+        int size = Math.round(32 * density);
+        int shown = Math.min(3, members.size());
+        for (int i = 0; i < shown; i++) {
+            Member member = members.get(i);
+            View avatar;
+            if (member.getPhotoUrl() != null && !member.getPhotoUrl().isEmpty()) {
+                ImageView photo = new ImageView(requireContext());
+                ImageUtil.loadAvatar(photo, member.getPhotoUrl());
+                avatar = photo;
+            } else {
+                TextView initial = new TextView(requireContext());
+                initial.setText(Formats.initial(member.getNickname()));
+                initial.setTextAppearance(R.style.Text_Remuse_Label);
+                initial.setGravity(android.view.Gravity.CENTER);
+                initial.setBackgroundResource(R.drawable.bg_avatar);
+                initial.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                        requireContext().getColor(i % 2 == 0 ? R.color.card_ssuk : R.color.card_daechu)));
+                avatar = initial;
+            }
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+            if (i > 0) params.setMarginStart(-Math.round(7 * density));
+            stack.addView(avatar, params);
+        }
     }
 
     private void showMessage(@Nullable String message) {
@@ -107,6 +145,10 @@ public class HallFragment extends Fragment {
     private void openWithHall(int destination) {
         Bundle args = new Bundle();
         args.putString("hallId", hallId);
+        Hall hall = viewModel.getHall().getValue();
+        if (destination == R.id.exhibitRegisterFragment && hall != null) {
+            args.putString("hallColor", hall.getColor());
+        }
         nav.navigate(destination, args);
     }
 }

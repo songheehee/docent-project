@@ -57,6 +57,7 @@ public final class CoachMarks extends FrameLayout {
                 {R.string.guide_home_my_title, R.string.guide_home_my_body}}),
         HALL(R.id.hallFragment, new int[][]{
                 {R.string.guide_hall_exhibit_title, R.string.guide_hall_exhibit_body},
+                {R.string.guide_hall_members_title, R.string.guide_hall_members_body},
                 {R.string.guide_hall_settings_title, R.string.guide_hall_settings_body},
                 {R.string.guide_hall_add_title, R.string.guide_hall_add_body}}),
         REGISTER(R.id.exhibitRegisterFragment, new int[][]{
