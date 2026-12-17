@@ -66,7 +66,6 @@ public interface ApiService {
     @Multipart
     @POST("/api/halls")
     Call<Hall> createHall(@Part("name") RequestBody name,
-                          @Part("category") RequestBody category,
                           @Part("nickname") RequestBody nickname,
                           @Part MultipartBody.Part cover);
 
@@ -138,7 +137,6 @@ public interface ApiService {
                                 @Part MultipartBody.Part photo,
                                 @Part("title") RequestBody title,
                                 @Part("description") RequestBody description,
-                                @Part("kind") RequestBody kind,
                                 @Part("privateExhibit") RequestBody privateExhibit,
                                 @Part("openDate") RequestBody openDate,
                                 @Part("recipientId") RequestBody recipientId,
@@ -165,13 +163,12 @@ public interface ApiService {
 
     // ───────── ⑥⑦ 추억 ─────────
 
-    /** 구성원 추억 남기기 (VOICE / SOUND / IMPORTED) */
+    /** 구성원 추억 남기기 */
     @Multipart
     @POST("/api/exhibits/{exhibitId}/memories")
     Call<Memory> addMemory(@Path("exhibitId") String exhibitId,
                            @Part MultipartBody.Part audio,
                            @Part("durationMs") RequestBody durationMs,
-                           @Part("type") RequestBody type,
                            @Part("title") RequestBody title);
 
     /** 방문자 추억 남기기 (이름 + 녹음만) */

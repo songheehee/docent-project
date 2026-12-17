@@ -26,7 +26,6 @@ public class RemoteExhibitRepository implements ExhibitRepository {
                 RemoteCall.jpeg("photo", photoJpeg),
                 RemoteCall.text(form.title),
                 RemoteCall.text(form.description),
-                RemoteCall.text(form.kind),
                 RemoteCall.text(String.valueOf(form.privateExhibit)),
                 RemoteCall.text(form.openDate),
                 RemoteCall.text(form.recipientId),

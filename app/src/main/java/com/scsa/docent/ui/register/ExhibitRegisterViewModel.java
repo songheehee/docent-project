@@ -36,8 +36,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
 
     /** 수정할 때는 서버에 있는 사진 주소 */
     final MutableLiveData<String> photoPath;
-    /** 예전에 정한 값. 이제 고르지 않지만 수정할 때 그대로 돌려보낸다 */
-    private final MutableLiveData<String> kind;
     private final MutableLiveData<String> recipientId;
     private final MutableLiveData<ArrayList<String>> subjectUserIds;
     private final MutableLiveData<ArrayList<String>> subjectIds;
@@ -62,7 +60,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         super(app);
         this.state = state;
         photoPath = state.getLiveData("photoPath", null);
-        kind = state.getLiveData("kind", Exhibit.KIND_PHOTO);
         isPrivate = state.getLiveData("isPrivate", false);
         isCapsule = state.getLiveData("isCapsule", false);
         openDate = state.getLiveData("openDate", null);
@@ -127,7 +124,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
             public void onSuccess(Exhibit e) {
                 if (Boolean.TRUE.equals(filled.getValue())) return;
                 photoPath.setValue(e.isLocked() ? e.getBlurPhotoUrl() : e.getPhotoUrl());
-                kind.setValue(e.getKind());
                 isPrivate.setValue(e.isPrivateExhibit());
                 isCapsule.setValue(e.getOpenDate() != null);
                 openDate.setValue(e.getOpenDate());
@@ -238,7 +234,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         ExhibitForm form = new ExhibitForm();
         form.title = title;
         form.description = description;
-        form.kind = kind.getValue();
         form.privateExhibit = onlyMe;
         form.openDate = capsule ? openDate.getValue() : null;
         // 나만보기는 다른 사람이 볼 수 없으므로 받는 사람도 없다

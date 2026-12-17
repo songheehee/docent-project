@@ -16,7 +16,6 @@ public final class ExhibitRequests {
     public static class ExhibitForm {
         public String title;
         public String description;
-        public String kind = Exhibit.KIND_PHOTO;
         public boolean privateExhibit;
         public String openDate;       // "yyyy-MM-dd" 또는 null
         public String recipientId;    // 또는 null

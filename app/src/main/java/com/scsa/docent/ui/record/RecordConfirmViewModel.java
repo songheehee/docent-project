@@ -66,9 +66,8 @@ public class RecordConfirmViewModel extends AndroidViewModel {
         player.pause();
         error.setValue(null);
         saving.setValue(true);
-        String type = recording.imported ? Memory.TYPE_IMPORTED : Memory.TYPE_VOICE;
         ServiceLocator.memoryRepository().addMemory(exhibitId, recording.file, recording.durationMs,
-                type, title, new ResultCallback<>() {
+                title, new ResultCallback<>() {
                     @Override
                     public void onSuccess(Memory memory) {
                         saved.setValue(true);

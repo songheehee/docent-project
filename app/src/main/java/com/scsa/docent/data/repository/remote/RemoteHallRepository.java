@@ -1,7 +1,6 @@
 package com.scsa.docent.data.repository.remote;
 
 import com.scsa.docent.data.model.Hall;
-import com.scsa.docent.data.model.HallRequests;
 import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.HallRequests.NicknameRequest;
@@ -27,7 +26,7 @@ public class RemoteHallRepository implements HallRepository {
     @Override
     public void createHall(String name, String nickname, byte[] coverJpeg,
                            ResultCallback<Hall> callback) {
-        RemoteCall.enqueue(api.createHall(RemoteCall.text(name), RemoteCall.text(HallRequests.DEFAULT_CATEGORY),
+        RemoteCall.enqueue(api.createHall(RemoteCall.text(name),
                 RemoteCall.text(nickname), RemoteCall.jpeg("cover", coverJpeg)), callback);
     }
 

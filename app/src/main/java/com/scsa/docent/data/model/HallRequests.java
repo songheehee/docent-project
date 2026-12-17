@@ -6,13 +6,9 @@ public final class HallRequests {
     private HallRequests() {
     }
 
-    /** 앱에서는 전시관 종류를 쓰지 않지만 서버에는 꼭 보내야 해서 모두 같은 값을 보낸다. */
-    public static final String DEFAULT_CATEGORY = "전시관";
-
     /** 전시관 이름 수정 (ADMIN) */
     public static class HallInfoRequest {
         private final String name;
-        private final String category = DEFAULT_CATEGORY;
 
         public HallInfoRequest(String name) {
             this.name = name;

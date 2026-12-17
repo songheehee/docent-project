@@ -57,7 +57,7 @@ public class FakeStore {
     }
 
     private static final class MemoryRow {
-        String id, exhibitId, authorId, visitorName, title, type, createdAt;
+        String id, exhibitId, authorId, visitorName, title, createdAt;
         long durationMs;
         File audio; // 예시 추억은 null
     }
@@ -250,15 +250,15 @@ public class FakeStore {
 
     // ---- 추억 ----
 
-    Memory addMemory(String exhibitId, File audio, long durationMs, String type, String title) {
+    Memory addMemory(String exhibitId, File audio, long durationMs, String title) {
         requireReadable(exhibitId);
-        return toMemory(putMemory(newId("memory"), exhibitId, ME, null, title, type, durationMs,
+        return toMemory(putMemory(newId("memory"), exhibitId, ME, null, title, durationMs,
                 today.toString(), keep(audio)));
     }
 
     void addVisitorMemory(String exhibitId, File audio, long durationMs, String visitorName) {
         requireExhibit(exhibitId);
-        putMemory(newId("memory"), exhibitId, ME, visitorName, null, Memory.TYPE_VOICE,
+        putMemory(newId("memory"), exhibitId, ME, visitorName, null,
                 durationMs, today.toString(), keep(audio));
     }
 
@@ -436,7 +436,7 @@ public class FakeStore {
         }
         ExhibitForm f = e.form;
         return make(Exhibit.class, "id", e.id, "hallId", e.hallId, "title", f.title,
-                "description", locked ? null : f.description, "kind", f.kind,
+                "description", locked ? null : f.description,
                 "photoUrl", locked ? null : e.photoUrl, "privateExhibit", f.privateExhibit,
                 "mine", e.uploaderId.equals(ME), "openDate", f.openDate,
                 "recipientId", f.recipientId, "recipientNickname", nickname(e.hallId, f.recipientId),
@@ -463,7 +463,7 @@ public class FakeStore {
         return make(Memory.class, "id", m.id, "exhibitId", e.id, "exhibitTitle", e.form.title,
                 "hallId", e.hallId, "authorId", visitor ? null : m.authorId,
                 "authorNickname", visitor ? m.visitorName : nickname(e.hallId, m.authorId),
-                "visitor", visitor, "title", m.title, "durationMs", m.durationMs, "type", m.type,
+                "visitor", visitor, "title", m.title, "durationMs", m.durationMs,
                 "audioUrl", isLocked(e) ? null : "fake", "mine", isMine(m),
                 "createdAt", m.createdAt);
     }
@@ -551,7 +551,7 @@ public class FakeStore {
     }
 
     private MemoryRow putMemory(String id, String exhibitId, String authorId, String visitorName,
-                                String title, String type, long durationMs, String createdAt,
+                                String title, long durationMs, String createdAt,
                                 File audio) {
         MemoryRow m = new MemoryRow();
         m.id = id;
@@ -559,7 +559,6 @@ public class FakeStore {
         m.authorId = authorId;
         m.visitorName = visitorName;
         m.title = title;
-        m.type = type;
         m.durationMs = durationMs;
         m.createdAt = createdAt;
         m.audio = audio;
@@ -579,7 +578,7 @@ public class FakeStore {
 
     private void seedMemory(String id, String exhibitId, String authorId, String title,
                             int seconds, String createdAt) {
-        putMemory(id, exhibitId, authorId, null, title, Memory.TYPE_VOICE, seconds * 1000L,
+        putMemory(id, exhibitId, authorId, null, title, seconds * 1000L,
                 createdAt, null);
     }
 
@@ -630,7 +629,7 @@ public class FakeStore {
         seedMemory("summer-mom", "exhibit-summer", MOM, "그날 우리가 나눈 이야기", 84, "2026-03-02");
         seedMemory("summer-dad", "exhibit-summer", DAD, "처음으로 함께 갔던 바다", 135, "2026-03-05");
         seedMemory("summer-me", "exhibit-summer", ME, "잊지 못할 여름의 기억", 58, "2026-03-11");
-        putMemory("summer-visitor", "exhibit-summer", null, "이모", null, Memory.TYPE_VOICE,
+        putMemory("summer-visitor", "exhibit-summer", null, "이모", null,
                 32_000, "2026-04-20", null);
         seedMemory("trip-dad", "exhibit-trip", DAD, "길을 잃었던 밤", 102, "2026-03-07");
         seedMemory("trip-sister", "exhibit-trip", SISTER, "휴게소 우동 이야기", 47, "2026-03-09");

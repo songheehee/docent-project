@@ -8,14 +8,10 @@ import java.util.List;
  * 잠금 여부·남은 일수·추억 개수는 서버가 계산해서 내려 준다 (타임캡슐은 서버 시간 기준).
  */
 public class Exhibit {
-    public static final String KIND_PHOTO = "PHOTO";
-    public static final String KIND_FRAME = "FRAME";
-
     private String id;
     private String hallId;
     private String title;
     private String description;
-    private String kind;              // PHOTO / FRAME
     private String photoUrl;          // 원본 사진 API (타임캡슐 잠금이면 null)
     private String blurPhotoUrl;      // 흐린 사진 API (잠금 화면용)
     private boolean privateExhibit;   // 나만보기
@@ -37,7 +33,6 @@ public class Exhibit {
     public String getHallId() { return hallId; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
-    public String getKind() { return kind; }
     public String getPhotoUrl() { return photoUrl; }
     public String getBlurPhotoUrl() { return blurPhotoUrl; }
     public boolean isPrivateExhibit() { return privateExhibit; }

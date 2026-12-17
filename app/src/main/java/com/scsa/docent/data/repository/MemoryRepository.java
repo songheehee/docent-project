@@ -9,8 +9,8 @@ import java.util.List;
 /** 추억 (목소리·소리 녹음) */
 public interface MemoryRepository {
 
-    /** 구성원 추억 남기기. 남긴 사람은 항상 로그인한 본인. type: VOICE / SOUND / IMPORTED */
-    void addMemory(String exhibitId, File audioFile, long durationMs, String type, String title,
+    /** 구성원 추억 남기기. 남긴 사람은 항상 로그인한 본인. */
+    void addMemory(String exhibitId, File audioFile, long durationMs, String title,
                    ResultCallback<Memory> callback);
 
     /** 방문자 추억 남기기: 이름 + 녹음 */

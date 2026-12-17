@@ -39,12 +39,11 @@ public class RemoteMemoryRepository implements MemoryRepository {
     }
 
     @Override
-    public void addMemory(String exhibitId, File audioFile, long durationMs, String type, String title,
+    public void addMemory(String exhibitId, File audioFile, long durationMs, String title,
                           ResultCallback<Memory> callback) {
         RemoteCall.enqueue(api.addMemory(exhibitId,
                 RemoteCall.audio("audio", audioFile),
                 RemoteCall.text(String.valueOf(durationMs)),
-                RemoteCall.text(type),
                 RemoteCall.text(title)), callback);
     }
 
