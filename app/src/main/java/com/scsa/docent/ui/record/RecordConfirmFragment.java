@@ -70,10 +70,6 @@ public class RecordConfirmFragment extends Fragment {
             viewModel.player.seekTo(fraction);
             showTime();
         });
-        // 가져온 파일은 종류가 이미 정해져 있다
-        binding.kindGroup.setVisibility(imported ? View.GONE : View.VISIBLE);
-        binding.kindVoice.setOnClickListener(v -> viewModel.isSound.setValue(false));
-        binding.kindSound.setOnClickListener(v -> viewModel.isSound.setValue(true));
         binding.saveButton.setOnClickListener(v -> {
             UiUtil.hideKeyboard(v);
             viewModel.save(UiUtil.text(binding.titleInput));
@@ -89,10 +85,6 @@ public class RecordConfirmFragment extends Fragment {
         viewModel.getExhibit().observe(getViewLifecycleOwner(), exhibit -> {
             Photos.show(binding.photoImage, exhibit.getPhotoUrl(), R.drawable.ic_picture_small);
             binding.exhibitText.setText(exhibit.getTitle());
-        });
-        viewModel.isSound.observe(getViewLifecycleOwner(), sound -> {
-            binding.kindVoice.setSelected(!sound);
-            binding.kindSound.setSelected(sound);
         });
         viewModel.player.getPlaying().observe(getViewLifecycleOwner(), this::showPlaying);
         viewModel.getSaving().observe(getViewLifecycleOwner(), this::showSaving);

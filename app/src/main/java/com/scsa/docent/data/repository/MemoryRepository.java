@@ -20,7 +20,7 @@ public interface MemoryRepository {
     /** 방문자 화면: 사진, 추억 개수, 내가 방문자로 남긴 추억 */
     void getVisit(String exhibitId, ResultCallback<Visit> callback);
 
-    /** 전시품의 추억 목록 (구성원만, 최신순) */
+    /** 전시품의 추억 목록 (구성원만, 최신순). 잠긴 타임캡슐이면 소리는 받을 수 없다 */
     void getMemories(String exhibitId, ResultCallback<List<Memory>> callback);
 
     /** 전시관 전체 추억 (목소리 탭) */

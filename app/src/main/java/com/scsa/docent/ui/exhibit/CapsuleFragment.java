@@ -15,12 +15,15 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Exhibit;
+import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.FragmentCapsuleBinding;
+import com.scsa.docent.databinding.ItemLockedMemoryBinding;
 import com.scsa.docent.ui.common.Formats;
-import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.util.UiUtil;
 
-/** 15. 타임캡슐 잠금. 공개일까지 남은 날과 흐린 사진만 보여준다. */
+import java.util.List;
+
+/** 15. 타임캡슐 잠금. 공개일까지 남은 날과 담긴 추억의 목록만 보여주고, 사진과 소리는 주지 않는다. */
 public class CapsuleFragment extends Fragment {
     private FragmentCapsuleBinding binding;
     private ExhibitViewModel viewModel;
@@ -43,6 +46,7 @@ public class CapsuleFragment extends Fragment {
         binding.recordButton.setOnClickListener(v -> open(R.id.recordFragment, null));
 
         viewModel.getExhibit().observe(getViewLifecycleOwner(), this::show);
+        viewModel.getMemories().observe(getViewLifecycleOwner(), this::showMemories);
         viewModel.getDeleted().observe(getViewLifecycleOwner(), done -> nav.popBackStack());
         viewModel.getError().observe(getViewLifecycleOwner(), message ->
                 UiUtil.toast(requireContext(), message));
@@ -67,7 +71,6 @@ public class CapsuleFragment extends Fragment {
                     .setPopUpTo(R.id.capsuleFragment, true).build());
             return;
         }
-        Photos.show(binding.photoImage, e.getBlurPhotoUrl(), R.drawable.ic_picture);
         binding.titleText.setText(e.getTitle());
         binding.countText.setText(e.getMemoryCount() == 0 ? getString(R.string.exhibit_peek_empty)
                 : getString(R.string.capsule_count, e.getMemoryCount()));
@@ -75,6 +78,22 @@ public class CapsuleFragment extends Fragment {
         binding.dateText.setText(getString(R.string.capsule_date, Formats.longDate(e.getOpenDate())));
         binding.content.setVisibility(View.VISIBLE);
         binding.moreButton.setVisibility(View.VISIBLE);
+    }
+
+    /** 누가 언제 남겼는지만 보여준다. 눌러도 재생되지 않는다. */
+    private void showMemories(List<Memory> memories) {
+        binding.memoriesLabel.setVisibility(memories.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.memories.removeAllViews();
+        for (Memory m : memories) {
+            ItemLockedMemoryBinding item = ItemLockedMemoryBinding.inflate(
+                    getLayoutInflater(), binding.memories, true);
+            item.nameText.setText(Formats.nickname(requireContext(), m.getAuthorNickname(), m.isMine()));
+            String title = m.getTitle() == null || m.getTitle().isEmpty()
+                    ? getString(R.string.memory_untitled) : m.getTitle();
+            item.infoText.setText(getString(
+                    R.string.memory_info, title, Formats.monthDay(m.getCreatedAt())));
+            item.durationText.setText(Formats.duration(m.getDurationMs()));
+        }
     }
 
     private void showMenu() {

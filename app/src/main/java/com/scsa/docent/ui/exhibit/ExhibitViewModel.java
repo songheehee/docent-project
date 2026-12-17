@@ -43,11 +43,9 @@ public class ExhibitViewModel extends ViewModel {
             @Override
             public void onSuccess(Exhibit data) {
                 exhibit.setValue(data);
-                // 잠긴 타임캡슐의 추억은 서버가 내려주지 않는다
-                if (!data.isLocked()) {
-                    ServiceLocator.memoryRepository().getMemories(
-                            exhibitId, new LiveDataCallback<>(memories, error));
-                }
+                // 잠긴 타임캡슐이면 목록만 오고 소리는 받을 수 없다
+                ServiceLocator.memoryRepository().getMemories(
+                        exhibitId, new LiveDataCallback<>(memories, error));
                 ServiceLocator.hallRepository().getHall(
                         data.getHallId(), new LiveDataCallback<>(hall, error));
             }

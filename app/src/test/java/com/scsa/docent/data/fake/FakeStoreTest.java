@@ -48,8 +48,8 @@ public class FakeStoreTest {
     }
 
     @Test
-    public void lockedCapsuleHidesMemoriesAndAudio() {
-        assertThrows(IllegalStateException.class, () -> store.getMemories("exhibit-letter"));
+    public void lockedCapsuleListsMemoriesWithoutAudio() {
+        assertFalse(store.getMemories("exhibit-letter").isEmpty());
         assertThrows(IllegalStateException.class, () -> store.getAudio("letter-mom"));
         for (Memory m : store.getHallMemories("hall-family")) {
             assertNotEquals("exhibit-letter", m.getExhibitId());

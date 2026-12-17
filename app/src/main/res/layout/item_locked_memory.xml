@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 잠긴 타임캡슐에 담긴 추억. 열리는 날까지 들을 수 없다 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Remuse.Row"
+    android:focusable="true"
+    android:minHeight="60dp">
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_avatar"
+        android:backgroundTint="@color/sand"
+        android:contentDescription="@string/capsule_memory_locked"
+        android:padding="8dp"
+        android:src="@drawable/ic_lock"
+        app:tint="@color/muk_light" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/nameText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:maxLines="1"
+            android:textAppearance="@style/Text.Remuse.CardTitle"
+            tools:text="막내딸 (본인)" />
+
+        <TextView
+            android:id="@+id/infoText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/Text.Remuse.Caption"
+            tools:text="생일 축하해 · 12월 17일" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/durationText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/Text.Remuse.Caption"
+        tools:text="00:32" />
+</LinearLayout>
