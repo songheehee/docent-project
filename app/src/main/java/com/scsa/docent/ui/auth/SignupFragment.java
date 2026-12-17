@@ -18,10 +18,8 @@ import com.scsa.docent.databinding.FragmentSignupBinding;
 import com.scsa.docent.util.Resource;
 import com.scsa.docent.util.UiUtil;
 
-/** 2 가입 (내 호칭도 함께 정한다) */
+/** 2 가입. 이름이 처음 호칭이 된다 */
 public class SignupFragment extends Fragment {
-
-    private static final int MIN_PASSWORD = 6;
 
     private FragmentSignupBinding binding;
     private AuthViewModel viewModel;
@@ -58,13 +56,12 @@ public class SignupFragment extends Fragment {
         String email = UiUtil.text(binding.editEmail);
         String password = raw(binding.editPassword.getText());
         String confirm = raw(binding.editPasswordConfirm.getText());
-        String nickname = UiUtil.text(binding.editNickname);
         String name = UiUtil.text(binding.editName);
 
         binding.layoutEmail.setError(null);
         binding.layoutPassword.setError(null);
         binding.layoutPasswordConfirm.setError(null);
-        binding.layoutNickname.setError(null);
+        binding.layoutName.setError(null);
         showError(null);
 
         boolean ok = true;
@@ -72,21 +69,21 @@ public class SignupFragment extends Fragment {
             binding.layoutEmail.setError(getString(R.string.error_email));
             ok = false;
         }
-        if (password.length() < MIN_PASSWORD) {
-            binding.layoutPassword.setError(getString(R.string.error_password_length));
+        if (password.isEmpty()) {
+            binding.layoutPassword.setError(getString(R.string.error_required));
             ok = false;
         } else if (!password.equals(confirm)) {
             binding.layoutPasswordConfirm.setError(getString(R.string.error_password_mismatch));
             ok = false;
         }
-        if (nickname.isEmpty()) {
-            binding.layoutNickname.setError(getString(R.string.error_required));
+        if (name.isEmpty()) {
+            binding.layoutName.setError(getString(R.string.error_required));
             ok = false;
         }
         if (!ok) return;
 
         UiUtil.hideKeyboard(binding.getRoot());
-        viewModel.signUp(email, password, nickname, name.isEmpty() ? null : name);
+        viewModel.signUp(email, password, name);
     }
 
     private static String raw(@Nullable CharSequence text) {

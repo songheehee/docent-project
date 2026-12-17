@@ -28,8 +28,8 @@ public class RemoteAuthRepository implements AuthRepository {
     }
 
     @Override
-    public void signUp(String email, String password, String nickname, String name, ResultCallback<User> callback) {
-        RemoteCall.enqueue(api.signup(new SignupRequest(email, password, nickname, name)), saveLogin(callback));
+    public void signUp(String email, String password, String name, ResultCallback<User> callback) {
+        RemoteCall.enqueue(api.signup(new SignupRequest(email, password, name)), saveLogin(callback));
     }
 
     @Override

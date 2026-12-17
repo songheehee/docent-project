@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 9 내 호칭: 기본 호칭, 이름(선택), 사진.
+ * 9 내 호칭: 기본 호칭, 이름, 사진.
  * 아래에서 전시관마다 다른 호칭을 정할 수 있고, 정하지 않은 전시관에는 기본 호칭이 보인다.
  */
 public class NicknameFragment extends Fragment {
@@ -117,12 +117,17 @@ public class NicknameFragment extends Fragment {
         String nickname = UiUtil.text(binding.editNickname);
         String name = UiUtil.text(binding.editName);
         binding.layoutNickname.setError(null);
+        binding.layoutName.setError(null);
         if (nickname.isEmpty()) {
             binding.layoutNickname.setError(getString(R.string.error_required));
             return;
         }
+        if (name.isEmpty()) {
+            binding.layoutName.setError(getString(R.string.error_required));
+            return;
+        }
         UiUtil.hideKeyboard(binding.getRoot());
-        viewModel.saveProfile(nickname, name.isEmpty() ? null : name);
+        viewModel.saveProfile(nickname, name);
     }
 
     /** 참여한 전시관마다 카드 하나. 전시관이 없으면 안내 문구 */

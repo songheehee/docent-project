@@ -8,7 +8,7 @@ public class User {
     private String id;
     private String email;
     private String nickname;
-    private String name;       // 선택
+    private String name;       // 예전 가입자는 null 일 수 있다
     private String photoUrl;   // 사진 API 주소 (없으면 null) → ApiClient.imageUrl() 로 Glide 에 넘긴다
 
     public User() {

@@ -25,11 +25,11 @@ public class FakeAuthRepository implements AuthRepository {
     }
 
     @Override
-    public void signUp(String email, String password, String nickname, String name,
+    public void signUp(String email, String password, String name,
                        ResultCallback<User> callback) {
         executor.run(() -> {
             loggedIn = true;
-            return store.updateProfile(nickname, name);
+            return store.updateProfile(name, name);
         }, callback);
     }
 
