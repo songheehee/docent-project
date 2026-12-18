@@ -40,6 +40,12 @@ public class GalleryFragment extends Fragment {
                 e -> open(e.isLocked() ? R.id.capsuleFragment : R.id.exhibitFragment, e),
                 e -> open(R.id.nfcWriteFragment, e));
         binding.exhibitList.setAdapter(adapter);
+        binding.refreshLayout.setColorSchemeResources(R.color.muk);
+        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.hanji_light);
+        binding.refreshLayout.setOnRefreshListener(viewModel::load);
+        viewModel.getLoading().observe(getViewLifecycleOwner(), loading -> {
+            if (!loading) binding.refreshLayout.setRefreshing(false);
+        });
 
         viewModel.getContent().observe(getViewLifecycleOwner(), this::show);
         LoadFeedback.observe(this, viewModel.getError(), viewModel::load);

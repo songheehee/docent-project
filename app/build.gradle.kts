@@ -54,6 +54,7 @@ dependencies {
     implementation(libs.fragment)
     implementation(libs.viewpager2)
     implementation(libs.recyclerview)
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 
     // MVVM
     implementation(libs.lifecycle.viewmodel)

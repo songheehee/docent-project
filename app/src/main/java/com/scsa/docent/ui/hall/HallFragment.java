@@ -52,6 +52,13 @@ public class HallFragment extends Fragment {
 
         exhibitAdapter = new ExhibitAdapter(this::openExhibit, this::linkTag);
         binding.exhibitList.setAdapter(exhibitAdapter);
+        binding.refreshLayout.setColorSchemeResources(R.color.muk);
+        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.hanji_light);
+        binding.refreshLayout.setEnabled(!GuideSample.is(hallId));
+        binding.refreshLayout.setOnRefreshListener(() -> viewModel.load(hallId));
+        viewModel.getLoading().observe(getViewLifecycleOwner(), loading -> {
+            if (!loading) binding.refreshLayout.setRefreshing(false);
+        });
 
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.settingsButton.setOnClickListener(v -> openWithHall(R.id.hallSettingsFragment));

@@ -86,15 +86,45 @@ public class HallViewModel extends ViewModel {
         return error;
     }
 
+    private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
+
+    LiveData<Boolean> getLoading() {
+        return loading;
+    }
+
+    private int lastLoad;
+    private int pending;
+
+    private <T> LiveDataCallback<T> track(MutableLiveData<T> target) {
+        int request = lastLoad;
+        return new LiveDataCallback<T>(target, error) {
+            @Override public void onSuccess(T data) {
+                if (request != lastLoad) return;
+                super.onSuccess(data);
+                if (--pending == 0) loading.setValue(false);
+            }
+
+            @Override public void onError(Exception e) {
+                if (request != lastLoad) return;
+                super.onError(e);
+                if (--pending == 0) loading.setValue(false);
+            }
+        };
+    }
+
     public void load(String hallId) {
+        lastLoad++;
+        pending = 3;
+        loading.setValue(true);
         error.setValue(null);
         if (GuideSample.is(hallId)) {
             hall.setValue(GuideSample.hall());
             exhibits.setValue(GuideSample.exhibits());
+            loading.setValue(false);
             return;
         }
-        ServiceLocator.hallRepository().getHall(hallId, new LiveDataCallback<>(hall, error));
-        ServiceLocator.hallRepository().getMembers(hallId, new LiveDataCallback<>(members, error));
-        ServiceLocator.exhibitRepository().getExhibits(hallId, new LiveDataCallback<>(exhibits, error));
+        ServiceLocator.hallRepository().getHall(hallId, track(hall));
+        ServiceLocator.hallRepository().getMembers(hallId, track(members));
+        ServiceLocator.exhibitRepository().getExhibits(hallId, track(exhibits));
     }
 }

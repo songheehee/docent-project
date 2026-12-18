@@ -75,7 +75,14 @@ public class GalleryViewModel extends ViewModel {
         return error;
     }
 
+    private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
+
+    LiveData<Boolean> getLoading() {
+        return loading;
+    }
+
     public void load() {
+        loading.setValue(true);
         error.setValue(null);
         int load = ++lastLoad;
         ServiceLocator.hallRepository().getMyHalls(new ResultCallback<>() {
@@ -93,7 +100,11 @@ public class GalleryViewModel extends ViewModel {
 
     private void loadExhibits(int load, List<Hall> halls) {
         List<Exhibit> all = new ArrayList<>();
-        if (halls.isEmpty()) content.setValue(new Content(halls, all));
+        if (halls.isEmpty()) {
+            content.setValue(new Content(halls, all));
+            loading.setValue(false);
+            return;
+        }
         int[] waiting = {halls.size()};
         for (Hall hall : halls) {
             ServiceLocator.exhibitRepository().getExhibits(hall.getId(), new ResultCallback<>() {
@@ -104,6 +115,7 @@ public class GalleryViewModel extends ViewModel {
                     if (--waiting[0] > 0) return;
                     all.sort(Comparator.comparing(Exhibit::getCreatedAt).reversed());
                     content.setValue(new Content(halls, all));
+                    loading.setValue(false);
                 }
 
                 @Override
@@ -118,6 +130,7 @@ public class GalleryViewModel extends ViewModel {
     private void fail(int load, Exception e) {
         if (load != lastLoad) return;
         lastLoad++;
+        loading.setValue(false);
         error.setValue(e.getMessage());
     }
 }
