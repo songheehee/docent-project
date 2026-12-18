@@ -49,7 +49,12 @@
             app:spanCount="2"
             tools:listitem="@layout/item_exhibit" />
 
+        <ProgressBar
+            android:id="@+id/loading"
+            style="@style/Remuse.ListLoading" />
+
         <TextView
+            android:drawablePadding="14dp"
             android:id="@+id/messageText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

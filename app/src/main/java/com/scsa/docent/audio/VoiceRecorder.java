@@ -149,6 +149,16 @@ public class VoiceRecorder {
         handler.postDelayed(tick, TICK_MS);
     }
 
+    /** 직전 측정 이후의 최대 입력값. 녹음 중에만 읽는다. */
+    public int peak() {
+        if (recorder == null || state.getValue() != State.RECORDING) return 0;
+        try {
+            return Math.max(0, recorder.getMaxAmplitude());
+        } catch (IllegalStateException ignored) {
+            return 0;
+        }
+    }
+
     private void tick() {
         elapsed.setValue(currentMs());
         if (isFull()) pause();

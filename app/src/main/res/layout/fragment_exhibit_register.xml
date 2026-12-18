@@ -188,30 +188,14 @@
                         android:contentDescription="@string/title_capsule" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/capsuleOptions"
+                <TextView
+                    android:id="@+id/openDateButton"
+                    style="@style/Widget.Remuse.Chip"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:layout_marginBottom="4dp">
-
-                    <TextView
-                        android:id="@+id/openDateButton"
-                        style="@style/Widget.Remuse.Chip"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        app:drawableStartCompat="@drawable/ic_calendar_small"
-                        tools:text="2046.03.02" />
-
-                    <!-- 시연용: 저장하고 30초 뒤에 열린다 -->
-                    <TextView
-                        android:id="@+id/testOpenButton"
-                        style="@style/Widget.Remuse.Chip"
-                        android:layout_width="0dp"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="@string/register_test_open" />
-                </LinearLayout>
+                    android:layout_marginBottom="4dp"
+                    app:drawableStartCompat="@drawable/ic_calendar_small"
+                    tools:text="2046.03.02 12:00" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

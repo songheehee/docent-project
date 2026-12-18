@@ -68,7 +68,7 @@ public class ExhibitAdapter extends RecyclerView.Adapter<ExhibitAdapter.Holder> 
                     ? context.getString(R.string.hall_days_left, e.getDaysLeft())
                     : context.getString(R.string.capsule_d_day));
             b.infoText.setText(context.getString(
-                    R.string.hall_capsule_info, e.getOpenDate().substring(0, 4)));
+                    R.string.hall_capsule_info, Formats.date(e.getOpenDate())));
         } else {
             b.infoText.setText(context.getString(
                     R.string.hall_exhibit_info, e.getMemoryCount(), Formats.date(e.getCreatedAt())));

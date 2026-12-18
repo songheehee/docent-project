@@ -2,6 +2,11 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.Remuse.Chip"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/touch_min"
+    android:minWidth="52dp"
+    android:gravity="center"
+    android:paddingVertical="10dp"
     android:background="@drawable/bg_chip"
     android:textColor="@color/chip_text"
     tools:text="전시관" />

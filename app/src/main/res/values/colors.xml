@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 바탕과 종이 -->
-    <color name="hanji">#EFE5D3</color>
-    <color name="hanji_light">#F7F0E3</color>
+    <color name="hanji">#F5EFE5</color>
+    <color name="hanji_light">#FFFCF6</color>
     <!-- 팝업 배경. 입력칸(hanji_light)보다 한 단계 밝은 아이보리 -->
     <color name="popup">#FCF7EA</color>
-    <color name="line">#DCCDB4</color>
+    <color name="line">#E5D9C8</color>
     <color name="line_dash">#C6B190</color>
     <color name="sand">#E6D8C1</color>
     <color name="record_ring">#DCCAAE</color>
@@ -25,7 +25,7 @@
     <color name="ssuk_text">#4E5339</color>
     <color name="logo_ink">#3F3027</color>
     <color name="logo_background">#F3EBDD</color>
-    <color name="switch_on">#294C35</color>
+    <color name="switch_on">@color/button_walnut</color>
     <color name="switch_off">#BCB6AE</color>
     <color name="hwangto">#B0865A</color>
     <color name="avatar_icon">#9A7A57</color>
@@ -37,7 +37,6 @@
     <color name="night_sub">#C9B9A2</color>
     <color name="gold">#D9B488</color>
     <color name="visitor_card">#EDE6D3</color>
-    <color name="avatar_text">#7A5A3A</color>
     <color name="night_line">#45382E</color>
     <color name="night_text">#E4D6C1</color>
     <color name="night_tag_text">#D9C7AE</color>
@@ -46,15 +45,16 @@
     <color name="gold_shadow">#9E7B52</color>
     <color name="wave_off">#5A4A3E</color>
 
-    <!-- 전시관 표지 색. 글자(on_daechu)가 잘 보이는 진한 톤만 둔다 -->
-    <color name="hall_ssuk">#6B7150</color>
-    <color name="hall_daechu">#6E3B2A</color>
-    <color name="hall_hwangto">#A47A4E</color>
-    <color name="hall_jjok">#3E5A6E</color>
-    <color name="hall_jaju">#7A4A5E</color>
-    <color name="hall_muk">#4A3F36</color>
-    <color name="card_ssuk">#E1E6D5</color>
-    <color name="card_daechu">#F1DCD2</color>
+    <!-- 전시관 표지와 선택 버튼 -->
+    <color name="hall_ssuk">#A3B29A</color>
+    <color name="hall_daechu">#C99791</color>
+    <color name="hall_hwangto">#D4B483</color>
+    <color name="hall_jjok">#91A9BA</color>
+    <color name="hall_jaju">#B3A1BC</color>
+    <color name="hall_muk">#A58A76</color>
+    <color name="hall_apricot">#DDA88C</color>
+    <color name="hall_olive">#A5A579</color>
+    <color name="cover_ink">#271F1A</color>
 
     <!-- 로그인·마이 화면에서 쓰는 이름. 값은 위 색을 그대로 따른다 -->
     <color name="border">@color/line</color>
@@ -65,4 +65,6 @@
     <color name="error">#9A3B2E</color>
 
     <color name="white">#FFFFFFFF</color>
+    <color name="button_walnut">#8A6E55</color>
+    <color name="button_shadow">#684E39</color>
 </resources>

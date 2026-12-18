@@ -118,7 +118,12 @@
             app:spanCount="2"
             tools:listitem="@layout/item_exhibit" />
 
+        <ProgressBar
+            android:id="@+id/loading"
+            style="@style/Remuse.ListLoading" />
+
         <TextView
+            android:drawablePadding="14dp"
             android:id="@+id/messageText"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -138,6 +143,6 @@
             android:contentDescription="@string/hall_add_exhibit"
             android:elevation="4dp"
             android:src="@drawable/ic_plus"
-            app:tint="@color/on_daechu" />
+            app:tint="@color/white" />
     </FrameLayout>
 </LinearLayout>

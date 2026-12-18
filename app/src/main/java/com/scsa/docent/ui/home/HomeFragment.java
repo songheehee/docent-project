@@ -13,6 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.scsa.docent.MainActivity;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.databinding.FragmentHomeBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
@@ -42,11 +43,17 @@ public class HomeFragment extends Fragment {
         binding.myButton.setOnClickListener(v -> ((MainActivity) requireActivity()).openMyTab());
         binding.nfcButton.setOnClickListener(v -> nav.navigate(R.id.nfcReadFragment));
 
-        viewModel.getUser().observe(getViewLifecycleOwner(), user ->
-                binding.greetingText.setText(getString(R.string.home_greeting, Formats.displayName(user))));
+        viewModel.getUser().observe(getViewLifecycleOwner(), user -> {
+            binding.greetingText.setText(getString(R.string.home_greeting, Formats.displayName(user)));
+            String url = user.getPhotoUrl();
+            boolean hasPhoto = url != null && !url.isEmpty();
+            binding.profileImage.setVisibility(hasPhoto ? View.VISIBLE : View.GONE);
+            ImageUtil.loadAvatar(binding.profileImage, hasPhoto ? url : null);
+        });
         viewModel.getError().observe(getViewLifecycleOwner(), message ->
                 showMessage(binding, message));
         viewModel.getHalls().observe(getViewLifecycleOwner(), halls -> {
+            binding.hallsTitle.setVisibility(halls.isEmpty() ? View.GONE : View.VISIBLE);
             adapter.submit(halls);
             showMessage(binding, halls.isEmpty() ? getString(R.string.home_empty) : null);
             CoachMarks.startOnce(this, guideTargets(binding));
@@ -71,6 +78,10 @@ public class HomeFragment extends Fragment {
     }
 
     private static void showMessage(FragmentHomeBinding binding, @Nullable String message) {
+        binding.loading.setVisibility(View.GONE);
+        boolean empty = binding.getRoot().getContext().getString(R.string.home_empty).equals(message);
+        binding.messageText.setCompoundDrawablesWithIntrinsicBounds(
+                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
         binding.messageText.setText(message);
         binding.messageText.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }

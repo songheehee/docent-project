@@ -35,7 +35,6 @@ import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.MiniPlayer;
-import com.scsa.docent.ui.common.Photos;
 import com.scsa.docent.ui.common.Screens;
 import com.scsa.docent.util.UiUtil;
 
@@ -244,7 +243,7 @@ public class ExhibitFragment extends Fragment {
                     .setPopUpTo(R.id.exhibitFragment, true).build());
             return;
         }
-        Photos.show(binding.photoImage, e.getPhotoUrl(), R.drawable.ic_picture);
+        binding.photoImage.show(e.getPhotoUrl());
         binding.titleText.setText(e.getTitle());
         binding.datePill.setText(Formats.longDate(e.getCreatedAt()));
         binding.descriptionText.setText(e.getDescription());

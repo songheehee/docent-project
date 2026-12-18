@@ -19,6 +19,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.NavController;
 import androidx.navigation.NavDestination;
@@ -47,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
     private static final List<Integer> TAG_OPENS_FROM = Arrays.asList(
             R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
             R.id.hallFragment, R.id.exhibitFragment, R.id.capsuleFragment,
-            R.id.myHallsFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
+            R.id.myCapsulesFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
 
     /** 어두운 배경이나 사진이 상태바 뒤까지 이어지는 화면. 여백은 화면이 직접 정한다. */
     private static final List<Integer> NIGHT_SCREENS =
@@ -57,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
     private static final List<Integer> MINI_PLAYER_SCREENS = Arrays.asList(
             R.id.homeFragment, R.id.galleryFragment, R.id.myFragment,
             R.id.hallFragment, R.id.hallSettingsFragment, R.id.hallMembersFragment, R.id.capsuleFragment,
-            R.id.myHallsFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
+            R.id.myCapsulesFragment, R.id.myMemoriesFragment, R.id.settingsFragment, R.id.supportFragment);
 
     /** 로그인 없이 보는 화면 */
     private static final List<Integer> AUTH_SCREENS =
@@ -90,6 +92,18 @@ public class MainActivity extends AppCompatActivity {
 
         NavHostFragment host = binding.navHost.getFragment();
         nav = host.getNavController();
+        host.getChildFragmentManager().registerFragmentLifecycleCallbacks(
+                new FragmentManager.FragmentLifecycleCallbacks() {
+                    @Override
+                    public void onFragmentViewCreated(FragmentManager manager, Fragment fragment,
+                                                      View view, Bundle state) {
+                        // 탭 이동은 NavigationUI의 기본 전환을 유지한다.
+                        NavDestination destination = nav.getCurrentDestination();
+                        if (destination == null || TAB_SCREENS.contains(destination.getId())) return;
+                        view.setAlpha(0.4f);
+                        view.animate().alpha(1f).setDuration(160).start();
+                    }
+                }, false);
         // 처음 화면은 홈이다. 로그인하지 않았으면 홈이 보이기 전에 로그인으로 바꾼다
         if (savedInstanceState == null && !ServiceLocator.authRepository().isLoggedIn()) {
             nav.navigate(R.id.action_global_login);

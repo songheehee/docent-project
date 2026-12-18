@@ -11,6 +11,8 @@ import com.scsa.docent.ui.common.LiveDataCallback;
 import java.util.List;
 
 public class MyHallsViewModel extends ViewModel {
+    String selectedHallId;
+
     private final MutableLiveData<List<Hall>> halls = new MutableLiveData<>();
     private final MutableLiveData<String> error = new MutableLiveData<>();
 

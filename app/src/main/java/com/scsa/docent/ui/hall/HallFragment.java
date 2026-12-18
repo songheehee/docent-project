@@ -129,6 +129,10 @@ public class HallFragment extends Fragment {
     }
 
     private void showMessage(@Nullable String message) {
+        binding.loading.setVisibility(View.GONE);
+        boolean empty = binding.getRoot().getContext().getString(R.string.hall_exhibits_empty).equals(message);
+        binding.messageText.setCompoundDrawablesWithIntrinsicBounds(
+                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
         binding.messageText.setText(message);
         binding.messageText.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }

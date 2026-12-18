@@ -6,12 +6,12 @@
     android:layout_height="match_parent"
     android:background="@color/night">
 
-    <ImageView
+    <com.scsa.docent.ui.exhibit.ZoomPhotoView
         android:id="@+id/photoImage"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="@string/register_photo_desc"
-        android:scaleType="centerCrop"
+        android:contentDescription="@string/photo_zoom"
+        android:scaleType="matrix"
         tools:src="@drawable/sample_summer" />
 
     <View

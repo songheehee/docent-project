@@ -4,11 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/gap"
+    android:layout_marginTop="@dimen/card_gap"
     android:background="@drawable/bg_card"
     android:gravity="center_vertical"
     android:paddingStart="12dp"
-    android:paddingTop="12dp"
+    android:paddingTop="@dimen/card_gap"
     android:paddingEnd="16dp"
     android:paddingBottom="12dp">
 
@@ -31,14 +31,38 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/nameText"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textAppearance="@style/Text.Remuse.CardTitle"
-            tools:text="우리 가족의 이야기" />
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/nameText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/Text.Remuse.CardTitle"
+                tools:text="우리 가족의 아주 긴 전시관 이름" />
+
+            <TextView
+                android:id="@+id/curatorBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_tag"
+                android:maxLines="1"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="1dp"
+                android:text="@string/home_curator"
+                android:textAppearance="@style/Text.Remuse.Caption"
+                android:textColor="@color/daechu"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/countText"

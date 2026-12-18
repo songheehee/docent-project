@@ -100,8 +100,13 @@ public class RecordFragment extends Fragment {
         viewModel.nickname.load(exhibitId);
 
         recorder.getState().observe(getViewLifecycleOwner(), state -> showState());
-        recorder.getElapsed().observe(getViewLifecycleOwner(), elapsed ->
-                binding.timeText.setText(Formats.duration(elapsed)));
+        binding.liveWave.resetLevels();
+        recorder.getElapsed().observe(getViewLifecycleOwner(), elapsed -> {
+            binding.timeText.setText(Formats.duration(elapsed));
+            if (recorder.getState().getValue() == VoiceRecorder.State.RECORDING) {
+                binding.liveWave.pushLevel(recorder.peak());
+            }
+        });
         viewModel.getRecording().observe(getViewLifecycleOwner(), this::showRecording);
         viewModel.player.getPlaying().observe(getViewLifecycleOwner(), this::showPlaying);
         viewModel.getSaving().observe(getViewLifecycleOwner(), this::showSaving);
@@ -181,6 +186,9 @@ public class RecordFragment extends Fragment {
         boolean paused = state == VoiceRecorder.State.PAUSED;
 
         showBackGuard();
+        if (state == VoiceRecorder.State.IDLE) binding.liveWave.resetLevels();
+        binding.liveWave.setRestColor(ContextCompat.getColor(requireContext(),
+                recording ? R.color.daechu : R.color.avatar_icon));
         binding.getRoot().setKeepScreenOn(recording);
         setEnabled(binding.redoButton, !idle);
         setEnabled(binding.pauseButton, !idle && !full);

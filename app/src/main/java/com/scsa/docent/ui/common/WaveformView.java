@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 
 /**
  * 재생 위치를 보여주는 막대 파형. 누르거나 끌면 그 위치로 옮긴다.
- * 모양은 추억마다 다르지만 실제 소리 크기를 나타내지는 않는다.
+ * 재생 화면에서는 고정 패턴을, 녹음 화면에서는 마이크의 실제 입력 크기를 표시한다.
  */
 public class WaveformView extends View {
     private static final int BAR_COUNT = 32;
@@ -35,6 +35,17 @@ public class WaveformView extends View {
         playedColor = ContextCompat.getColor(context, R.color.hwangto);
         restColor = ContextCompat.getColor(context, R.color.wave_off);
         setSeed(0);
+    }
+
+    public void resetLevels() {
+        java.util.Arrays.fill(heights, 0.1f);
+        invalidate();
+    }
+
+    public void pushLevel(int peak) {
+        System.arraycopy(heights, 1, heights, 0, BAR_COUNT - 1);
+        heights[BAR_COUNT - 1] = 0.1f + 0.9f * (float) Math.sqrt(Math.min(1f, peak / 32767f));
+        invalidate();
     }
 
     /** 같은 seed 는 늘 같은 모양이 된다. */

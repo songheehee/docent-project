@@ -1,16 +1,12 @@
 package com.scsa.docent.ui.join;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -66,10 +62,10 @@ public class CreateHallFragment extends Fragment {
         });
         me.loadIfNeeded();
 
-        addColorChips();
+        binding.palette.setOnPick(viewModel.color::setValue);
         viewModel.color.observe(getViewLifecycleOwner(), color -> {
             showCover();
-            showSelectedChip(color);
+            binding.palette.select(color);
         });
         viewModel.getSaving().observe(getViewLifecycleOwner(), this::showSaving);
         viewModel.getError().observe(getViewLifecycleOwner(), message -> {
@@ -89,48 +85,16 @@ public class CreateHallFragment extends Fragment {
                 new NavOptions.Builder().setPopUpTo(finishedScreen, true).build());
     }
 
-    private void addColorChips() {
-        int size = dp(38);
-        for (String key : HallColors.KEYS) {
-            ImageView chip = new ImageView(requireContext());
-            chip.setBackgroundResource(R.drawable.bg_avatar);
-            chip.setBackgroundTintList(ColorStateList.valueOf(
-                    ContextCompat.getColor(requireContext(), HallColors.color(key))));
-            chip.setPadding(dp(10), dp(10), dp(10), dp(10));
-            chip.setImageTintList(ColorStateList.valueOf(
-                    ContextCompat.getColor(requireContext(), R.color.on_daechu)));
-            chip.setContentDescription(getString(HallColors.name(key)));
-            chip.setTag(key);
-            chip.setOnClickListener(v -> viewModel.color.setValue(key));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
-            params.setMarginEnd(dp(12));
-            binding.colorRow.addView(chip, params);
-        }
-    }
-
-    /** 고른 색에만 체크 표시 */
-    private void showSelectedChip(String color) {
-        for (int i = 0; i < binding.colorRow.getChildCount(); i++) {
-            ImageView chip = (ImageView) binding.colorRow.getChildAt(i);
-            boolean selected = chip.getTag().equals(color);
-            chip.setSelected(selected);
-            chip.setImageResource(selected ? R.drawable.ic_check : 0);
-        }
-    }
-
     private void showCover() {
+        String name = UiUtil.text(binding.nameInput);
         HallColors.showCover(binding.coverText, viewModel.color.getValue(),
-                UiUtil.text(binding.nameInput));
+                name.isEmpty() ? getString(R.string.cover_preview_initial) : name);
     }
 
     private void showSaving(boolean saving) {
         binding.saveButton.setEnabled(!saving);
         binding.saveButton.setAlpha(saving ? 0.6f : 1f);
         binding.saveButton.setText(saving ? R.string.create_saving : R.string.create_save);
-    }
-
-    private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     @Override

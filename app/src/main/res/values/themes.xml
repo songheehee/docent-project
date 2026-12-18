@@ -62,23 +62,30 @@
         <item name="android:textColorPrimary">@color/muk</item>
     </style>
 
+    <!-- 달력의 흰 날짜와 대비되도록 각 표지의 짙은 계열을 쓴다. -->
     <style name="ThemeOverlay.Remuse.DatePicker.Ssuk">
-        <item name="android:colorPrimary">@color/hall_ssuk</item>
+        <item name="android:colorPrimary">#54664F</item>
     </style>
     <style name="ThemeOverlay.Remuse.DatePicker.Daechu">
-        <item name="android:colorPrimary">@color/hall_daechu</item>
+        <item name="android:colorPrimary">#8B534F</item>
     </style>
     <style name="ThemeOverlay.Remuse.DatePicker.Hwangto">
-        <item name="android:colorPrimary">@color/hall_hwangto</item>
+        <item name="android:colorPrimary">#806034</item>
     </style>
     <style name="ThemeOverlay.Remuse.DatePicker.Jjok">
-        <item name="android:colorPrimary">@color/hall_jjok</item>
+        <item name="android:colorPrimary">#46657D</item>
     </style>
     <style name="ThemeOverlay.Remuse.DatePicker.Jaju">
-        <item name="android:colorPrimary">@color/hall_jaju</item>
+        <item name="android:colorPrimary">#705879</item>
     </style>
     <style name="ThemeOverlay.Remuse.DatePicker.Muk">
-        <item name="android:colorPrimary">@color/hall_muk</item>
+        <item name="android:colorPrimary">#705442</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Apricot">
+        <item name="android:colorPrimary">#934D32</item>
+    </style>
+    <style name="ThemeOverlay.Remuse.DatePicker.Olive">
+        <item name="android:colorPrimary">#626339</item>
     </style>
 
     <style name="Theme.Remuse" parent="Base.Theme.Remuse" />

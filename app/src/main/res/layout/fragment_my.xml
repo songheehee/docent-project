@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 19 마이: 내 이름, 내 전시관, 녹음한 추억, 설정, 사용 가이드, 고객센터, 로그아웃 -->
+<!-- 마이페이지 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -33,23 +33,36 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingHorizontal="@dimen/space_m"
-                android:paddingVertical="10dp">
+                android:paddingVertical="16dp">
 
                 <ImageView
                     android:id="@+id/image_avatar"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
                     android:contentDescription="@string/cd_profile_photo"
                     android:src="@drawable/bg_avatar" />
 
-                <TextView
-                    android:id="@+id/text_name"
-                    style="@style/Text.Remuse.Title"
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="16dp"
                     android:layout_weight="1"
-                    android:textSize="18sp" />
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/Text.Remuse.Title"
+                        android:textSize="19sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/my_profile_edit"
+                        android:textAppearance="@style/Text.Remuse.Caption" />
+                </LinearLayout>
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -58,6 +71,80 @@
                     android:src="@drawable/ic_chevron_right" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/my_records"
+            android:textAppearance="@style/Text.Remuse.CardTitle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:id="@+id/row_memories"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    android:id="@+id/memories_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_loading_count"
+                    android:textAppearance="@style/Text.Remuse.Title"
+                    android:textColor="@color/daechu"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/my_memories"
+                    android:textAppearance="@style/Text.Remuse.Body" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="42dp"
+                android:background="@color/line" />
+
+            <LinearLayout
+                android:id="@+id/row_capsules"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    android:id="@+id/capsules_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_loading_count"
+                    android:textAppearance="@style/Text.Remuse.Title"
+                    android:textColor="@color/daechu"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/my_capsules"
+                    android:textAppearance="@style/Text.Remuse.Body" />
+            </LinearLayout>
+        </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Remuse.Card"
@@ -71,22 +158,11 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/row_halls"
-                    style="@style/Remuse.MenuRow"
-                    android:text="@string/my_halls" />
-
-                <View style="@style/Remuse.Divider" />
-
-                <TextView
-                    android:id="@+id/row_memories"
-                    style="@style/Remuse.MenuRow"
-                    android:text="@string/my_memories" />
-
-                <View style="@style/Remuse.Divider" />
-
-                <TextView
                     android:id="@+id/row_settings"
                     style="@style/Remuse.MenuRow"
+                    android:drawableStart="@drawable/ic_settings"
+                    android:drawablePadding="14dp"
+                    android:drawableTint="@color/muk_light"
                     android:text="@string/my_settings" />
 
                 <View style="@style/Remuse.Divider" />
@@ -94,6 +170,9 @@
                 <TextView
                     android:id="@+id/row_guide"
                     style="@style/Remuse.MenuRow"
+                    android:drawableStart="@drawable/ic_bulb"
+                    android:drawablePadding="14dp"
+                    android:drawableTint="@color/muk_light"
                     android:text="@string/my_guide" />
 
                 <View style="@style/Remuse.Divider" />
@@ -101,6 +180,9 @@
                 <TextView
                     android:id="@+id/row_support"
                     style="@style/Remuse.MenuRow"
+                    android:drawableStart="@drawable/ic_support"
+                    android:drawablePadding="14dp"
+                    android:drawableTint="@color/muk_light"
                     android:text="@string/my_support" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -112,6 +194,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/space_l"
+            android:textSize="13sp"
             android:text="@string/my_logout" />
 
     </LinearLayout>

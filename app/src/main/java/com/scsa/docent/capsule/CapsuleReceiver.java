@@ -8,6 +8,6 @@ import android.content.Intent;
 public class CapsuleReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (!CapsuleAlarms.notifyTest(intent)) CapsuleAlarms.notifyOpened();
+        CapsuleAlarms.notifyOpened();
     }
 }

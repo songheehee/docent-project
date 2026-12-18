@@ -14,6 +14,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
 import com.scsa.docent.data.model.Hall;
+import com.scsa.docent.databinding.DialogHallColorBinding;
 import com.scsa.docent.databinding.DialogHallNicknameBinding;
 import com.scsa.docent.databinding.FragmentHallSettingsBinding;
 import com.scsa.docent.ui.common.HallColors;
@@ -108,26 +109,26 @@ public class HallSettingsFragment extends Fragment {
     private void chooseColor() {
         Hall hall = viewModel.getHall().getValue();
         if (hall == null) return;
-        CharSequence[] choices = new CharSequence[HallColors.KEYS.size() + 1];
-        choices[0] = getString(R.string.default_color);
-        for (int i = 1; i < choices.length; i++) {
-            String key = HallColors.KEYS.get(i - 1);
-            android.text.SpannableString label = new android.text.SpannableString(
-                    "●   " + getString(HallColors.name(key)));
-            label.setSpan(new android.text.style.ForegroundColorSpan(
-                    requireContext().getColor(HallColors.color(key))), 0, 1,
-                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            choices[i] = label;
-        }
-        int selected = HallColors.KEYS.indexOf(HallColors.overrideColor(requireContext(), hall));
+        DialogHallColorBinding input = DialogHallColorBinding.inflate(getLayoutInflater());
+        String[] choice = {HallColors.overrideColor(requireContext(), hall)};
+        java.util.function.Consumer<String> preview = key -> {
+            choice[0] = key;
+            String displayed = key == null ? hall.getColor() : key;
+            HallColors.showCover(input.preview, displayed, hall.getName());
+            input.palette.select(displayed);
+            input.resetColor.setEnabled(key != null);
+        };
+        input.palette.setOnPick(preview);
+        input.resetColor.setOnClickListener(v -> preview.accept(null));
+        preview.accept(choice[0]);
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.personal_color)
-                .setSingleChoiceItems(choices, selected + 1, (dialog, which) -> {
-                    HallColors.select(requireContext(), hall, which == 0 ? null : HallColors.KEYS.get(which - 1));
+                .setView(input.getRoot())
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.action_save, (dialog, which) -> {
+                    HallColors.select(requireContext(), hall, choice[0]);
                     showHall(hall);
-                    dialog.dismiss();
-                })
-                .setNegativeButton(R.string.cancel, null).show();
+                }).show();
     }
 
     private void confirmDelete() {

@@ -93,7 +93,6 @@ public class ExhibitRegisterFragment extends Fragment {
                     vm.pickOpenDate(date);
                     Dates.pickTime(requireContext(), hallColor(), vm.openTime.getValue(), vm::pickOpenTime);
                 }));
-        binding.testOpenButton.setOnClickListener(v -> vm.pickTestOpen());
         binding.nextButton.setOnClickListener(v -> save());
         if (exhibitId != null) binding.titleText.setText(R.string.title_exhibit_edit);
 
@@ -176,11 +175,10 @@ public class ExhibitRegisterFragment extends Fragment {
         vm.isPrivate.observe(getViewLifecycleOwner(), on -> binding.privateSwitch.setChecked(on));
         vm.isCapsule.observe(getViewLifecycleOwner(), on -> {
             binding.capsuleSwitch.setChecked(on);
-            binding.capsuleOptions.setVisibility(on ? View.VISIBLE : View.GONE);
+            binding.openDateButton.setVisibility(on ? View.VISIBLE : View.GONE);
         });
         vm.openDate.observe(getViewLifecycleOwner(), date -> showOpenDate());
         vm.openTime.observe(getViewLifecycleOwner(), time -> showOpenDate());
-        vm.testOpen.observe(getViewLifecycleOwner(), on -> showOpenDate());
         vm.getMembers().observe(getViewLifecycleOwner(), members -> updateNextButton());
         vm.getFilled().observe(getViewLifecycleOwner(), filled -> updateNextButton());
         vm.getOriginal().observe(getViewLifecycleOwner(), this::showOriginal);
@@ -205,11 +203,8 @@ public class ExhibitRegisterFragment extends Fragment {
 
     private void showOpenDate() {
         String date = viewModel.openDate.getValue();
-        boolean test = Boolean.TRUE.equals(viewModel.testOpen.getValue());
-        binding.openDateButton.setText(date == null || test
+        binding.openDateButton.setText(date == null
                 ? getString(R.string.register_open_date) : Formats.openAt(date, viewModel.openTime.getValue()));
-        binding.testOpenButton.setSelected(test);
-        binding.testOpenButton.setText(test ? R.string.register_test_on : R.string.register_test_open);
     }
 
     private void updateNextButton() {

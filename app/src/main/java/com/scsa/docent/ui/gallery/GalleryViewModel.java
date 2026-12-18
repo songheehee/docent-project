@@ -16,7 +16,7 @@ import java.util.List;
 /** 참여한 전시관마다 전시품을 받아 하나로 모은다. */
 public class GalleryViewModel extends ViewModel {
 
-    static final class Content {
+    public static final class Content {
         final List<Hall> halls;
         /** 모든 전시관의 전시품, 최신순 */
         final List<Exhibit> exhibits;
@@ -34,6 +34,26 @@ public class GalleryViewModel extends ViewModel {
             return result;
         }
 
+        /** 내가 등록한 타임캡슐. 공개 예정은 가까운 순, 공개된 것은 최신순. */
+        public List<Exhibit> myCapsules() {
+            List<Exhibit> result = new ArrayList<>();
+            for (Exhibit e : exhibits) {
+                if (e.isMine() && e.getOpenDate() != null) result.add(e);
+            }
+            Comparator<Exhibit> date = Comparator.comparing(Exhibit::getOpenDate)
+                    .thenComparing(e -> e.getOpenTime() == null ? "00:00" : e.getOpenTime());
+            result.sort((a, b) -> {
+                if (a.isLocked() != b.isLocked()) return a.isLocked() ? -1 : 1;
+                return a.isLocked() ? date.compare(a, b) : date.compare(b, a);
+            });
+            return result;
+        }
+
+        public String hallName(String id) {
+            for (Hall hall : halls) if (hall.getId().equals(id)) return hall.getName();
+            return "";
+        }
+
         boolean hasHall(String hallId) {
             for (Hall h : halls) if (h.getId().equals(hallId)) return true;
             return false;
@@ -47,15 +67,15 @@ public class GalleryViewModel extends ViewModel {
     /** 골라 보는 전시관. null 이면 전체 */
     String selectedHallId;
 
-    LiveData<Content> getContent() {
+    public LiveData<Content> getContent() {
         return content;
     }
 
-    LiveData<String> getError() {
+    public LiveData<String> getError() {
         return error;
     }
 
-    void load() {
+    public void load() {
         int load = ++lastLoad;
         ServiceLocator.hallRepository().getMyHalls(new ResultCallback<>() {
             @Override

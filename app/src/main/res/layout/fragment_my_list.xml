@@ -23,9 +23,27 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            tools:text="@string/my_halls"
+            tools:text="@string/my_capsules"
             android:textAppearance="@style/Text.Remuse.Bar" />
     </FrameLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/hallFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:scrollbars="none"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/hallChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -40,9 +58,14 @@
             android:paddingHorizontal="@dimen/screen_padding"
             android:paddingBottom="20dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_hall" />
+            tools:listitem="@layout/item_my_capsule" />
+
+        <ProgressBar
+            android:id="@+id/loading"
+            style="@style/Remuse.ListLoading" />
 
         <TextView
+            android:drawablePadding="14dp"
             android:id="@+id/messageText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

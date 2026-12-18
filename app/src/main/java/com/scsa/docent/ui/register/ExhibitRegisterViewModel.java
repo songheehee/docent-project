@@ -18,7 +18,6 @@ import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.ui.common.LiveDataCallback;
 import com.scsa.docent.ui.common.Photos;
-import com.scsa.docent.util.UiUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -49,8 +48,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
     final MutableLiveData<String> openDate;
     /** 열리는 시각 HH:mm */
     final MutableLiveData<String> openTime;
-    /** 시험용: 저장하고 30초 뒤에 연다. 그때까지의 공개일은 내일로 둔다 */
-    final MutableLiveData<Boolean> testOpen;
 
     /** 수정할 전시품의 원래 값이 채워졌는지 */
     private final MutableLiveData<Boolean> filled;
@@ -73,7 +70,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         isCapsule = state.getLiveData("isCapsule", false);
         openDate = state.getLiveData("openDate", null);
         openTime = state.getLiveData("openTime", null);
-        testOpen = state.getLiveData("testOpen", false);
         recipientId = state.getLiveData("recipientId", null);
         subjectUserIds = state.getLiveData("subjectUserIds", new ArrayList<>());
         subjectIds = state.getLiveData("subjectIds", new ArrayList<>());
@@ -122,13 +118,11 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
     }
 
     void pickOpenDate(String date) {
-        testOpen.setValue(false);
         openDate.setValue(date);
         if (openTime.getValue() == null) openTime.setValue(defaultTime(date));
     }
 
     void pickOpenTime(String time) {
-        testOpen.setValue(false);
         openTime.setValue(time);
     }
 
@@ -137,12 +131,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         LocalDateTime now = LocalDateTime.now(CapsuleAlarms.ZONE);
         if (!LocalDate.parse(date).equals(now.toLocalDate()) || now.getHour() == 23) return "00:00";
         return LocalTime.of(now.getHour() + 1, 0).toString();
-    }
-
-    void pickTestOpen() {
-        openDate.setValue(LocalDate.now().plusDays(1).toString());
-        openTime.setValue(null);
-        testOpen.setValue(true);
     }
 
     void loadMembers(String hallId) {
@@ -275,7 +263,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
             showError(R.string.register_need_date);
             return false;
         }
-        if (Boolean.TRUE.equals(isCapsule.getValue()) && !Boolean.TRUE.equals(testOpen.getValue())
+        if (Boolean.TRUE.equals(isCapsule.getValue())
                 && isOpenAtChanged() && !openAt().isAfter(LocalDateTime.now(CapsuleAlarms.ZONE))) {
             showError(R.string.register_need_future);
             return false;
@@ -323,11 +311,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         return new ResultCallback<>() {
             @Override
             public void onSuccess(Exhibit data) {
-                if (Boolean.TRUE.equals(testOpen.getValue()) && data.isLocked()) {
-                    startTestOpen(data, target);
-                } else {
-                    finish(data, target);
-                }
+                finish(data, target);
             }
 
             @Override
@@ -336,23 +320,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 error.setValue(e.getMessage());
             }
         };
-    }
-
-    private void startTestOpen(Exhibit capsule, MutableLiveData<Exhibit> target) {
-        ServiceLocator.exhibitRepository().testOpenCapsule(capsule.getId(), new ResultCallback<>() {
-            @Override
-            public void onSuccess(Void done) {
-                CapsuleAlarms.scheduleTest(capsule);
-                finish(capsule, target);
-            }
-
-            /** 전시품은 이미 저장되었으므로 다시 등록하지 않게 다음으로 넘어간다. */
-            @Override
-            public void onError(Exception e) {
-                UiUtil.toast(getApplication(), R.string.register_test_failed);
-                finish(capsule, target);
-            }
-        });
     }
 
     private static void finish(Exhibit saved, MutableLiveData<Exhibit> target) {

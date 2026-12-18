@@ -1,6 +1,6 @@
 <ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
     <item><layer-list>
-        <item><shape><solid android:color="@color/daechu_shadow" /><corners android:radius="@dimen/radius_pill" /></shape></item>
-        <item android:bottom="3dp"><shape><solid android:color="@color/daechu" /><corners android:radius="@dimen/radius_pill" /></shape></item>
+        <item><shape><solid android:color="@color/button_shadow" /><corners android:radius="@dimen/radius_pill" /></shape></item>
+        <item android:bottom="3dp"><shape><solid android:color="@color/button_walnut" /><corners android:radius="@dimen/radius_pill" /></shape></item>
     </layer-list></item>
 </ripple>

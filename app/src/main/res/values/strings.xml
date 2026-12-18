@@ -10,7 +10,7 @@
     <string name="home_greeting">안녕하세요, %1$s님</string>
     <string name="home_question">오늘은 어떤 추억을 만나볼까요?</string>
     <string name="home_hall_counts">사진 %1$d장 · 멤버 %2$d명</string>
-    <string name="home_empty">아직 전시관이 없어요.\n첫 전시관을 열어 보세요.</string>
+    <string name="home_empty">우리 가족의 첫 전시를 시작해 보세요.</string>
     <string name="home_new_hall">새 전시관 열기</string>
     <string name="home_join">초대 코드로 참여</string>
     <string name="home_nfc">NFC 태그하기</string>
@@ -30,7 +30,7 @@
     <string name="guide_home_gallery_title">모아 보기</string>
     <string name="guide_home_gallery_body">갤러리에서는 내가 참여한 전시관의 사진을 한 번에 볼 수 있어요.</string>
     <string name="guide_home_my_title">내 정보</string>
-    <string name="guide_home_my_body">프로필과 호칭을 바꾸고, 내가 녹음한 추억을 모아 볼 수 있어요. 이 안내도 마이페이지의 사용 가이드에서 다시 볼 수 있어요.</string>
+    <string name="guide_home_my_body">프로필과 호칭을 바꾸고, 녹음한 추억과 내가 만든 타임캡슐을 모아 볼 수 있어요. 이 안내도 마이페이지의 사용 가이드에서 다시 볼 수 있어요.</string>
     <string name="guide_hall_add_title">사진 추가하기</string>
     <string name="guide_hall_add_body">+ 버튼을 눌러 전시관에 사진을 올려요.</string>
     <string name="guide_hall_exhibit_title">사진 열기</string>
@@ -58,13 +58,15 @@
 
     <string name="title_create_hall">새 전시관 열기</string>
     <string name="title_join_hall">초대 코드로 참여</string>
-    <string name="create_color">전시관 색</string>
-    <string name="color_ssuk">쑥색</string>
-    <string name="color_daechu">대추색</string>
-    <string name="color_hwangto">황토색</string>
-    <string name="color_jjok">쪽빛</string>
-    <string name="color_jaju">자주색</string>
-    <string name="color_muk">먹색</string>
+    <string name="create_color">표지 색상</string>
+    <string name="color_ssuk">세이지 그린</string>
+    <string name="color_daechu">더스티 로즈</string>
+    <string name="color_hwangto">허니 베이지</string>
+    <string name="color_jjok">빈티지 블루</string>
+    <string name="color_jaju">라벤더 모브</string>
+    <string name="color_muk">모카 브라운</string>
+    <string name="color_apricot">애프리콧</string>
+    <string name="color_olive">올리브</string>
     <string name="create_name">전시관 이름</string>
     <string name="create_name_hint">예) 우리 가족의 이야기</string>
     <string name="create_nickname">나의 호칭</string>
@@ -97,7 +99,7 @@
     <string name="hall_invite_later">나중에 할게요</string>
     <string name="invite_message">‘%1$s’ 전시관에 초대해요. 리뮤즈 홈에서 다음 초대 코드를 입력해 주세요.\n%2$s</string>
     <string name="personal_color">표지 색상</string>
-    <string name="default_color">전시관 기본색</string>
+    <string name="default_color">전시관 기본색으로 되돌리기</string>
     <string name="transfer_before_leave">먼저 다른 멤버에게 큐레이터 권한을 넘겨 주세요.</string>
     <string name="settings_admin">큐레이터</string>
     <string name="settings_member_more">%1$s 관리</string>
@@ -137,7 +139,7 @@
     <string name="hall_private">나만 보기</string>
     <string name="hall_days_left">D-%1$,d</string>
     <string name="hall_exhibit_info">추억 %1$d · %2$s</string>
-    <string name="hall_capsule_info">타임캡슐 · %1$s년 공개</string>
+    <string name="hall_capsule_info">%1$s 공개</string>
     <string name="hall_exhibits_empty">아직 사진이 없어요.\n+ 버튼을 눌러 첫 사진을 올려 보세요.</string>
 
     <string name="me_badge">나</string>
@@ -168,9 +170,6 @@
     <string name="register_need_title">제목을 적어 주세요.</string>
     <string name="register_need_date">타임캡슐이 열릴 날을 골라 주세요.</string>
     <string name="register_need_future">타임캡슐이 열리는 때는 지금보다 뒤로 골라 주세요.</string>
-    <string name="register_test_open">테스트: 30초 뒤</string>
-    <string name="register_test_on">30초 뒤에 열려요</string>
-    <string name="register_test_failed">저장은 했지만 30초 뒤 열기를 시작하지 못했어요. 내일 열려요.</string>
     <string name="register_photo_failed">사진을 불러오지 못했어요. 다른 사진을 골라 주세요.</string>
     <string name="register_no_camera">사진을 찍을 카메라 앱이 없어요.</string>
 
@@ -204,7 +203,7 @@
     <string name="exhibit_more">수정, 태그 연결, 삭제</string>
     <string name="exhibit_memory_count">추억 %1$d</string>
     <string name="exhibit_peek">위로 밀어 추억 %1$d개 보기</string>
-    <string name="exhibit_peek_empty">아직 남겨진 추억이 없어요</string>
+    <string name="exhibit_peek_empty">첫 목소리를 남겨 보세요</string>
     <string name="exhibit_expand">추억 목록 펼치기</string>
     <string name="exhibit_collapse">추억 목록 접기</string>
     <string name="exhibit_years">함께한 %1$d년</string>
@@ -336,14 +335,19 @@
     <string name="gallery_all">전체</string>
     <!-- 마이 -->
     <string name="my_title">마이페이지</string>
-    <string name="my_halls">내 전시관</string>
+    <string name="my_capsules">타임캡슐</string>
+    <string name="my_records">나의 기록</string>
+    <string name="my_profile_edit">프로필 편집</string>
+    <string name="my_capsules_empty">미래의 누군가에게 오늘의 목소리를 선물해 보세요.</string>
+    <string name="my_capsule_open">공개됨</string>
+    <string name="home_curator">큐레이터</string>
+    <string name="my_loading_count">–</string>
     <string name="my_memories">녹음한 추억</string>
     <string name="my_settings">설정</string>
     <string name="my_guide">사용 가이드</string>
     <string name="my_support">고객센터</string>
-    <string name="my_halls_empty">아직 참여한 전시관이 없어요.\n홈에서 전시관을 열거나 초대 코드로 참여해 보세요.</string>
-    <string name="my_memories_empty">아직 녹음한 추억이 없어요.\n사진을 열고 추억을 남겨 보세요.</string>
-    <string name="my_memory_info">%1$s · %2$s · %3$s</string>
+    <string name="my_memories_empty">사진에 첫 번째 목소리를 남겨 보세요.</string>
+    <string name="my_memory_info">%1$s · %2$s</string>
     <string name="my_memory_more">%1$s 제목 수정, 삭제</string>
     <string name="my_memory_rename">제목 수정</string>
     <string name="my_memory_locked">타임캡슐이 아직 열리지 않아서 들을 수 없어요.</string>
@@ -379,4 +383,10 @@
     <string name="my_logout">로그아웃</string>
     <string name="my_logout_confirm">로그아웃할까요?</string>
     <string name="cd_profile_photo">프로필 사진</string>
+    <string name="home_halls_title">나의 전시관</string>
+    <string name="list_loading">불러오는 중</string>
+    <string name="memory_open_photo">사진으로 이동</string>
+    <string name="photo_zoom">사진 확대 또는 축소</string>
+    <string name="cover_preview_initial">리</string>
+    <string name="cover_preview_description">내 화면에서만 표지 색이 바뀌어요.</string>
 </resources>

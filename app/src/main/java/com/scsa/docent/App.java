@@ -31,6 +31,14 @@ public class App extends Application {
         super.onCreate();
         instance = this;
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        // 이름순으로 고정하면서 폐기한 전시관 방문 기록만 정리한다.
+        if (!prefs.getBoolean("recent_hall_removed", false)) {
+            new Thread(() -> {
+                if (deleteSharedPreferences("recent_hall")) {
+                    prefs.edit().putBoolean("recent_hall_removed", true).apply();
+                }
+            }, "remove-legacy-hall-history").start();
+        }
     }
 
     public static App getInstance() {

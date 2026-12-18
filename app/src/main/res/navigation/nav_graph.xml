@@ -75,9 +75,9 @@
 
     <!-- 19 마이에서 여는 화면 -->
     <fragment
-        android:id="@+id/myHallsFragment"
+        android:id="@+id/myCapsulesFragment"
         android:name="com.scsa.docent.ui.my.MyHallsFragment"
-        android:label="@string/my_halls" />
+        android:label="@string/my_capsules" />
 
     <fragment
         android:id="@+id/myMemoriesFragment"

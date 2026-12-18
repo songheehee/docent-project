@@ -55,8 +55,8 @@
         <item name="android:stateListAnimator">@null</item>
         <item name="android:textAppearance">@style/Text.Remuse.Body</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/on_daechu</item>
-        <item name="iconTint">@color/on_daechu</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">8dp</item>
         <item name="iconSize">22dp</item>
@@ -145,7 +145,7 @@
     <style name="Widget.Remuse.Row" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">11dp</item>
+        <item name="android:layout_marginTop">@dimen/card_gap</item>
         <item name="android:background">@drawable/bg_item</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:minHeight">52dp</item>
@@ -175,7 +175,7 @@
     </style>
     <style name="Widget.Remuse.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/hanji_light</item>
-        <item name="boxStrokeColor">@color/daechu</item>
+        <item name="boxStrokeColor">@color/button_walnut</item>
         <item name="boxCornerRadiusTopStart">@dimen/corner_input</item>
         <item name="boxCornerRadiusTopEnd">@dimen/corner_input</item>
         <item name="boxCornerRadiusBottomStart">@dimen/corner_input</item>
@@ -209,5 +209,13 @@
         <item name="android:padding">13dp</item>
         <item name="android:scaleType">fitCenter</item>
         <item name="tint">@color/night_ink</item>
+    </style>
+
+    <style name="Remuse.ListLoading" parent="">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:indeterminateTint">@color/button_walnut</item>
+        <item name="android:contentDescription">@string/list_loading</item>
     </style>
 </resources>

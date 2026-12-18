@@ -5,7 +5,7 @@
     <dimen name="touch_min">44dp</dimen>
     <dimen name="btn_height">50dp</dimen>
     <dimen name="btn_height_small">44dp</dimen>
-    <dimen name="radius_card">18dp</dimen>
+    <dimen name="radius_card">16dp</dimen>
     <dimen name="radius_photo">16dp</dimen>
     <dimen name="radius_input">12dp</dimen>
     <dimen name="radius_pill">999dp</dimen>
@@ -17,12 +17,11 @@
     <dimen name="space_l">24dp</dimen>
     <dimen name="space_xl">32dp</dimen>
 
-    <dimen name="corner_card">16dp</dimen>
+    <dimen name="corner_card">@dimen/radius_card</dimen>
     <dimen name="corner_input">12dp</dimen>
     <dimen name="stroke">1dp</dimen>
     <dimen name="avatar_l">80dp</dimen>
 
-    <dimen name="avatar_s">36dp</dimen>
 
     <dimen name="text_display">26sp</dimen>
     <!-- 갤러리, 마이페이지 제목 -->
@@ -31,7 +30,7 @@
     <dimen name="text_subtitle">17sp</dimen>
     <dimen name="text_body">15sp</dimen>
     <dimen name="text_caption">13sp</dimen>
-    <dimen name="text_small">12sp</dimen>
     <!-- 갤러리에서 전시관 이름이 길 때 -->
     <dimen name="hall_chip_max">180dp</dimen>
+    <dimen name="card_gap">12dp</dimen>
 </resources>

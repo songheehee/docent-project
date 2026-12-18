@@ -64,7 +64,7 @@ public class GalleryFragment extends Fragment {
         Map<String, String> names = new HashMap<>();
         for (Hall hall : content.halls) names.put(hall.getId(), hall.getName());
         List<Exhibit> exhibits = content.of(viewModel.selectedHallId);
-        adapter.submit(exhibits, names);
+        adapter.submit(exhibits, viewModel.selectedHallId == null ? names : null);
         showChips(content);
         showMessage(exhibits.isEmpty() ? getString(R.string.gallery_empty) : null);
     }
@@ -95,6 +95,10 @@ public class GalleryFragment extends Fragment {
     }
 
     private void showMessage(@Nullable String message) {
+        binding.loading.setVisibility(View.GONE);
+        boolean empty = binding.getRoot().getContext().getString(R.string.gallery_empty).equals(message);
+        binding.messageText.setCompoundDrawablesWithIntrinsicBounds(
+                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
         binding.messageText.setText(message);
         binding.messageText.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }

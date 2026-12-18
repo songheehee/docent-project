@@ -69,12 +69,17 @@ class MyMemoryAdapter extends RecyclerView.Adapter<MyMemoryAdapter.Holder> {
         // 잠긴 타임캡슐에 남긴 추억은 나도 아직 들을 수 없다
         b.playIcon.setImageResource(m.getAudioUrl() == null ? R.drawable.ic_lock
                 : now != null && now.isPlaying(m) ? R.drawable.ic_pause : R.drawable.ic_play);
+        boolean playing = now != null && now.isPlaying(m);
+        b.titleText.setTextColor(context.getColor(playing ? R.color.daechu : R.color.ink));
+        b.playIcon.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                context.getColor(playing ? R.color.ssuk_text : R.color.button_walnut)));
         b.titleText.setText(title);
         b.infoText.setText(context.getString(R.string.my_memory_info, m.getExhibitTitle(),
-                Formats.date(m.getCreatedAt()), Formats.duration(m.getDurationMs())));
+                Formats.date(m.getCreatedAt())));
+        b.durationText.setText(Formats.duration(m.getDurationMs()));
         b.getRoot().setOnClickListener(v -> listener.onPlay(m));
         b.moreButton.setContentDescription(context.getString(R.string.my_memory_more, title));
-        b.moreButton.setOnClickListener(v -> listener.onMore(v, m));
+        b.moreButton.setOnClickListener(v -> listener.onMore(b.getRoot(), m));
     }
 
     @Override

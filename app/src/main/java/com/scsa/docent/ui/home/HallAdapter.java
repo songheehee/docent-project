@@ -45,7 +45,9 @@ public class HallAdapter extends RecyclerView.Adapter<HallAdapter.Holder> {
         ItemHallBinding b = holder.binding;
         Context context = b.getRoot().getContext();
         HallColors.showCover(b.coverText, HallColors.selected(context, hall), hall.getName());
+        b.curatorBadge.setVisibility(hall.isAdmin() ? android.view.View.VISIBLE : android.view.View.GONE);
         b.nameText.setText(hall.getName());
+        androidx.appcompat.widget.TooltipCompat.setTooltipText(b.getRoot(), hall.getName());
         b.countText.setText(context.getString(
                 R.string.home_hall_counts, hall.getExhibitCount(), hall.getMemberCount()));
         b.getRoot().setOnClickListener(v -> onClick.accept(hall));

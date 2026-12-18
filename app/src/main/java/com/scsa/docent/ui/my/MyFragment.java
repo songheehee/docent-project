@@ -18,6 +18,7 @@ import com.scsa.docent.databinding.FragmentMyBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
 import com.scsa.docent.ui.common.MeViewModel;
+import com.scsa.docent.ui.gallery.GalleryViewModel;
 import com.scsa.docent.util.ImageUtil;
 
 /** 19 마이 */
@@ -46,7 +47,17 @@ public class MyFragment extends Fragment {
         binding.cardProfile.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_my_to_nickname));
 
-        openOnClick(binding.rowHalls, R.id.myHallsFragment);
+        ViewModelProvider models = new ViewModelProvider(this);
+        MyMemoriesViewModel memories = models.get(MyMemoriesViewModel.class);
+        GalleryViewModel gallery = models.get(GalleryViewModel.class);
+        memories.getMemories().observe(getViewLifecycleOwner(), list ->
+                binding.memoriesCount.setText(String.valueOf(list.size())));
+        gallery.getContent().observe(getViewLifecycleOwner(), content ->
+                binding.capsulesCount.setText(String.valueOf(content.myCapsules().size())));
+        memories.load();
+        gallery.load();
+
+        openOnClick(binding.rowCapsules, R.id.myCapsulesFragment);
         openOnClick(binding.rowMemories, R.id.myMemoriesFragment);
         openOnClick(binding.rowSettings, R.id.settingsFragment);
         // 안내는 홈에서 시작한다

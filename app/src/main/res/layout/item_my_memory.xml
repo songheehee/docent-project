@@ -14,7 +14,7 @@
         android:importantForAccessibility="no"
         android:padding="8dp"
         android:src="@drawable/ic_play"
-        app:tint="@color/on_daechu" />
+        app:tint="@color/white" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -39,8 +39,18 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="@style/Text.Remuse.Caption"
-            tools:text="우리의 여름날 · 2026.03.11 · 00:58" />
+            tools:text="우리의 여름날 · 2026.03.11" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/durationText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/Text.Remuse.Caption"
+        android:textColor="@color/muk_light"
+        tools:text="00:58" />
 
     <ImageButton
         android:id="@+id/moreButton"

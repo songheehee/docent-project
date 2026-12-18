@@ -52,9 +52,6 @@ public final class CapsuleAlarms {
     private static final String CHANNEL = "capsule_open";
     private static final String ACTION_OPEN = "com.scsa.docent.OPEN_CAPSULE";
     private static final String EXTRA_EXHIBIT = "exhibitId";
-    private static final String EXTRA_TITLE = "title";
-    private static final String ACTION_TEST = "com.scsa.docent.TEST_CAPSULE";
-    private static final long TEST_DELAY_MS = 30_000;
     private static final int SYNC_JOB = 1;
     /** 서버와 같은 한국 시간 */
     public static final ZoneId ZONE = CapsuleSchedule.ZONE;
@@ -187,32 +184,6 @@ public final class CapsuleAlarms {
         } else {
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, intent);
         }
-    }
-
-    /** 시험용: 서버가 30초 뒤에 열어 주기로 한 타임캡슐. */
-    public static void scheduleTest(Exhibit capsule) {
-        Context context = App.getInstance();
-        Intent intent = new Intent(context, CapsuleReceiver.class)
-                .setAction(ACTION_TEST)
-                .setData(Uri.fromParts("remuse", capsule.getId(), null))
-                .putExtra(EXTRA_EXHIBIT, capsule.getId())
-                .putExtra(EXTRA_TITLE, capsule.getTitle());
-        setAt(context.getSystemService(AlarmManager.class), System.currentTimeMillis() + TEST_DELAY_MS,
-                PendingIntent.getBroadcast(context, 0, intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-    }
-
-    /** 시험용 알람이면 알리고 true. 내일 또 알리지 않도록 기다리는 목록에서 뺀다. */
-    static boolean notifyTest(Intent intent) {
-        if (!ACTION_TEST.equals(intent.getAction())) return false;
-        if (!ServiceLocator.authRepository().isLoggedIn()) return true;
-        String exhibitId = intent.getStringExtra(EXTRA_EXHIBIT);
-        List<Capsule> capsules = load();
-        capsules.removeIf(c -> c.exhibitId.equals(exhibitId));
-        save(capsules);
-        setAlarm();
-        show(new Capsule(exhibitId, intent.getStringExtra(EXTRA_TITLE), now().toLocalDate().toString(), null));
-        return true;
     }
 
     private static PendingIntent alarmIntent(Context context) {

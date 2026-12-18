@@ -105,9 +105,9 @@ public final class CoachMarks extends FrameLayout {
     /** 새 화면을 보여주는 동안에는 옅게 덮는다 */
     private static final int DIM_MOVING = 0x4D1A140F;
     /** 홈이 그려질 때까지 기다리는 시간 */
-    private static final long DELAY_MS = 400;
+    private static final long DELAY_MS = 250;
     /** 다음 화면으로 넘어가면 설명하기 전에 새 화면을 잠시 보여주는 시간 */
-    private static final long SCREEN_MS = 500;
+    private static final long SCREEN_MS = 220;
 
     private final ViewCoachBubbleBinding bubble;
     private final Paint border = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -288,6 +288,8 @@ public final class CoachMarks extends FrameLayout {
         boolean last = newIndex == screen.texts.length - 1 && screen.next() == null;
         bubble.titleText.setText(screen.texts[newIndex][0]);
         bubble.bodyText.setText(screen.texts[newIndex][1]);
+        bubble.stepProgress.setMax(Screen.total());
+        bubble.stepProgress.setProgress(screen.offset() + newIndex + 1);
         bubble.countText.setText(getResources().getString(
                 R.string.guide_count, screen.offset() + newIndex + 1, Screen.total()));
         bubble.skipButton.setVisibility(last ? GONE : VISIBLE);

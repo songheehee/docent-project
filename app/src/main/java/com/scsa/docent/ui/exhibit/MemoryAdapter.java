@@ -86,10 +86,14 @@ class MemoryAdapter extends RecyclerView.Adapter<MemoryAdapter.Holder> {
         b.infoText.setText(context.getString(
                 R.string.memory_info, title, Formats.shortDate(m.getCreatedAt())));
         b.durationText.setText(Formats.duration(m.getDurationMs()));
-        b.playIcon.setImageResource(now != null && now.isPlaying(m)
+        boolean playing = now != null && now.isPlaying(m);
+        b.getRoot().setBackgroundResource(playing ? R.drawable.bg_playing : R.drawable.bg_night_item);
+        b.durationText.setTextColor(context.getColor(playing ? R.color.gold : R.color.night_sub));
+        b.playIcon.setImageResource(playing
                 ? R.drawable.ic_pause_small : R.drawable.ic_play_small);
         b.getRoot().setContentDescription(
-                context.getString(R.string.memory_play, m.getAuthorNickname()) + ", " + title);
+                (playing ? context.getString(R.string.mini_pause) + ", " + m.getAuthorNickname()
+                        : context.getString(R.string.memory_play, m.getAuthorNickname())) + ", " + title);
         b.getRoot().setOnClickListener(v -> onClick.accept(m));
         // 내 추억은 제목 수정·삭제, 큐레이터는 누구의 추억이든 삭제
         boolean manageable = editable && (m.isMine() || curator);
