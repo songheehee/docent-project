@@ -1,6 +1,9 @@
 package com.scsa.docent.ui.common;
 
 import android.view.View;
+import android.widget.TextView;
+
+import androidx.annotation.StringRes;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.DefaultLifecycleObserver;
@@ -40,6 +43,17 @@ public final class LoadFeedback implements DefaultLifecycleObserver {
             feedback.bar = bar;
             bar.show();
         });
+    }
+
+    /** 불러오기를 마친 목록 화면: 로딩을 숨기고, 비었으면 빈 액자 그림과 안내를 보여 준다. */
+    public static void showEmpty(View loading, TextView messageText,
+                                 @StringRes int emptyMessage, boolean empty) {
+        loading.setVisibility(View.GONE);
+        messageText.setCompoundDrawablesWithIntrinsicBounds(
+                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
+        if (empty) messageText.setText(emptyMessage);
+        else messageText.setText(null);
+        messageText.setVisibility(empty ? View.VISIBLE : View.GONE);
     }
 
     private void dismiss() {

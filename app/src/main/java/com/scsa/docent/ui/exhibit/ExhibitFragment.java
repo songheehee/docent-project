@@ -48,7 +48,7 @@ public class ExhibitFragment extends Fragment {
     private MemoryAdapter adapter;
     private String exhibitId;
     private final androidx.activity.result.ActivityResultLauncher<String> saveDocument =
-            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.CreateDocument("image/*"),
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.CreateDocument("image/jpeg"),
                     uri -> {
                         if (uri != null) PhotoDownload.save(requireContext(), exhibitId, uri);
                     });
@@ -330,7 +330,7 @@ public class ExhibitFragment extends Fragment {
         menu.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.savePhoto) {
                 if (android.os.Build.VERSION.SDK_INT >= 29) PhotoDownload.save(requireContext(), exhibitId, null);
-                else saveDocument.launch("REMUSE_" + exhibitId);
+                else saveDocument.launch("REMUSE_" + exhibitId + ".jpg");
             } else if (item.getItemId() == R.id.editExhibit) {
                 nav.navigate(R.id.exhibitRegisterFragment, viewModel.editArgs());
             } else if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment);

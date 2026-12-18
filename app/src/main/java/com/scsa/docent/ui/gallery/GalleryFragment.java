@@ -73,7 +73,8 @@ public class GalleryFragment extends Fragment {
         List<Exhibit> exhibits = content.of(viewModel.selectedHallId);
         adapter.submit(exhibits, viewModel.selectedHallId == null ? names : null);
         showChips(content);
-        showMessage(exhibits.isEmpty() ? getString(R.string.gallery_empty) : null);
+        LoadFeedback.showEmpty(binding.loading, binding.messageText,
+                R.string.gallery_empty, exhibits.isEmpty());
     }
 
     /** 전시관이 하나뿐이면 고를 것이 없어 숨긴다. */
@@ -99,15 +100,6 @@ public class GalleryFragment extends Fragment {
         LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) chip.getLayoutParams();
         params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.space_s));
         binding.hallChips.addView(chip, params);
-    }
-
-    private void showMessage(@Nullable String message) {
-        binding.loading.setVisibility(View.GONE);
-        boolean empty = binding.getRoot().getContext().getString(R.string.gallery_empty).equals(message);
-        binding.messageText.setCompoundDrawablesWithIntrinsicBounds(
-                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
-        binding.messageText.setText(message);
-        binding.messageText.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }
 
     private void open(int destination, Exhibit exhibit) {

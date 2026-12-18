@@ -55,7 +55,7 @@ public class HomeFragment extends Fragment {
         viewModel.getHalls().observe(getViewLifecycleOwner(), halls -> {
             binding.hallsTitle.setVisibility(halls.isEmpty() ? View.GONE : View.VISIBLE);
             adapter.submit(halls);
-            showMessage(binding, halls.isEmpty() ? getString(R.string.home_empty) : null);
+            LoadFeedback.showEmpty(binding.loading, binding.messageText, R.string.home_empty, halls.isEmpty());
             CoachMarks.startOnce(this, guideTargets(binding));
         });
     }
@@ -75,15 +75,6 @@ public class HomeFragment extends Fragment {
                 () -> binding.nfcButton,
                 () -> requireActivity().findViewById(R.id.bottom_nav).findViewById(R.id.galleryFragment),
                 () -> binding.myButton);
-    }
-
-    private static void showMessage(FragmentHomeBinding binding, @Nullable String message) {
-        binding.loading.setVisibility(View.GONE);
-        boolean empty = binding.getRoot().getContext().getString(R.string.home_empty).equals(message);
-        binding.messageText.setCompoundDrawablesWithIntrinsicBounds(
-                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
-        binding.messageText.setText(message);
-        binding.messageText.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }
 
     private static void openHall(NavController nav, Hall hall) {

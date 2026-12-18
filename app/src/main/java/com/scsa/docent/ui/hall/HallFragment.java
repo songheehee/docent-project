@@ -73,7 +73,8 @@ public class HallFragment extends Fragment {
         viewModel.getHall().observe(getViewLifecycleOwner(), this::showHall);
         viewModel.getExhibits().observe(getViewLifecycleOwner(), exhibits -> {
             exhibitAdapter.submit(exhibits);
-            showMessage(exhibits.isEmpty() ? getString(R.string.hall_exhibits_empty) : null);
+            LoadFeedback.showEmpty(binding.loading, binding.messageText,
+                    R.string.hall_exhibits_empty, exhibits.isEmpty());
         });
         LoadFeedback.observe(this, viewModel.getError(), () -> viewModel.load(hallId));
         if (GuideSample.is(hallId)) {
@@ -148,15 +149,6 @@ public class HallFragment extends Fragment {
             if (i > 0) params.setMarginStart(-Math.round(7 * density));
             stack.addView(avatar, params);
         }
-    }
-
-    private void showMessage(@Nullable String message) {
-        binding.loading.setVisibility(View.GONE);
-        boolean empty = binding.getRoot().getContext().getString(R.string.hall_exhibits_empty).equals(message);
-        binding.messageText.setCompoundDrawablesWithIntrinsicBounds(
-                0, empty ? R.drawable.ic_empty_frame : 0, 0, 0);
-        binding.messageText.setText(message);
-        binding.messageText.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }
 
     private void openExhibit(Exhibit exhibit) {

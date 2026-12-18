@@ -5,6 +5,7 @@ import android.nfc.NfcAdapter;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,7 +38,11 @@ public class NfcWriteFragment extends Fragment {
         NavController nav = NavHostFragment.findNavController(this);
 
         binding.closeButton.setOnClickListener(v -> nav.popBackStack());
-        binding.laterButton.setOnClickListener(v -> nav.popBackStack());
+        // 길게 누르기는 눈에 띄지 않아서 나중에 어디서 연결하는지 알려 준다
+        binding.laterButton.setOnClickListener(v -> {
+            Toast.makeText(requireContext(), R.string.nfc_write_later_hint, Toast.LENGTH_LONG).show();
+            nav.popBackStack();
+        });
         viewModel.getExhibit().observe(getViewLifecycleOwner(), exhibit -> title = exhibit.getTitle());
         viewModel.getError().observe(getViewLifecycleOwner(), this::showMessage);
         viewModel.getResult().observe(getViewLifecycleOwner(), this::showResult);

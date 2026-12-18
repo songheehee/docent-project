@@ -1,12 +1,12 @@
 package com.scsa.docent.ui.hall;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.scsa.docent.R;
@@ -18,6 +18,7 @@ import com.scsa.docent.ui.common.Photos;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 /** 전시품의 2열 사진 그리드. 전시관의 전시품 탭과 갤러리 탭에서 쓴다. 잠긴 타임캡슐은 사진 없이 베이지 타일로 보여준다. */
@@ -36,12 +37,49 @@ public class ExhibitAdapter extends RecyclerView.Adapter<ExhibitAdapter.Holder> 
         submit(newExhibits, null);
     }
 
-    /** @param newHallNames 여러 전시관을 모아 볼 때 전시품 아래에 보여줄 전시관 이름 (hallId → 이름) */
-    @SuppressLint("NotifyDataSetChanged")
+    /**
+     * 화면에 돌아올 때마다 다시 불러오므로 바뀐 칸만 다시 그린다 (사진 깜빡임 방지).
+     * @param newHallNames 여러 전시관을 모아 볼 때 전시품 아래에 보여줄 전시관 이름 (hallId → 이름)
+     */
     public void submit(List<Exhibit> newExhibits, Map<String, String> newHallNames) {
+        List<Exhibit> oldExhibits = exhibits;
+        Map<String, String> oldHallNames = hallNames;
+        DiffUtil.DiffResult diff = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override public int getOldListSize() { return oldExhibits.size(); }
+
+            @Override public int getNewListSize() { return newExhibits.size(); }
+
+            @Override public boolean areItemsTheSame(int oldPos, int newPos) {
+                return Objects.equals(oldExhibits.get(oldPos).getId(), newExhibits.get(newPos).getId());
+            }
+
+            @Override public boolean areContentsTheSame(int oldPos, int newPos) {
+                Exhibit a = oldExhibits.get(oldPos);
+                Exhibit b = newExhibits.get(newPos);
+                return sameContent(a, b)
+                        && Objects.equals(hallName(oldHallNames, a), hallName(newHallNames, b));
+            }
+        });
         exhibits = newExhibits;
         hallNames = newHallNames;
-        notifyDataSetChanged();
+        diff.dispatchUpdatesTo(this);
+    }
+
+    /** 칸에 보이는 값이 모두 같은지 */
+    private static boolean sameContent(Exhibit a, Exhibit b) {
+        return Objects.equals(a.getTitle(), b.getTitle())
+                && Objects.equals(a.getPhotoUrl(), b.getPhotoUrl())
+                && a.isLocked() == b.isLocked()
+                && a.isPrivateExhibit() == b.isPrivateExhibit()
+                && a.getDaysLeft() == b.getDaysLeft()
+                && a.getMemoryCount() == b.getMemoryCount()
+                && Objects.equals(a.getOpenDate(), b.getOpenDate())
+                && Objects.equals(a.getCreatedAt(), b.getCreatedAt());
+    }
+
+    /** 모아 보기가 아니면 null */
+    private static String hallName(Map<String, String> names, Exhibit e) {
+        return names == null ? null : String.valueOf(names.get(e.getHallId()));
     }
 
     @NonNull

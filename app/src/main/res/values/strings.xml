@@ -179,6 +179,7 @@
     <string name="nfc_write_step3">\"연결됐어요\"가 뜰 때까지 기다려요</string>
     <string name="nfc_write_tip">금속 액자는 잘 읽히지 않아요. 나무나 플라스틱 액자를 권해요.</string>
     <string name="nfc_write_later">나중에 연결하기</string>
+    <string name="nfc_write_later_hint">전시품 화면의 ⋮ 메뉴나 사진을 길게 눌러 언제든 연결할 수 있어요.</string>
     <string name="nfc_write_done_title">연결됐어요</string>
     <string name="nfc_write_done_body">이제 액자에 폰을 대면\n\'%1$s\'의 추억이 열려요.</string>
     <string name="nfc_write_done">완료</string>
