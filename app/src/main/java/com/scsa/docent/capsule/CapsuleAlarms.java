@@ -33,15 +33,16 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.di.ServiceLocator;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
- * 타임캡슐이 열리는 날 00:00 에 알린다.
- * 잠긴 타임캡슐 목록을 폰에 저장해 두고 가장 이른 날에 알람을 하나만 맞추므로, 그 시각에 서버가 꺼져 있어도 울린다.
+ * 타임캡슐이 열리는 때(날짜와 시각)에 알린다.
+ * 잠긴 타임캡슐 목록을 폰에 저장해 두고 가장 이른 때에 알람을 하나만 맞추므로, 그 시각에 서버가 꺼져 있어도 울린다.
  * 모든 메서드는 메인 스레드에서 부른다.
  */
 public final class CapsuleAlarms {
@@ -55,6 +56,8 @@ public final class CapsuleAlarms {
     private static final String ACTION_TEST = "com.scsa.docent.TEST_CAPSULE";
     private static final long TEST_DELAY_MS = 30_000;
     private static final int SYNC_JOB = 1;
+    /** 서버와 같은 한국 시간 */
+    public static final ZoneId ZONE = CapsuleSchedule.ZONE;
 
     /** 알림 권한을 물어볼 때가 되었는지: 기다리는 타임캡슐이 있는데 아직 묻지 않았다 */
     private static final MutableLiveData<Boolean> needsPermission = new MutableLiveData<>(false);
@@ -107,7 +110,7 @@ public final class CapsuleAlarms {
             return;
         }
         if (index == halls.size()) {
-            save(CapsuleSchedule.merge(load(), locked, today()));
+            save(CapsuleSchedule.merge(load(), locked, now()));
             setAlarm();
             onDone.run();
             return;
@@ -116,7 +119,7 @@ public final class CapsuleAlarms {
             @Override
             public void onSuccess(List<Exhibit> exhibits) {
                 for (Exhibit e : exhibits) {
-                    if (e.isLocked()) locked.add(new Capsule(e.getId(), e.getTitle(), e.getOpenDate()));
+                    if (e.isLocked()) locked.add(new Capsule(e.getId(), e.getTitle(), e.getOpenDate(), e.getOpenTime()));
                 }
                 collect(id, halls, index + 1, locked, onDone);
             }
@@ -155,7 +158,7 @@ public final class CapsuleAlarms {
     /** 열린 타임캡슐을 알리고 다음 알람을 맞춘다. 폰이 꺼져 있었으면 켜진 뒤에 불린다. */
     static void notifyOpened() {
         List<Capsule> capsules = load();
-        List<Capsule> opened = CapsuleSchedule.open(capsules, today());
+        List<Capsule> opened = CapsuleSchedule.open(capsules, now());
         capsules.removeAll(opened);
         save(capsules);
         for (Capsule c : opened) show(c);
@@ -208,7 +211,7 @@ public final class CapsuleAlarms {
         capsules.removeIf(c -> c.exhibitId.equals(exhibitId));
         save(capsules);
         setAlarm();
-        show(new Capsule(exhibitId, intent.getStringExtra(EXTRA_TITLE), today().toString()));
+        show(new Capsule(exhibitId, intent.getStringExtra(EXTRA_TITLE), now().toLocalDate().toString(), null));
         return true;
     }
 
@@ -265,8 +268,8 @@ public final class CapsuleAlarms {
 
     // ---- 저장 ----
 
-    private static LocalDate today() {
-        return LocalDate.now(CapsuleSchedule.ZONE);
+    private static LocalDateTime now() {
+        return LocalDateTime.now(ZONE);
     }
 
     private static SharedPreferences prefs() {

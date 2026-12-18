@@ -87,9 +87,12 @@ public class ExhibitRegisterFragment extends Fragment {
         binding.capsuleRow.setOnClickListener(v -> binding.capsuleSwitch.performClick());
         binding.privateSwitch.setOnCheckedChangeListener((v, on) -> vm.isPrivate.setValue(on));
         binding.capsuleSwitch.setOnCheckedChangeListener((v, on) -> vm.isCapsule.setValue(on));
-        binding.openDateButton.setOnClickListener(v -> Dates.pick(requireContext(),
-                HallColors.selected(requireContext(), hallId, requireArguments().getString("hallColor")),
-                vm.openDate.getValue(), LocalDate.now().plusDays(1), vm::pickOpenDate));
+        // 날짜를 고르면 이어서 시각을 고른다
+        binding.openDateButton.setOnClickListener(v -> Dates.pick(requireContext(), hallColor(),
+                vm.openDate.getValue(), LocalDate.now(), date -> {
+                    vm.pickOpenDate(date);
+                    Dates.pickTime(requireContext(), hallColor(), vm.openTime.getValue(), vm::pickOpenTime);
+                }));
         binding.testOpenButton.setOnClickListener(v -> vm.pickTestOpen());
         binding.nextButton.setOnClickListener(v -> save());
         if (exhibitId != null) binding.titleText.setText(R.string.title_exhibit_edit);
@@ -176,6 +179,7 @@ public class ExhibitRegisterFragment extends Fragment {
             binding.capsuleOptions.setVisibility(on ? View.VISIBLE : View.GONE);
         });
         vm.openDate.observe(getViewLifecycleOwner(), date -> showOpenDate());
+        vm.openTime.observe(getViewLifecycleOwner(), time -> showOpenDate());
         vm.testOpen.observe(getViewLifecycleOwner(), on -> showOpenDate());
         vm.getMembers().observe(getViewLifecycleOwner(), members -> updateNextButton());
         vm.getFilled().observe(getViewLifecycleOwner(), filled -> updateNextButton());
@@ -195,11 +199,15 @@ public class ExhibitRegisterFragment extends Fragment {
         vm.getCreated().observe(getViewLifecycleOwner(), exhibit -> openNfcWrite(nav, exhibit));
     }
 
+    private String hallColor() {
+        return HallColors.selected(requireContext(), hallId, requireArguments().getString("hallColor"));
+    }
+
     private void showOpenDate() {
         String date = viewModel.openDate.getValue();
         boolean test = Boolean.TRUE.equals(viewModel.testOpen.getValue());
         binding.openDateButton.setText(date == null || test
-                ? getString(R.string.register_open_date) : Formats.date(date));
+                ? getString(R.string.register_open_date) : Formats.openAt(date, viewModel.openTime.getValue()));
         binding.testOpenButton.setSelected(test);
         binding.testOpenButton.setText(test ? R.string.register_test_on : R.string.register_test_open);
     }

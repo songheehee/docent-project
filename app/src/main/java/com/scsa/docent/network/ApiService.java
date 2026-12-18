@@ -149,6 +149,7 @@ public interface ApiService {
                                 @Part("description") RequestBody description,
                                 @Part("privateExhibit") RequestBody privateExhibit,
                                 @Part("openDate") RequestBody openDate,
+                                @Part("openTime") RequestBody openTime,
                                 @Part("recipientId") RequestBody recipientId,
                                 @Part("subjectUserIds") List<RequestBody> subjectUserIds,
                                 @Part("subjectIds") List<RequestBody> subjectIds);

@@ -72,8 +72,11 @@ public class CapsuleFragment extends Fragment {
             return;
         }
         binding.titleText.setText(e.getTitle());
-        binding.daysText.setText(getString(R.string.capsule_days, e.getDaysLeft()));
-        binding.dateText.setText(getString(R.string.capsule_date, Formats.longDate(e.getOpenDate())));
+        binding.daysText.setText(e.getDaysLeft() > 0
+                ? getString(R.string.capsule_days, e.getDaysLeft()) : getString(R.string.capsule_d_day));
+        String when = Formats.longDate(e.getOpenDate());
+        if (e.getOpenTime() != null) when += " " + Formats.time(e.getOpenTime());
+        binding.dateText.setText(getString(R.string.capsule_date, when));
         binding.content.setVisibility(View.VISIBLE);
         binding.moreButton.setVisibility(View.VISIBLE);
     }

@@ -64,7 +64,9 @@ public class ExhibitAdapter extends RecyclerView.Adapter<ExhibitAdapter.Holder> 
         Photos.show(b.photoImage, e.getPhotoUrl(), R.drawable.ic_picture_small);
         b.titleText.setText(e.getTitle());
         if (e.isLocked()) {
-            b.daysLeftText.setText(context.getString(R.string.hall_days_left, e.getDaysLeft()));
+            b.daysLeftText.setText(e.getDaysLeft() > 0
+                    ? context.getString(R.string.hall_days_left, e.getDaysLeft())
+                    : context.getString(R.string.capsule_d_day));
             b.infoText.setText(context.getString(
                     R.string.hall_capsule_info, e.getOpenDate().substring(0, 4)));
         } else {

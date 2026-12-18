@@ -18,6 +18,7 @@ public final class ExhibitRequests {
         public String description;
         public boolean privateExhibit;
         public String openDate;       // "yyyy-MM-dd" 또는 null
+        public String openTime;       // "HH:mm" 또는 null (그날 00:00)
         public String recipientId;    // 또는 null
         public List<String> subjectUserIds = new ArrayList<>();  // 주인공 중 구성원
         public List<String> subjectIds = new ArrayList<>();      // 주인공 중 subjects

@@ -28,6 +28,7 @@ public class RemoteExhibitRepository implements ExhibitRepository {
                 RemoteCall.text(form.description),
                 RemoteCall.text(String.valueOf(form.privateExhibit)),
                 RemoteCall.text(form.openDate),
+                RemoteCall.text(form.openTime),
                 RemoteCall.text(form.recipientId),
                 texts(form.subjectUserIds),
                 texts(form.subjectIds)), callback);

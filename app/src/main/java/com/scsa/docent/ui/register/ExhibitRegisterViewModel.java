@@ -24,6 +24,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -45,6 +47,8 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
     final MutableLiveData<Boolean> isPrivate;
     final MutableLiveData<Boolean> isCapsule;
     final MutableLiveData<String> openDate;
+    /** 열리는 시각 HH:mm */
+    final MutableLiveData<String> openTime;
     /** 시험용: 저장하고 30초 뒤에 연다. 그때까지의 공개일은 내일로 둔다 */
     final MutableLiveData<Boolean> testOpen;
 
@@ -68,6 +72,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         isPrivate = state.getLiveData("isPrivate", false);
         isCapsule = state.getLiveData("isCapsule", false);
         openDate = state.getLiveData("openDate", null);
+        openTime = state.getLiveData("openTime", null);
         testOpen = state.getLiveData("testOpen", false);
         recipientId = state.getLiveData("recipientId", null);
         subjectUserIds = state.getLiveData("subjectUserIds", new ArrayList<>());
@@ -119,10 +124,24 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
     void pickOpenDate(String date) {
         testOpen.setValue(false);
         openDate.setValue(date);
+        if (openTime.getValue() == null) openTime.setValue(defaultTime(date));
+    }
+
+    void pickOpenTime(String time) {
+        testOpen.setValue(false);
+        openTime.setValue(time);
+    }
+
+    /** 오늘이면 다음 정시, 다른 날이면 그날 00:00 */
+    static String defaultTime(String date) {
+        LocalDateTime now = LocalDateTime.now(CapsuleAlarms.ZONE);
+        if (!LocalDate.parse(date).equals(now.toLocalDate()) || now.getHour() == 23) return "00:00";
+        return LocalTime.of(now.getHour() + 1, 0).toString();
     }
 
     void pickTestOpen() {
         openDate.setValue(LocalDate.now().plusDays(1).toString());
+        openTime.setValue(null);
         testOpen.setValue(true);
     }
 
@@ -143,6 +162,8 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 isPrivate.setValue(e.isPrivateExhibit());
                 isCapsule.setValue(e.getOpenDate() != null);
                 openDate.setValue(e.getOpenDate());
+                openTime.setValue(e.getOpenDate() == null ? null
+                        : e.getOpenTime() == null ? "00:00" : e.getOpenTime());
                 recipientId.setValue(e.getRecipientId());
                 ArrayList<String> userIds = new ArrayList<>();
                 ArrayList<String> otherIds = new ArrayList<>();
@@ -232,6 +253,19 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         });
     }
 
+    private LocalDateTime openAt() {
+        String time = openTime.getValue();
+        return LocalDate.parse(openDate.getValue()).atTime(time == null ? LocalTime.MIDNIGHT : LocalTime.parse(time));
+    }
+
+    /** 이미 열린 타임캡슐을 고칠 때는 열리는 때를 바꾸지 않았으면 지나 있어도 된다 */
+    private boolean isOpenAtChanged() {
+        Exhibit e = original.getValue();
+        if (e == null || e.getOpenDate() == null) return true;
+        String time = e.getOpenTime() == null ? "00:00" : e.getOpenTime();
+        return !e.getOpenDate().equals(openDate.getValue()) || !time.equals(openTime.getValue());
+    }
+
     private boolean isValid(String title) {
         if (title.isEmpty()) {
             showError(R.string.register_need_title);
@@ -239,6 +273,11 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         }
         if (Boolean.TRUE.equals(isCapsule.getValue()) && openDate.getValue() == null) {
             showError(R.string.register_need_date);
+            return false;
+        }
+        if (Boolean.TRUE.equals(isCapsule.getValue()) && !Boolean.TRUE.equals(testOpen.getValue())
+                && isOpenAtChanged() && !openAt().isAfter(LocalDateTime.now(CapsuleAlarms.ZONE))) {
+            showError(R.string.register_need_future);
             return false;
         }
         return true;
@@ -252,6 +291,7 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         form.description = description;
         form.privateExhibit = onlyMe;
         form.openDate = capsule ? openDate.getValue() : null;
+        form.openTime = capsule ? openTime.getValue() : null;
         // 나만보기는 다른 사람이 볼 수 없으므로 받는 사람도 없다
         Member recipient = capsule && !onlyMe ? recipient() : null;
         form.recipientId = recipient == null ? null : recipient.getUserId();
