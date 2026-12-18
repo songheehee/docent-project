@@ -17,6 +17,7 @@ public class Exhibit {
     private boolean privateExhibit;   // 나만보기
     private boolean mine;             // 내가 올림
     private String openDate;          // 타임캡슐 공개일 "yyyy-MM-dd" (없으면 null)
+    private String openTime;          // 열리는 시각 "HH:mm" (없으면 null)
     private String recipientId;       // 받는 사람
     private boolean locked;           // 나에게 잠겨 있음
     private long daysLeft;            // 공개까지 남은 일수
@@ -36,6 +37,7 @@ public class Exhibit {
     public boolean isPrivateExhibit() { return privateExhibit; }
     public boolean isMine() { return mine; }
     public String getOpenDate() { return openDate; }
+    public String getOpenTime() { return openTime; }
     public String getRecipientId() { return recipientId; }
     public boolean isLocked() { return locked; }
     public long getDaysLeft() { return daysLeft; }

@@ -8,12 +8,25 @@ import com.scsa.docent.R;
 import com.scsa.docent.data.model.User;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 
 /** 화면에 보여줄 날짜, 시간, 이름 표기. 날짜는 yyyy-MM-dd 로 받고, 뒤에 시각이 붙어 있으면 무시한다. */
 public final class Formats {
     private Formats() {
+    }
+
+    /** 15:30 → 오후 3:30 */
+    public static String time(String hhmm) {
+        LocalTime t = LocalTime.parse(hhmm.substring(0, 5));
+        int hour = t.getHour() % 12 == 0 ? 12 : t.getHour() % 12;
+        return String.format(Locale.ROOT, "%s %d:%02d", t.getHour() < 12 ? "오전" : "오후", hour, t.getMinute());
+    }
+
+    /** 타임캡슐이 열리는 때. 2027-01-03, 15:30 → 2027.01.03 오후 3:30. 시각이 없으면 날짜만 */
+    public static String openAt(String isoDate, String hhmm) {
+        return hhmm == null ? date(isoDate) : date(isoDate) + " " + time(hhmm);
     }
 
     /** 2022-08-15 → 2022.08.15 */

@@ -44,7 +44,7 @@
     <string name="guide_register_private_title">나만 보기</string>
     <string name="guide_register_private_body">사진에 남긴 녹음을 나만 들을 수 있어요.</string>
     <string name="guide_register_capsule_title">타임캡슐</string>
-    <string name="guide_register_capsule_body">켜고 날짜를 고르면 그날까지 잠겨 있다가, 열리는 날 알림이 와요.</string>
+    <string name="guide_register_capsule_body">켜고 날짜와 시각을 고르면 그때까지 잠겨 있다가, 열리는 순간 알림이 와요.</string>
     <string name="guide_register_next_title">태그 연결하기</string>
     <string name="guide_register_next_body">저장하고 NFC 태그에 연결해요. 태그가 없으면 나중에 연결해도 돼요.</string>
     <string name="guide_exhibit_record_title">추억 남기기</string>
@@ -157,8 +157,8 @@
     <string name="register_description">설명 (선택)</string>
     <string name="register_description_hint">사진에 담긴 이야기를 적어 주세요.</string>
     <string name="register_private_hint">이 사진에 남긴 녹음도 나만 들을 수 있어요</string>
-    <string name="register_capsule_hint">정한 날까지 추억이 잠겨요</string>
-    <string name="register_open_date">공개일 고르기</string>
+    <string name="register_capsule_hint">정한 때까지 추억이 잠겨요</string>
+    <string name="register_open_date">열리는 날짜와 시각</string>
     <string name="register_next">태그 연결하기</string>
     <string name="register_saving">등록하는 중…</string>
     <string name="edit_saving">저장하는 중…</string>
@@ -167,6 +167,7 @@
     <string name="register_need_photo">사진을 먼저 골라 주세요.</string>
     <string name="register_need_title">제목을 적어 주세요.</string>
     <string name="register_need_date">타임캡슐이 열릴 날을 골라 주세요.</string>
+    <string name="register_need_future">타임캡슐이 열리는 때는 지금보다 뒤로 골라 주세요.</string>
     <string name="register_test_open">테스트: 30초 뒤</string>
     <string name="register_test_on">30초 뒤에 열려요</string>
     <string name="register_test_failed">저장은 했지만 30초 뒤 열기를 시작하지 못했어요. 내일 열려요.</string>
@@ -220,6 +221,7 @@
     <string name="capsule_memories">담긴 추억</string>
     <string name="capsule_memory_locked">잠김</string>
     <string name="capsule_days">D-%1$,d</string>
+    <string name="capsule_d_day">D-DAY</string>
     <string name="capsule_date">%1$s에 열려요</string>
     <string name="capsule_record">나도 추억 남기기</string>
     <string name="capsule_channel">타임캡슐 열리는 날</string>
