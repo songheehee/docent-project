@@ -3,11 +3,10 @@ package com.scsa.docent.data.repository;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.Member;
-import com.scsa.docent.data.model.Subject;
 
 import java.util.List;
 
-/** 전시관, 초대 코드, 구성원, 주인공 */
+/** 전시관, 초대 코드, 구성원 */
 public interface HallRepository {
 
     // ── 전시관 ──
@@ -51,14 +50,4 @@ public interface HallRepository {
 
     /** 전시관 나가기 (마지막 관리자는 나갈 수 없음). deleteMemories 면 내가 남긴 추억도 지운다 */
     void leaveHall(String hallId, boolean deleteMemories, ResultCallback<Void> callback);
-
-    // ── 주인공 (앱을 쓰지 않는 대상) ──
-
-    void getSubjects(String hallId, ResultCallback<List<Subject>> callback);
-
-    /** periodStart/periodEnd("yyyy-MM-dd"), photoJpeg 는 선택(null 가능) */
-    void addSubject(String hallId, String name, String periodStart, String periodEnd,
-                    byte[] photoJpeg, ResultCallback<Subject> callback);
-
-    void deleteSubject(String subjectId, ResultCallback<Void> callback);
 }

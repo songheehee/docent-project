@@ -5,7 +5,6 @@ import com.scsa.docent.data.model.HallRequests.HallInfoRequest;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.HallRequests.NicknameRequest;
 import com.scsa.docent.data.model.Member;
-import com.scsa.docent.data.model.Subject;
 import com.scsa.docent.data.repository.HallRepository;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.network.ApiService;
@@ -101,24 +100,5 @@ public class RemoteHallRepository implements HallRepository {
     @Override
     public void leaveHall(String hallId, boolean deleteMemories, ResultCallback<Void> callback) {
         RemoteCall.enqueue(api.leaveHall(hallId, deleteMemories), callback);
-    }
-
-    // ── 주인공 ──
-
-    @Override
-    public void getSubjects(String hallId, ResultCallback<List<Subject>> callback) {
-        RemoteCall.enqueue(api.getSubjects(hallId), callback);
-    }
-
-    @Override
-    public void addSubject(String hallId, String name, String periodStart, String periodEnd,
-                           byte[] photoJpeg, ResultCallback<Subject> callback) {
-        RemoteCall.enqueue(api.addSubject(hallId, RemoteCall.text(name), RemoteCall.text(periodStart),
-                RemoteCall.text(periodEnd), RemoteCall.jpeg("photo", photoJpeg)), callback);
-    }
-
-    @Override
-    public void deleteSubject(String subjectId, ResultCallback<Void> callback) {
-        RemoteCall.enqueue(api.deleteSubject(subjectId), callback);
     }
 }

@@ -9,7 +9,6 @@ import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Memory;
-import com.scsa.docent.data.model.Subject;
 import com.scsa.docent.data.model.User;
 
 import java.io.File;
@@ -20,7 +19,6 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -48,7 +46,6 @@ public class FakeStore {
         String id, name, inviteCode, color;
         final Map<String, String> roles = new LinkedHashMap<>(); // userId → ADMIN / MEMBER
         final Map<String, String> nicknames = new HashMap<>();   // 이 전시관에서만 쓰는 호칭
-        final Map<String, Subject> subjects = new LinkedHashMap<>();
     }
 
     private static final class ExhibitRow {
@@ -197,18 +194,6 @@ public class FakeStore {
             memories.values().removeIf(m -> isMine(m)
                     && exhibits.get(m.exhibitId).hallId.equals(hallId));
         }
-    }
-
-    List<Subject> getSubjects(String hallId) {
-        return new ArrayList<>(requireMember(hallId).subjects.values());
-    }
-
-    Subject addSubject(String hallId, String name, String start, String end, byte[] photo) {
-        return putSubject(requireMember(hallId), newId("subject"), name, start, end, save(photo));
-    }
-
-    void deleteSubject(String subjectId) {
-        for (HallRow row : halls.values()) row.subjects.remove(subjectId);
     }
 
     // ---- 전시품 ----
@@ -438,17 +423,6 @@ public class FakeStore {
         boolean locked = isLocked(e);
         int memoryCount = 0;
         for (MemoryRow m : memories.values()) if (m.exhibitId.equals(e.id)) memoryCount++;
-        List<Map<String, String>> subjects = new ArrayList<>();
-        for (String id : e.form.subjectUserIds) {
-            subjects.add(subject(Exhibit.SubjectRef.TYPE_USER, id, nickname(e.hallId, id), null, null));
-        }
-        for (String id : e.form.subjectIds) {
-            Subject s = halls.get(e.hallId).subjects.get(id);
-            if (s != null) {
-                subjects.add(subject(Exhibit.SubjectRef.TYPE_SUBJECT, id, s.getName(),
-                        s.getPeriodStart(), s.getPeriodEnd()));
-            }
-        }
         ExhibitForm f = e.form;
         return make(Exhibit.class, "id", e.id, "hallId", e.hallId, "title", f.title,
                 "description", locked ? null : f.description,
@@ -456,18 +430,7 @@ public class FakeStore {
                 "mine", e.uploaderId.equals(ME), "openDate", f.openDate,
                 "recipientId", f.recipientId, "locked", locked,
                 "daysLeft", locked ? daysLeft(e) : 0, "memoryCount", memoryCount,
-                "subjects", subjects, "createdAt", e.createdAt);
-    }
-
-    private static Map<String, String> subject(String type, String id, String name,
-                                               String start, String end) {
-        Map<String, String> json = new HashMap<>();
-        json.put("type", type);
-        json.put("id", id);
-        json.put("name", name);
-        json.put("periodStart", start);
-        json.put("periodEnd", end);
-        return json;
+                "createdAt", e.createdAt);
     }
 
     /** 호칭을 바꾸면 이미 남긴 추억에도 새 호칭이 보인다. */
@@ -543,14 +506,6 @@ public class FakeStore {
         return row;
     }
 
-    private static Subject putSubject(HallRow hall, String id, String name, String start,
-                                      String end, String photoUrl) {
-        Subject subject = make(Subject.class, "id", id, "name", name, "periodStart", start,
-                "periodEnd", end, "photoUrl", photoUrl);
-        hall.subjects.put(id, subject);
-        return subject;
-    }
-
     private ExhibitRow putExhibit(String id, String hallId, ExhibitForm form, String uploaderId,
                                   String createdAt, String photoUrl) {
         ExhibitRow e = new ExhibitRow();
@@ -582,11 +537,10 @@ public class FakeStore {
 
     // ---- 예시 데이터 ----
 
-    private static ExhibitForm form(String title, String description, String... userIds) {
+    private static ExhibitForm form(String title, String description) {
         ExhibitForm form = new ExhibitForm();
         form.title = title;
         form.description = description;
-        form.subjectUserIds = Arrays.asList(userIds);
         return form;
     }
 
@@ -612,7 +566,6 @@ public class FakeStore {
         HallRow grandma = addHall("hall-grandma", "할머니 추모관", "130425");
         grandma.roles.put(MOM, Hall.ROLE_ADMIN);
         grandma.roles.put(ME, Hall.ROLE_MEMBER);
-        putSubject(grandma, "subject-grandma", "할머니", "1938-04-02", "2021-11-20", null);
 
         // 내가 구성원이 아닌 전시관. 방문자 화면과 초대 코드 참여를 확인할 때 쓴다.
         HallRow friends = addHall("hall-friends", "스물둘의 우리", "220815");
@@ -620,24 +573,23 @@ public class FakeStore {
 
         putExhibit("exhibit-summer", family.id, form("우리의 여름날",
                 "그날의 햇살과 웃음소리를 기억하며. 처음으로 온 가족이 함께 떠난 바다 여행이었어요."
-                        + " 해가 질 때까지 모래사장에 앉아 있었죠.", MOM, DAD),
+                        + " 해가 질 때까지 모래사장에 앉아 있었죠."),
                 ME, "2022-08-15", SUMMER_PHOTO);
-        putExhibit("exhibit-trip", family.id, form("가족여행", "", ME, SISTER),
+        putExhibit("exhibit-trip", family.id, form("가족여행", ""),
                 DAD, "2021-07-24", null);
-        ExhibitForm letter = form("스무 살의 송희에게", "", ME);
+        ExhibitForm letter = form("스무 살의 송희에게", "");
         letter.openDate = "2046-03-02";
         letter.recipientId = ME;
         putExhibit("exhibit-letter", family.id, letter, MOM, "2026-03-02", null);
-        ExhibitForm first = form("첫 돌", "", ME);
+        ExhibitForm first = form("첫 돌", "");
         first.privateExhibit = true;
         putExhibit("exhibit-first", family.id, first, ME, "2026-03-11", null);
-        ExhibitForm secret = form("아빠의 비밀 사진", "", DAD);
+        ExhibitForm secret = form("아빠의 비밀 사진", "");
         secret.privateExhibit = true;
         putExhibit("exhibit-secret", family.id, secret, DAD, "2026-04-01", null);
         ExhibitForm spring = form("할머니의 봄", "마당에 목련이 피던 날.");
-        spring.subjectIds = Arrays.asList("subject-grandma");
         putExhibit("exhibit-grandma", grandma.id, spring, MOM, "2022-04-05", null);
-        putExhibit("exhibit-graduation", friends.id, form("졸업하던 날", "", STRANGER),
+        putExhibit("exhibit-graduation", friends.id, form("졸업하던 날", ""),
                 STRANGER, "2022-02-18", SUMMER_PHOTO);
 
         seedMemory("summer-mom", "exhibit-summer", MOM, "그날 우리가 나눈 이야기", 84, "2026-03-02");

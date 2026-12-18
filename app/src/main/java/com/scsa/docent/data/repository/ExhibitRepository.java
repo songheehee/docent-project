@@ -9,7 +9,7 @@ import java.util.List;
 /** 전시품 */
 public interface ExhibitRepository {
 
-    /** 전시품 등록: 사진(JPEG) + 제목·설명·주인공·나만보기·타임캡슐 */
+    /** 전시품 등록: 사진(JPEG) + 제목·설명·나만보기·타임캡슐 */
     void createExhibit(String hallId, ExhibitForm form, byte[] photoJpeg, ResultCallback<Exhibit> callback);
 
     /** 전시관의 전시품 중 내가 볼 수 있는 것 (공개 + 내 나만보기) */

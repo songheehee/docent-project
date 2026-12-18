@@ -7,10 +7,8 @@ import com.scsa.docent.data.repository.ExhibitRepository;
 import com.scsa.docent.data.repository.ResultCallback;
 import com.scsa.docent.network.ApiService;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import okhttp3.RequestBody;
 
 public class RemoteExhibitRepository implements ExhibitRepository {
 
@@ -29,9 +27,7 @@ public class RemoteExhibitRepository implements ExhibitRepository {
                 RemoteCall.text(String.valueOf(form.privateExhibit)),
                 RemoteCall.text(form.openDate),
                 RemoteCall.text(form.openTime),
-                RemoteCall.text(form.recipientId),
-                texts(form.subjectUserIds),
-                texts(form.subjectIds)), callback);
+                RemoteCall.text(form.recipientId)), callback);
     }
 
     @Override
@@ -57,14 +53,5 @@ public class RemoteExhibitRepository implements ExhibitRepository {
     @Override
     public void getEntry(String exhibitId, ResultCallback<ExhibitEntry> callback) {
         RemoteCall.enqueue(api.getEntry(exhibitId), callback);
-    }
-
-    /** 같은 이름의 part 를 여러 개 보내기 위해 문자열 목록을 RequestBody 목록으로 바꾼다 */
-    private static List<RequestBody> texts(List<String> values) {
-        List<RequestBody> parts = new ArrayList<>();
-        if (values != null) {
-            for (String v : values) parts.add(RemoteCall.text(v));
-        }
-        return parts;
     }
 }

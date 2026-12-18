@@ -3,7 +3,6 @@ package com.scsa.docent.data.fake;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.Member;
-import com.scsa.docent.data.model.Subject;
 import com.scsa.docent.data.repository.HallRepository;
 import com.scsa.docent.data.repository.ResultCallback;
 
@@ -81,22 +80,5 @@ public class FakeHallRepository implements HallRepository {
     @Override
     public void leaveHall(String hallId, boolean deleteMemories, ResultCallback<Void> callback) {
         executor.runVoid(() -> store.leaveHall(hallId, deleteMemories), callback);
-    }
-
-    @Override
-    public void getSubjects(String hallId, ResultCallback<List<Subject>> callback) {
-        executor.run(() -> store.getSubjects(hallId), callback);
-    }
-
-    @Override
-    public void addSubject(String hallId, String name, String periodStart, String periodEnd,
-                           byte[] photoJpeg, ResultCallback<Subject> callback) {
-        executor.run(() -> store.addSubject(hallId, name, periodStart, periodEnd, photoJpeg),
-                callback);
-    }
-
-    @Override
-    public void deleteSubject(String subjectId, ResultCallback<Void> callback) {
-        executor.runVoid(() -> store.deleteSubject(subjectId), callback);
     }
 }

@@ -26,7 +26,6 @@ import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -42,8 +41,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
     /** 수정할 때는 서버에 있는 사진 주소 */
     final MutableLiveData<String> photoPath;
     private final MutableLiveData<String> recipientId;
-    private final MutableLiveData<ArrayList<String>> subjectUserIds;
-    private final MutableLiveData<ArrayList<String>> subjectIds;
     final MutableLiveData<Boolean> isPrivate;
     final MutableLiveData<Boolean> isCapsule;
     final MutableLiveData<String> openDate;
@@ -72,8 +69,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         openDate = state.getLiveData("openDate", null);
         openTime = state.getLiveData("openTime", null);
         recipientId = state.getLiveData("recipientId", null);
-        subjectUserIds = state.getLiveData("subjectUserIds", new ArrayList<>());
-        subjectIds = state.getLiveData("subjectIds", new ArrayList<>());
         filled = state.getLiveData("filled", false);
     }
 
@@ -161,13 +156,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 openTime.setValue(e.getOpenDate() == null ? null
                         : e.getOpenTime() == null ? "00:00" : e.getOpenTime());
                 recipientId.setValue(e.getRecipientId());
-                ArrayList<String> userIds = new ArrayList<>();
-                ArrayList<String> otherIds = new ArrayList<>();
-                for (Exhibit.SubjectRef s : e.getSubjects()) {
-                    (Exhibit.SubjectRef.TYPE_USER.equals(s.getType()) ? userIds : otherIds).add(s.getId());
-                }
-                subjectUserIds.setValue(userIds);
-                subjectIds.setValue(otherIds);
                 state.set("initialDate", openDate.getValue());
                 state.set("initialTime", openTime.getValue());
                 original.setValue(e);
@@ -291,10 +279,6 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         // 나만보기는 다른 사람이 볼 수 없으므로 받는 사람도 없다
         Member recipient = capsule && !onlyMe ? recipient() : null;
         form.recipientId = recipient == null ? null : recipient.getUserId();
-        for (String id : subjectUserIds.getValue()) {
-            if (member(id) != null) form.subjectUserIds.add(id);   // 전시관에서 나간 사람은 뺀다
-        }
-        form.subjectIds.addAll(subjectIds.getValue());
         return form;
     }
 

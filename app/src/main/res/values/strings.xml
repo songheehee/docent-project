@@ -206,7 +206,6 @@
     <string name="exhibit_peek_empty">첫 목소리를 남겨 보세요</string>
     <string name="exhibit_expand">추억 목록 펼치기</string>
     <string name="exhibit_collapse">추억 목록 접기</string>
-    <string name="exhibit_years">함께한 %1$d년</string>
 
     <string name="exhibit_leave_memory">추억 남기기</string>
     <string name="exhibit_delete">사진 삭제</string>
@@ -393,4 +392,8 @@
     <string name="delete_profile_photo">프로필 사진을 지울까요?</string>
     <string name="delete_profile_photo_body">기본 프로필 이미지로 돌아가요.</string>
     <string name="color_saved">표지 색을 저장했어요.</string>
+    <string name="save_photo">사진 저장</string>
+    <string name="photo_downloaded">사진을 저장했어요.</string>
+    <string name="photo_save_failed">사진을 저장하지 못했어요. 연결과 저장 공간을 확인해 주세요.</string>
+    <string name="photo_saving">사진을 저장하고 있어요.</string>
 </resources>

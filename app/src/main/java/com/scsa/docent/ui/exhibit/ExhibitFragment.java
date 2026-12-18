@@ -1,18 +1,15 @@
 package com.scsa.docent.ui.exhibit;
 
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.appcompat.widget.PopupMenu;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -27,20 +24,16 @@ import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Memory;
-import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.DialogMemoryTitleBinding;
 import com.scsa.docent.databinding.FragmentExhibitBinding;
-import com.scsa.docent.databinding.ItemSubjectBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
-import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.MiniPlayer;
 import com.scsa.docent.ui.common.Screens;
 import com.scsa.docent.util.UiUtil;
 
-import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
@@ -54,6 +47,11 @@ public class ExhibitFragment extends Fragment {
     private BottomSheetBehavior<View> sheet;
     private MemoryAdapter adapter;
     private String exhibitId;
+    private final androidx.activity.result.ActivityResultLauncher<String> saveDocument =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.CreateDocument("image/*"),
+                    uri -> {
+                        if (uri != null) PhotoDownload.save(requireContext(), exhibitId, uri);
+                    });
     private Insets bars = Insets.NONE;
 
     /** 시트가 펼쳐져 있으면 뒤로 가기로 먼저 접는다. */
@@ -91,16 +89,6 @@ public class ExhibitFragment extends Fragment {
         setUpSheet();
 
         viewModel.getExhibit().observe(getViewLifecycleOwner(), this::showExhibit);
-        meViewModel.getMe().observe(getViewLifecycleOwner(), me -> {
-            Exhibit exhibit = viewModel.getExhibit().getValue();
-            if (exhibit != null && !exhibit.isLocked()) showSubjects(exhibit);
-        });
-        meViewModel.photosReady().observe(getViewLifecycleOwner(), hall -> {
-            Exhibit current = viewModel.getExhibit().getValue();
-            if (current != null && !current.isLocked() && hall.equals(current.getHallId())) {
-                showSubjects(current);
-            }
-        });
         meViewModel.loadIfNeeded();
         viewModel.getMemories().observe(getViewLifecycleOwner(), this::showMemories);
         viewModel.getDeleted().observe(getViewLifecycleOwner(), done -> nav.popBackStack());
@@ -259,7 +247,6 @@ public class ExhibitFragment extends Fragment {
         binding.descriptionText.setVisibility(
                 e.getDescription() == null || e.getDescription().isEmpty() ? View.GONE : View.VISIBLE);
         binding.moreButton.setVisibility(View.VISIBLE);
-        showSubjects(e);
     }
 
     /** 사용 가이드에서 차례로 밝힐 버튼들 */
@@ -276,34 +263,6 @@ public class ExhibitFragment extends Fragment {
         binding.peekText.setText(count == 0 ? getString(R.string.exhibit_peek_empty)
                 : getString(R.string.exhibit_peek, count));
         adapter.submit(memories);
-    }
-
-    private void showSubjects(Exhibit e) {
-        binding.subjects.removeAllViews();
-        binding.subjects.setVisibility(e.getSubjects().isEmpty() ? View.GONE : View.VISIBLE);
-        User me = meViewModel.getMe().getValue();
-        int years = 0;
-        for (Exhibit.SubjectRef s : e.getSubjects()) {
-            ItemSubjectBinding item = ItemSubjectBinding.inflate(
-                    getLayoutInflater(), binding.subjects, true);
-            ImageUtil.loadAvatar(item.profileAvatar, Exhibit.SubjectRef.TYPE_USER.equals(s.getType())
-                    ? meViewModel.photoFor(e.getHallId(), s.getId(), false) : null);
-            boolean isMe = me != null && Exhibit.SubjectRef.TYPE_USER.equals(s.getType())
-                    && me.getId().equals(s.getId());
-            item.nameText.setText(Formats.nickname(requireContext(), s.getName(), isMe));
-            if (years == 0 && s.getPeriodStart() != null) {
-                years = Formats.years(s.getPeriodStart(), s.getPeriodEnd(), LocalDate.now());
-            }
-        }
-        // 떠나보낸 분이라는 표시 없이 함께한 기간만 조용히 보여준다
-        if (years > 0) {
-            TextView text = new TextView(requireContext());
-            text.setTextAppearance(R.style.Text_Remuse_Sub);
-            text.setTextColor(ContextCompat.getColor(requireContext(), R.color.night_sub));
-            text.setText(getString(R.string.exhibit_years, years));
-            text.setGravity(Gravity.CENTER_VERTICAL);
-            binding.subjects.addView(text, ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
-        }
     }
 
     /** 내 추억은 제목 수정·삭제, 큐레이터는 다른 사람의 추억도 삭제 */
@@ -363,10 +322,16 @@ public class ExhibitFragment extends Fragment {
     private void showMenu() {
         PopupMenu menu = new PopupMenu(requireContext(), binding.moreButton);
         menu.inflate(R.menu.menu_exhibit);
+        Exhibit current = viewModel.getExhibit().getValue();
+        menu.getMenu().findItem(R.id.savePhoto).setVisible(current != null && !current.isLocked()
+                && current.getPhotoUrl() != null && !GuideSample.is(exhibitId));
         menu.getMenu().findItem(R.id.editExhibit).setVisible(viewModel.canEdit());
         menu.getMenu().findItem(R.id.delete).setVisible(viewModel.canDelete());
         menu.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.editExhibit) {
+            if (item.getItemId() == R.id.savePhoto) {
+                if (android.os.Build.VERSION.SDK_INT >= 29) PhotoDownload.save(requireContext(), exhibitId, null);
+                else saveDocument.launch("REMUSE_" + exhibitId);
+            } else if (item.getItemId() == R.id.editExhibit) {
                 nav.navigate(R.id.exhibitRegisterFragment, viewModel.editArgs());
             } else if (item.getItemId() == R.id.linkTag) open(R.id.nfcWriteFragment);
             else confirmDelete();

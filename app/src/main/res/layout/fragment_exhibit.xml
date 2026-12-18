@@ -109,14 +109,6 @@
                 android:textColor="@color/night_ink"
                 android:textSize="28sp"
                 tools:text="우리의 여름날" />
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/subjects"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:chipSpacing="8dp" />
-
         </LinearLayout>
 
         <androidx.core.widget.NestedScrollView

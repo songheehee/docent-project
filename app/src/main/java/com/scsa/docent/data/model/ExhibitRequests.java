@@ -1,6 +1,5 @@
 package com.scsa.docent.data.model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /** 전시품 관련 요청/응답 */
@@ -20,8 +19,6 @@ public final class ExhibitRequests {
         public String openDate;       // "yyyy-MM-dd" 또는 null
         public String openTime;       // "HH:mm" 또는 null (그날 00:00)
         public String recipientId;    // 또는 null
-        public List<String> subjectUserIds = new ArrayList<>();  // 주인공 중 구성원
-        public List<String> subjectIds = new ArrayList<>();      // 주인공 중 subjects
     }
 
     /** 방문자 화면 (서버 VisitResponse) */

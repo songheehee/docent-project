@@ -8,7 +8,6 @@ import com.scsa.docent.data.model.ExhibitRequests.ExhibitForm;
 import com.scsa.docent.data.model.ExhibitRequests.Visit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Memory;
-import com.scsa.docent.data.model.Subject;
 
 import org.junit.Test;
 
@@ -116,16 +115,13 @@ public class FakeStoreTest {
     }
 
     @Test
-    public void newExhibitAppearsInHallWithAddedSubject() {
-        Subject dog = store.addSubject("hall-family", "콩이", "2012-05-01", null, null);
+    public void newCapsuleAppearsInHall() {
         ExhibitForm form = new ExhibitForm();
         form.title = "산책";
         form.openDate = "2026-12-17";
-        form.subjectIds.add(dog.getId());
         Exhibit created = store.createExhibit("hall-family", form, null);
         assertTrue(created.isLocked());
         assertEquals(1, created.getDaysLeft());
-        assertEquals("콩이", created.getSubjects().get(0).getName());
         assertEquals(5, store.getExhibits("hall-family").size());
     }
 

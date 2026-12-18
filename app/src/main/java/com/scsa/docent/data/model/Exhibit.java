@@ -1,7 +1,5 @@
 package com.scsa.docent.data.model;
 
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 전시품 (서버 ExhibitResponse).
@@ -22,7 +20,6 @@ public class Exhibit {
     private boolean locked;           // 나에게 잠겨 있음
     private long daysLeft;            // 공개까지 남은 일수
     private long memoryCount;
-    private List<SubjectRef> subjects = new ArrayList<>();
     private String createdAt;
 
     public Exhibit() {
@@ -42,24 +39,5 @@ public class Exhibit {
     public boolean isLocked() { return locked; }
     public long getDaysLeft() { return daysLeft; }
     public long getMemoryCount() { return memoryCount; }
-    public List<SubjectRef> getSubjects() { return subjects; }
     public String getCreatedAt() { return createdAt; }
-
-    /** 전시품의 주인공 한 명 (구성원 USER 또는 앱을 쓰지 않는 SUBJECT) */
-    public static class SubjectRef {
-        public static final String TYPE_USER = "USER";
-        public static final String TYPE_SUBJECT = "SUBJECT";
-
-        private String type;
-        private String id;
-        private String name;   // USER 면 그 사람의 호칭
-        private String periodStart;
-        private String periodEnd;
-
-        public String getType() { return type; }
-        public String getId() { return id; }
-        public String getName() { return name; }
-        public String getPeriodStart() { return periodStart; }
-        public String getPeriodEnd() { return periodEnd; }
-    }
 }

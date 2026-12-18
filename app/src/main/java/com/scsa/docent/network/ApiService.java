@@ -16,7 +16,6 @@ import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.data.model.HallRequests.NicknameRequest;
 import com.scsa.docent.data.model.Member;
 import com.scsa.docent.data.model.Memory;
-import com.scsa.docent.data.model.Subject;
 import com.scsa.docent.data.model.User;
 
 import java.util.List;
@@ -123,24 +122,9 @@ public interface ApiService {
     @DELETE("/api/halls/{hallId}/members/me")
     Call<Void> leaveHall(@Path("hallId") String hallId, @Query("deleteMemories") boolean deleteMemories);
 
-    @GET("/api/halls/{hallId}/subjects")
-    Call<List<Subject>> getSubjects(@Path("hallId") String hallId);
-
-    /** 주인공 추가 (기간·사진은 선택) */
-    @Multipart
-    @POST("/api/halls/{hallId}/subjects")
-    Call<Subject> addSubject(@Path("hallId") String hallId,
-                             @Part("name") RequestBody name,
-                             @Part("periodStart") RequestBody periodStart,
-                             @Part("periodEnd") RequestBody periodEnd,
-                             @Part MultipartBody.Part photo);
-
-    @DELETE("/api/subjects/{subjectId}")
-    Call<Void> deleteSubject(@Path("subjectId") String subjectId);
-
     // ───────── ④ 전시품 ─────────
 
-    /** 전시품 등록: 사진 + 값들 (주인공 목록은 같은 이름의 part 를 여러 번 보낸다) */
+    /** 전시품 등록: 사진 + 값들 */
     @Multipart
     @POST("/api/halls/{hallId}/exhibits")
     Call<Exhibit> createExhibit(@Path("hallId") String hallId,
@@ -150,9 +134,7 @@ public interface ApiService {
                                 @Part("privateExhibit") RequestBody privateExhibit,
                                 @Part("openDate") RequestBody openDate,
                                 @Part("openTime") RequestBody openTime,
-                                @Part("recipientId") RequestBody recipientId,
-                                @Part("subjectUserIds") List<RequestBody> subjectUserIds,
-                                @Part("subjectIds") List<RequestBody> subjectIds);
+                                @Part("recipientId") RequestBody recipientId);
 
     @GET("/api/halls/{hallId}/exhibits")
     Call<List<Exhibit>> getExhibits(@Path("hallId") String hallId);
