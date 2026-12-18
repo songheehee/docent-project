@@ -128,6 +128,7 @@ public class HallSettingsFragment extends Fragment {
                 .setPositiveButton(R.string.action_save, (dialog, which) -> {
                     HallColors.select(requireContext(), hall, choice[0]);
                     showHall(hall);
+                    UiUtil.toast(requireContext(), R.string.color_saved);
                 }).show();
     }
 
@@ -140,12 +141,14 @@ public class HallSettingsFragment extends Fragment {
 
     /** 내 추억을 남길지 지울지 고르고 나간다. */
     private void confirmLeave() {
+        String[] options = {getString(R.string.settings_leave_keep), getString(R.string.settings_leave_delete)};
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.settings_leave_title)
-                .setMessage(R.string.settings_leave_body)
-                .setPositiveButton(R.string.settings_leave_keep, (dialog, which) -> viewModel.leave(false))
-                .setNegativeButton(R.string.settings_leave_delete, (dialog, which) -> viewModel.leave(true))
-                .setNeutralButton(R.string.cancel, null)
+                .setItems(options, (dialog, which) -> confirm(R.string.settings_leave_title,
+                        getString(R.string.settings_leave_body),
+                        which == 0 ? R.string.settings_leave : R.string.settings_leave_delete,
+                        () -> viewModel.leave(which == 1)))
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 

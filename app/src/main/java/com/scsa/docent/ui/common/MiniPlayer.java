@@ -9,6 +9,7 @@ import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
 
 import com.scsa.docent.R;
+import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.ViewMiniPlayerBinding;
@@ -21,6 +22,7 @@ import java.util.function.Consumer;
  */
 public final class MiniPlayer {
     private final ViewMiniPlayerBinding b;
+    private final MeViewModel me;
     private final Consumer<Boolean> onChange;
     @Nullable private Playback.State state;
 
@@ -34,13 +36,14 @@ public final class MiniPlayer {
     };
 
     /** @param onChange 재생 상태가 바뀔 때마다 들을 추억이 있는지를 받는다. 여기서 재생 바를 보일지 정한다 */
-    public static MiniPlayer attach(ViewMiniPlayerBinding binding, LifecycleOwner owner,
+    public static MiniPlayer attach(ViewMiniPlayerBinding binding, LifecycleOwner owner, MeViewModel me,
                                     Consumer<Boolean> onChange) {
-        return new MiniPlayer(binding, owner, onChange);
+        return new MiniPlayer(binding, owner, me, onChange);
     }
 
-    private MiniPlayer(ViewMiniPlayerBinding binding, LifecycleOwner owner, Consumer<Boolean> onChange) {
+    private MiniPlayer(ViewMiniPlayerBinding binding, LifecycleOwner owner, MeViewModel me, Consumer<Boolean> onChange) {
         this.b = binding;
+        this.me = me;
         this.onChange = onChange;
         Playback playback = Playback.get();
         b.miniPlay.setOnClickListener(v -> playback.toggle());
@@ -49,6 +52,8 @@ public final class MiniPlayer {
         b.miniPrevious.setOnClickListener(v -> playback.previous());
         b.miniClose.setOnClickListener(v -> playback.stop());
         playback.getState().observe(owner, this::show);
+        me.getMe().observe(owner, user -> showAvatar());
+        me.photosReady().observe(owner, hall -> showAvatar());
         owner.getLifecycle().addObserver(new DefaultLifecycleObserver() {
             @Override
             public void onDestroy(@NonNull LifecycleOwner o) {
@@ -62,13 +67,21 @@ public final class MiniPlayer {
         return state != null && state.memory != null;
     }
 
+    private void showAvatar() {
+        if (!hasMemory()) return;
+        Memory m = state.memory;
+        ImageUtil.loadAvatar(b.profileAvatar, m.isVisitor() ? null
+                : me.photoFor(m.getHallId(), m.getAuthorId(), m.isMine()));
+    }
+
     private void show(Playback.State s) {
         state = s;
         Memory m = s.memory;
         if (m != null) {
             Context context = b.getRoot().getContext();
             CharSequence name = Formats.nickname(context, m.getAuthorNickname(), m.isMine());
-            b.miniInitial.setText(Formats.initial(m.getAuthorNickname()));
+            if (m.isMine()) me.loadIfNeeded();
+            showAvatar();
             b.miniTitle.setText(m.getTitle() == null || m.getTitle().isEmpty()
                     ? context.getString(R.string.memory_untitled) : m.getTitle());
             b.miniSub.setText(m.getExhibitTitle() == null

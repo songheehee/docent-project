@@ -14,6 +14,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.databinding.FragmentMyListBinding;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.databinding.ItemMyCapsuleBinding;
@@ -38,10 +39,7 @@ public class MyHallsFragment extends Fragment {
 
         binding.titleText.setText(R.string.my_capsules);
         binding.backButton.setOnClickListener(v -> nav.popBackStack());
-        viewModel.getError().observe(getViewLifecycleOwner(), message -> {
-            binding.list.setAdapter(null);
-            showMessage(binding, message);
-        });
+        LoadFeedback.observe(this, viewModel.getError(), viewModel::load);
         viewModel.getContent().observe(getViewLifecycleOwner(), content -> {
             List<Exhibit> items = content.myCapsules();
             showMessage(binding, items.isEmpty() ? getString(R.string.my_capsules_empty) : null);

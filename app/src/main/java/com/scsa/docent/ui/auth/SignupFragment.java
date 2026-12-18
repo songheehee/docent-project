@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.DraftExit;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentSignupBinding;
 import com.scsa.docent.util.Resource;
@@ -35,8 +36,8 @@ public class SignupFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
-        binding.buttonBack.setOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
-        binding.buttonGoLogin.setOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
+        DraftExit.bind(this, binding.buttonBack, viewModel::isLoading);
+        binding.buttonGoLogin.setOnClickListener(v -> binding.buttonBack.performClick());
         binding.buttonSignup.setOnClickListener(v -> submit());
 
         viewModel.getResult().observe(getViewLifecycleOwner(), event -> {

@@ -14,6 +14,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.MainActivity;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.databinding.FragmentMyBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
@@ -54,6 +55,12 @@ public class MyFragment extends Fragment {
                 binding.memoriesCount.setText(String.valueOf(list.size())));
         gallery.getContent().observe(getViewLifecycleOwner(), content ->
                 binding.capsulesCount.setText(String.valueOf(content.myCapsules().size())));
+        Runnable refresh = () -> {
+            memories.load();
+            gallery.load();
+        };
+        LoadFeedback.observe(this, memories.getLoadError(), refresh);
+        LoadFeedback.observe(this, gallery.getError(), refresh);
         memories.load();
         gallery.load();
 

@@ -29,6 +29,7 @@ public class HomeViewModel extends ViewModel {
     }
 
     public void load() {
+        error.setValue(null);
         ServiceLocator.userRepository().getMe(new LiveDataCallback<>(user, error));
         ServiceLocator.hallRepository().getMyHalls(new LiveDataCallback<>(halls, error));
     }

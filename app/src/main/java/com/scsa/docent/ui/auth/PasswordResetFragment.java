@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.DraftExit;
 import com.scsa.docent.databinding.FragmentPasswordResetBinding;
 import com.scsa.docent.util.Resource;
 import com.scsa.docent.util.UiUtil;
@@ -35,11 +36,12 @@ public class PasswordResetFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this).get(PasswordResetViewModel.class);
 
-        binding.buttonBack.setOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
+        DraftExit.bind(this, binding.buttonBack, viewModel::isLoading);
         binding.buttonSendCode.setOnClickListener(v -> sendCode());
         binding.buttonReset.setOnClickListener(v -> reset());
 
         viewModel.getCodeSent().observe(getViewLifecycleOwner(), sent -> {
+            binding.buttonReset.setVisibility(Boolean.TRUE.equals(sent) ? View.VISIBLE : View.GONE);
             binding.codeForm.setVisibility(Boolean.TRUE.equals(sent) ? View.VISIBLE : View.GONE);
             binding.buttonSendCode.setText(Boolean.TRUE.equals(sent)
                     ? R.string.reset_resend_code : R.string.reset_send_code);

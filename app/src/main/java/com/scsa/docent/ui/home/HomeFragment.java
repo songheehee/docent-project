@@ -12,6 +12,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.MainActivity;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.databinding.FragmentHomeBinding;
@@ -50,8 +51,7 @@ public class HomeFragment extends Fragment {
             binding.profileImage.setVisibility(hasPhoto ? View.VISIBLE : View.GONE);
             ImageUtil.loadAvatar(binding.profileImage, hasPhoto ? url : null);
         });
-        viewModel.getError().observe(getViewLifecycleOwner(), message ->
-                showMessage(binding, message));
+        LoadFeedback.observe(this, viewModel.getError(), viewModel::load);
         viewModel.getHalls().observe(getViewLifecycleOwner(), halls -> {
             binding.hallsTitle.setVisibility(halls.isEmpty() ? View.GONE : View.VISIBLE);
             adapter.submit(halls);

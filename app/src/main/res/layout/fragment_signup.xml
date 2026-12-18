@@ -139,27 +139,6 @@
                 android:textColor="@color/error"
                 android:visibility="gone" />
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_l">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_signup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/btn_height"
-                    android:text="@string/signup" />
-
-                <ProgressBar
-                    android:id="@+id/progress"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center"
-                    android:indeterminateTint="@color/hanji_light"
-                    android:visibility="gone" />
-            </FrameLayout>
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_go_login"
                 style="@style/Widget.Remuse.Button.Text"
@@ -171,4 +150,27 @@
                 android:textColor="@color/daechu" />
         </LinearLayout>
     </ScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_signup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/btn_height"
+            android:text="@string/signup" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/hanji_light"
+            android:visibility="gone" />
+    </FrameLayout>
 </LinearLayout>

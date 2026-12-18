@@ -27,15 +27,27 @@ public class MyMemoriesViewModel extends ViewModel {
         error.setValue(null);
     }
 
+    private boolean editing;
+    private final MutableLiveData<String> loadError = new MutableLiveData<>();
+
+    LiveData<String> getLoadError() {
+        return loadError;
+    }
+
     void load() {
-        ServiceLocator.memoryRepository().getMyMemories(new LiveDataCallback<>(memories, error));
+        loadError.setValue(null);
+        ServiceLocator.memoryRepository().getMyMemories(new LiveDataCallback<>(memories, loadError));
     }
 
     void rename(Memory memory, String title) {
+        if (editing) return;
+        editing = true;
         ServiceLocator.memoryRepository().updateTitle(memory.getId(), title, thenLoad());
     }
 
     void delete(Memory memory) {
+        if (editing) return;
+        editing = true;
         ServiceLocator.memoryRepository().deleteMemory(memory.getId(), thenLoad());
     }
 
@@ -43,11 +55,13 @@ public class MyMemoriesViewModel extends ViewModel {
         return new ResultCallback<>() {
             @Override
             public void onSuccess(T result) {
+                editing = false;
                 load();
             }
 
             @Override
             public void onError(Exception e) {
+                editing = false;
                 error.setValue(e.getMessage());
             }
         };

@@ -1,6 +1,9 @@
 package com.scsa.docent.ui.hall;
 
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import androidx.core.graphics.ColorUtils;
+import com.scsa.docent.ui.common.HallColors;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -13,6 +16,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.Member;
@@ -64,7 +68,7 @@ public class HallFragment extends Fragment {
             exhibitAdapter.submit(exhibits);
             showMessage(exhibits.isEmpty() ? getString(R.string.hall_exhibits_empty) : null);
         });
-        viewModel.getError().observe(getViewLifecycleOwner(), this::showMessage);
+        LoadFeedback.observe(this, viewModel.getError(), () -> viewModel.load(hallId));
         if (GuideSample.is(hallId)) {
             CoachMarks.continueTour(this, CoachMarks.Screen.HALL, guideTargets());
         }
@@ -93,6 +97,17 @@ public class HallFragment extends Fragment {
     }
 
     private void showHall(Hall hall) {
+        int color = requireContext().getColor(HallColors.color(HallColors.selected(requireContext(), hall)));
+        float density = getResources().getDisplayMetrics().density;
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setSize(Math.round(10 * density), Math.round(10 * density));
+        dot.setColor(color);
+        binding.nameText.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
+        GradientDrawable badge = new GradientDrawable();
+        badge.setCornerRadius(20 * density);
+        badge.setColor(ColorUtils.blendARGB(requireContext().getColor(R.color.hanji_light), color, 0.38f));
+        binding.tagText.setBackground(badge);
         binding.tagText.setText(getString(R.string.hall_tag, hall.getMemberCount()));
         binding.memberRow.setContentDescription(getString(R.string.members_title) + ", " + binding.tagText.getText());
         binding.nameText.setText(hall.getName());

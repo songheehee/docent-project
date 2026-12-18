@@ -1,6 +1,9 @@
 package com.scsa.docent.ui.common;
 
 import androidx.lifecycle.LiveData;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -20,6 +23,41 @@ public class MeViewModel extends ViewModel {
     private final UserRepository userRepository = ServiceLocator.userRepository();
     private final MutableLiveData<User> me = new MutableLiveData<>();
     private boolean loading;
+    private final Map<String, List<Member>> members = new HashMap<>();
+    private final MutableLiveData<String> photosReady = new MutableLiveData<>();
+    private int session;
+
+    public LiveData<String> photosReady() { return photosReady; }
+
+    public String photoFor(String hallId, String userId, boolean mine) {
+        User user = me.getValue();
+        if (mine || (user != null && user.getId().equals(userId))) {
+            return user == null ? null : user.getPhotoUrl();
+        }
+        if (hallId == null || userId == null || GuideSample.is(hallId)) return null;
+        if (!members.containsKey(hallId)) {
+            int requestSession = session;
+            members.put(hallId, null);
+            ServiceLocator.hallRepository().getMembers(hallId, new ResultCallback<>() {
+                @Override public void onSuccess(List<Member> result) {
+                    if (session != requestSession) return;
+                    members.put(hallId, result);
+                    photosReady.postValue(hallId);
+                }
+
+                @Override public void onError(Exception error) {
+                    if (session == requestSession) members.remove(hallId);
+                }
+            });
+        }
+        List<Member> list = members.get(hallId);
+        if (list != null) {
+            for (Member member : list) {
+                if (userId.equals(member.getUserId())) return memberPhoto(member);
+            }
+        }
+        return null;
+    }
 
     public LiveData<User> getMe() {
         return me;
@@ -66,6 +104,8 @@ public class MeViewModel extends ViewModel {
     }
 
     public void clear() {
+        session++;
+        members.clear();
         me.setValue(null);
     }
 }

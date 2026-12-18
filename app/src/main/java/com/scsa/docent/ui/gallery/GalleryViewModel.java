@@ -76,6 +76,7 @@ public class GalleryViewModel extends ViewModel {
     }
 
     public void load() {
+        error.setValue(null);
         int load = ++lastLoad;
         ServiceLocator.hallRepository().getMyHalls(new ResultCallback<>() {
             @Override

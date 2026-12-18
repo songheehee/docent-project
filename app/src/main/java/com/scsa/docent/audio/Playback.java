@@ -294,6 +294,7 @@ public final class Playback {
     }
 
     /** 플레이어에는 늘 추억 하나만 넣으므로 이전/다음 버튼을 직접 열어 준다. */
+    @androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
     private final class QueuePlayer extends ForwardingPlayer {
         QueuePlayer(Player player) {
             super(player);

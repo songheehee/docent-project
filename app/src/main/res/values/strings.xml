@@ -389,4 +389,8 @@
     <string name="photo_zoom">사진 확대 또는 축소</string>
     <string name="cover_preview_initial">리</string>
     <string name="cover_preview_description">내 화면에서만 표지 색이 바뀌어요.</string>
+    <string name="retry_load">다시 시도</string>
+    <string name="delete_profile_photo">프로필 사진을 지울까요?</string>
+    <string name="delete_profile_photo_body">기본 프로필 이미지로 돌아가요.</string>
+    <string name="color_saved">표지 색을 저장했어요.</string>
 </resources>

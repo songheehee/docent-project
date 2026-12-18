@@ -23,6 +23,7 @@ import com.scsa.docent.audio.VoiceRecorder;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.FragmentRecordBinding;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.util.UiUtil;
 
@@ -92,7 +93,7 @@ public class RecordFragment extends Fragment {
         MeViewModel me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
         me.getMe().observe(getViewLifecycleOwner(), user -> {
             if (user == null) return;
-            binding.initialText.setText(Formats.initial(Formats.displayName(user)));
+            ImageUtil.loadAvatar(binding.profileAvatar, user.getPhotoUrl());
             showNickname(user);
         });
         me.loadIfNeeded();
@@ -171,6 +172,7 @@ public class RecordFragment extends Fragment {
     private void showRecording(@Nullable Recording recording) {
         boolean done = recording != null;
         binding.recordPanel.setVisibility(done ? View.GONE : View.VISIBLE);
+        binding.saveActions.setVisibility(done ? View.VISIBLE : View.GONE);
         binding.confirmPanel.setVisibility(done ? View.VISIBLE : View.GONE);
         if (done) binding.waveform.setSeed(recording.file.getName().hashCode());
         else binding.titleInput.setText(null);

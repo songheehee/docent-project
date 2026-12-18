@@ -10,6 +10,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 
 import com.scsa.docent.R;
+import com.scsa.docent.util.UiUtil;
 import com.scsa.docent.capsule.CapsuleAlarms;
 import com.scsa.docent.di.ServiceLocator;
 import com.scsa.docent.data.model.Exhibit;
@@ -133,8 +134,15 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
         return LocalTime.of(now.getHour() + 1, 0).toString();
     }
 
+    private final MutableLiveData<String> loadError = new MutableLiveData<>();
+
+    LiveData<String> getLoadError() {
+        return loadError;
+    }
+
     void loadMembers(String hallId) {
-        ServiceLocator.hallRepository().getMembers(hallId, new LiveDataCallback<>(members, error));
+        loadError.setValue(null);
+        ServiceLocator.hallRepository().getMembers(hallId, new LiveDataCallback<>(members, loadError));
     }
 
     // ---- 수정 ----
@@ -160,13 +168,15 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
                 }
                 subjectUserIds.setValue(userIds);
                 subjectIds.setValue(otherIds);
+                state.set("initialDate", openDate.getValue());
+                state.set("initialTime", openTime.getValue());
                 original.setValue(e);
                 filled.setValue(true);
             }
 
             @Override
             public void onError(Exception e) {
-                error.setValue(e.getMessage());
+                loadError.setValue(UiUtil.message(getApplication(), e));
             }
         });
     }
@@ -248,10 +258,8 @@ public class ExhibitRegisterViewModel extends AndroidViewModel {
 
     /** 이미 열린 타임캡슐을 고칠 때는 열리는 때를 바꾸지 않았으면 지나 있어도 된다 */
     private boolean isOpenAtChanged() {
-        Exhibit e = original.getValue();
-        if (e == null || e.getOpenDate() == null) return true;
-        String time = e.getOpenTime() == null ? "00:00" : e.getOpenTime();
-        return !e.getOpenDate().equals(openDate.getValue()) || !time.equals(openTime.getValue());
+        return !java.util.Objects.equals(state.get("initialDate"), openDate.getValue())
+                || !java.util.Objects.equals(state.get("initialTime"), openTime.getValue());
     }
 
     private boolean isValid(String title) {

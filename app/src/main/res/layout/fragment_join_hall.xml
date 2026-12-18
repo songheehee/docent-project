@@ -127,7 +127,8 @@
                     android:background="@null"
                     android:cursorVisible="false"
                     android:hint="@string/join_code"
-                    android:imeOptions="actionDone"
+                    android:imeOptions="actionNext"
+                    android:nextFocusForward="@id/nicknameInput"
                     android:importantForAutofill="no"
                     android:inputType="number"
                     android:maxLength="6"
@@ -162,6 +163,8 @@
 
                     <TextView
                         android:id="@+id/hallNameText"
+                        android:maxLines="2"
+                        android:ellipsize="end"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/Text.Remuse.CardTitle"
@@ -195,18 +198,11 @@
                 style="@style/Widget.Remuse.Row"
                 android:paddingVertical="16dp">
 
-                <TextView
-                    android:id="@+id/initialText"
+                <ImageView
+                    android:id="@+id/profileAvatar"
                     android:layout_width="52dp"
                     android:layout_height="52dp"
-                    android:background="@drawable/bg_avatar"
-                    android:backgroundTint="@color/ssuk_bg"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:textAppearance="@style/Text.Remuse.Title"
-                    android:textColor="@color/ssuk_text"
-                    android:textSize="18sp"
-                    tools:text="송" />
+                    android:importantForAccessibility="no" />
 
                 <EditText
                     android:id="@+id/nicknameInput"
@@ -254,16 +250,14 @@
                 android:textAppearance="@style/Text.Remuse.Sub"
                 android:textColor="@color/daechu"
                 android:visibility="gone" />
-
-            <Space
-                android:layout_width="1dp"
-                android:layout_height="20dp"
-                android:layout_weight="1" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/joinButton"
-                style="@style/Widget.Remuse.Button"
-                android:text="@string/join_save" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/joinButton"
+        style="@style/Widget.Remuse.Button"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/join_save" />
 </LinearLayout>

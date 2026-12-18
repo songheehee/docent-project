@@ -19,6 +19,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.DraftExit;
 import com.scsa.docent.databinding.SheetPhotoSourceBinding;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.databinding.FragmentExhibitRegisterBinding;
@@ -74,7 +75,7 @@ public class ExhibitRegisterFragment extends Fragment {
         NavController nav = NavHostFragment.findNavController(this);
         ExhibitRegisterViewModel vm = viewModel();
 
-        binding.closeButton.setOnClickListener(v -> nav.popBackStack());
+        DraftExit.bind(this, binding.closeButton, () -> Boolean.TRUE.equals(vm.getSaving().getValue()));
         if (exhibitId == null) {
             binding.photoBox.setOnClickListener(v -> showPhotoSheet());
             binding.photoBox.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
@@ -101,8 +102,12 @@ public class ExhibitRegisterFragment extends Fragment {
             CoachMarks.continueTour(this, CoachMarks.Screen.REGISTER, guideTargets());
             return;
         }
-        vm.loadMembers(hallId);
-        if (exhibitId != null) vm.loadOriginal(exhibitId);
+        Runnable load = () -> {
+            vm.loadMembers(hallId);
+            if (exhibitId != null) vm.loadOriginal(exhibitId);
+        };
+        com.scsa.docent.ui.common.LoadFeedback.observe(this, vm.getLoadError(), load);
+        load.run();
     }
 
     /** 사용 가이드에서 차례로 밝힐 곳들 */

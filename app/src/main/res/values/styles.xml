@@ -78,7 +78,8 @@
         <item name="iconTint">@color/muk</item>
     </style>
     <style name="Widget.Remuse.Button.Ghost.Small">
-        <item name="android:layout_height">@dimen/btn_height_small</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/btn_height_small</item>
         <item name="android:textSize">14sp</item>
         <item name="iconSize">16dp</item>
         <item name="android:paddingStart">8dp</item>

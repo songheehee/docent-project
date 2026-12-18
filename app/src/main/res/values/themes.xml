@@ -36,11 +36,19 @@
         <item name="textAppearanceHeadlineSmall">@style/Text.Remuse.DialogTitle</item>
         <item name="materialButtonStyle">@style/Widget.Remuse.Button</item>
         <item name="textInputStyle">@style/Widget.Remuse.TextInput</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Remuse.Confirm</item>
         <item name="popupMenuStyle">@style/Widget.Remuse.PopupMenu</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Remuse.Sheet</item>
         <item name="android:datePickerDialogTheme">@style/ThemeOverlay.Remuse.DatePicker</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <style name="ThemeOverlay.Remuse.Confirm" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/daechu</item>
+        <item name="colorSurfaceContainerHigh">@color/popup</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.Remuse.DialogTitle</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Remuse.Body</item>
     </style>
 
     <style name="Widget.Remuse.PopupMenu" parent="Widget.Material3.PopupMenu">

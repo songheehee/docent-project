@@ -14,6 +14,7 @@ import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.DraftExit;
 import com.scsa.docent.databinding.FragmentCreateHallBinding;
 import com.scsa.docent.ui.common.HallColors;
 import com.scsa.docent.ui.common.MeViewModel;
@@ -35,7 +36,8 @@ public class CreateHallFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(CreateHallViewModel.class);
         MeViewModel me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
 
-        binding.backButton.setOnClickListener(v -> nav.popBackStack());
+        UiUtil.nextInput(binding.nameInput, binding.nicknameInput);
+        DraftExit.bind(this, binding.backButton, () -> Boolean.TRUE.equals(viewModel.getSaving().getValue()));
         binding.saveButton.setOnClickListener(v -> {
             UiUtil.hideKeyboard(v);
             viewModel.save(UiUtil.text(binding.nameInput),

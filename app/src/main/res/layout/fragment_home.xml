@@ -67,6 +67,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/greetingText"
+                android:maxLines="2"
+                android:ellipsize="end"
                 android:minHeight="34dp"
                 android:textSize="24sp"
                 android:textAppearance="@style/Text.Remuse.Title" />

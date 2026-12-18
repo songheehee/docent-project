@@ -20,6 +20,17 @@ public class JoinHallViewModel extends AndroidViewModel {
     private final MutableLiveData<Boolean> joining = new MutableLiveData<>(false);
     private final MutableLiveData<String> joinedHallId = new MutableLiveData<>();
     private final MutableLiveData<String> error = new MutableLiveData<>();
+    private final MutableLiveData<String> lookupError = new MutableLiveData<>();
+
+    LiveData<String> getLookupError() {
+        return lookupError;
+    }
+
+    void retryLookup() {
+        lookupError.setValue(null);
+        if (code.length() == CODE_LENGTH) lookup(code);
+    }
+
     private String code = "";
 
     public JoinHallViewModel(@NonNull Application app) {
@@ -49,7 +60,11 @@ public class JoinHallViewModel extends AndroidViewModel {
         code = entered;
         preview.setValue(null);
         error.setValue(null);
-        if (entered.length() < CODE_LENGTH) return;
+        lookupError.setValue(null);
+        if (entered.length() == CODE_LENGTH) lookup(entered);
+    }
+
+    private void lookup(String entered) {
         ServiceLocator.hallRepository().findInvite(entered, new ResultCallback<>() {
             @Override
             public void onSuccess(InvitePreview found) {
@@ -59,7 +74,13 @@ public class JoinHallViewModel extends AndroidViewModel {
 
             @Override
             public void onError(Exception e) {
-                if (entered.equals(code)) error.setValue(UiUtil.message(getApplication(), e));
+                if (!entered.equals(code)) return;
+                String message = UiUtil.message(getApplication(), e);
+                if (message.equals(getApplication().getString(com.scsa.docent.R.string.error_network))) {
+                    lookupError.setValue(message);
+                } else {
+                    error.setValue(message);
+                }
             }
         });
     }

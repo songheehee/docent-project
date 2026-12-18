@@ -63,17 +63,22 @@ public class NicknameViewModel extends AndroidViewModel {
         return hallMessage;
     }
 
+    private final java.util.Set<String> savingNicknames = new java.util.HashSet<>();
+
     /** @param nickname null 이면 기본 호칭을 쓴다 */
     public void saveHallNickname(String hallId, String nickname) {
+        if (!savingNicknames.add(hallId)) return;
         hallRepository.updateMyNickname(hallId, nickname, new ResultCallback<Hall>() {
             @Override
             public void onSuccess(Hall result) {
+                savingNicknames.remove(hallId);
                 hallMessage.setValue(new Event<>(getApplication().getString(R.string.nickname_saved)));
                 loadHalls();
             }
 
             @Override
             public void onError(Exception e) {
+                savingNicknames.remove(hallId);
                 hallMessage.setValue(new Event<>(UiUtil.message(getApplication(), e)));
             }
         });

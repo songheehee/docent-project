@@ -2,7 +2,9 @@ package com.scsa.docent.ui.common;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.scsa.docent.App;
 import com.scsa.docent.data.repository.ResultCallback;
+import com.scsa.docent.util.UiUtil;
 
 /** Repository 결과를 성공이면 target 에, 실패면 error 에 담는다. */
 public class LiveDataCallback<T> implements ResultCallback<T> {
@@ -21,6 +23,6 @@ public class LiveDataCallback<T> implements ResultCallback<T> {
 
     @Override
     public void onError(Exception e) {
-        error.setValue(e.getMessage());
+        error.setValue(UiUtil.message(App.getInstance(), e));
     }
 }

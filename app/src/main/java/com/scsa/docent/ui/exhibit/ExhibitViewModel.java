@@ -45,7 +45,12 @@ public class ExhibitViewModel extends ViewModel {
         return hall;
     }
 
-    private boolean deleting;
+    private boolean editing;
+    private final MutableLiveData<String> loadError = new MutableLiveData<>();
+
+    LiveData<String> getLoadError() {
+        return loadError;
+    }
 
     /** 내가 남긴 추억은 내가, 큐레이터는 모든 추억을 지울 수 있다. 실제 권한은 서버가 다시 검사한다. */
     boolean canDelete(Memory memory) {
@@ -54,30 +59,33 @@ public class ExhibitViewModel extends ViewModel {
     }
 
     void rename(Memory memory, String title) {
-        if (!memory.isMine()) return;
+        if (editing || !memory.isMine()) return;
+        editing = true;
         ServiceLocator.memoryRepository().updateTitle(memory.getId(), title, new ResultCallback<>() {
             @Override
             public void onSuccess(Memory updated) {
+                editing = false;
                 Exhibit current = exhibit.getValue();
                 if (current == null) return;
                 ServiceLocator.memoryRepository().getMemories(
-                        current.getId(), new LiveDataCallback<>(memories, error));
+                        current.getId(), new LiveDataCallback<>(memories, loadError));
             }
 
             @Override
             public void onError(Exception e) {
+                editing = false;
                 error.setValue(e.getMessage());
             }
         });
     }
 
     void deleteMemory(Memory memory) {
-        if (deleting || !canDelete(memory)) return;
-        deleting = true;
+        if (editing || !canDelete(memory)) return;
+        editing = true;
         ServiceLocator.memoryRepository().deleteMemory(memory.getId(), new ResultCallback<>() {
             @Override
             public void onSuccess(Void unused) {
-                deleting = false;
+                editing = false;
                 Playback.get().removeMemory(memory.getId());
                 List<Memory> items = memories.getValue();
                 if (items != null) {
@@ -89,13 +97,14 @@ public class ExhibitViewModel extends ViewModel {
 
             @Override
             public void onError(Exception e) {
-                deleting = false;
+                editing = false;
                 error.setValue(e.getMessage());
             }
         });
     }
 
     void load(String exhibitId) {
+        loadError.setValue(null);
         if (GuideSample.is(exhibitId)) {
             exhibit.setValue(GuideSample.exhibit());
             memories.setValue(GuideSample.memories());
@@ -107,14 +116,14 @@ public class ExhibitViewModel extends ViewModel {
                 exhibit.setValue(data);
                 // 잠긴 타임캡슐이면 목록만 오고 소리는 받을 수 없다
                 ServiceLocator.memoryRepository().getMemories(
-                        exhibitId, new LiveDataCallback<>(memories, error));
+                        exhibitId, new LiveDataCallback<>(memories, loadError));
                 ServiceLocator.hallRepository().getHall(
-                        data.getHallId(), new LiveDataCallback<>(hall, error));
+                        data.getHallId(), new LiveDataCallback<>(hall, loadError));
             }
 
             @Override
             public void onError(Exception e) {
-                error.setValue(e.getMessage());
+                loadError.setValue(e.getMessage());
             }
         });
     }
@@ -141,7 +150,8 @@ public class ExhibitViewModel extends ViewModel {
     }
 
     void delete() {
-        if (exhibit.getValue() == null) return;
+        if (editing || exhibit.getValue() == null) return;
+        editing = true;
         ServiceLocator.exhibitRepository().deleteExhibit(
                 exhibit.getValue().getId(), new ResultCallback<>() {
             @Override
@@ -152,6 +162,7 @@ public class ExhibitViewModel extends ViewModel {
 
             @Override
             public void onError(Exception e) {
+                editing = false;
                 error.setValue(e.getMessage());
             }
         });

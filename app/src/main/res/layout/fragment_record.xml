@@ -46,18 +46,11 @@
                 style="@style/Widget.Remuse.Row"
                 android:paddingVertical="10dp">
 
-                <TextView
-                    android:id="@+id/initialText"
+                <ImageView
+                    android:id="@+id/profileAvatar"
                     android:layout_width="34dp"
                     android:layout_height="34dp"
-                    android:background="@drawable/bg_avatar"
-                    android:backgroundTint="@color/ssuk_bg"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:textAppearance="@style/Text.Remuse.Title"
-                    android:textColor="@color/ssuk_text"
-                    android:textSize="13sp"
-                    tools:text="송" />
+                    android:importantForAccessibility="no" />
 
                 <TextView
                     android:id="@+id/nameText"
@@ -79,7 +72,7 @@
             <LinearLayout
                 android:id="@+id/recordPanel"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
@@ -241,7 +234,7 @@
             <LinearLayout
                 android:id="@+id/confirmPanel"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:visibility="gone">
@@ -312,33 +305,6 @@
                     android:inputType="text"
                     android:maxLength="50" />
 
-                <Space
-                    android:layout_width="1dp"
-                    android:layout_height="20dp"
-                    android:layout_weight="1" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/rerecordButton"
-                        style="@style/Widget.Remuse.Button.Line"
-                        android:layout_width="0dp"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:paddingHorizontal="8dp"
-                        android:text="@string/confirm_redo"
-                        app:icon="@drawable/ic_redo"
-                        app:iconSize="18dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/saveButton"
-                        style="@style/Widget.Remuse.Button"
-                        android:layout_width="0dp"
-                        android:layout_weight="2"
-                        android:text="@string/confirm_save" />
-                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -353,4 +319,32 @@
                 android:visibility="gone" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/saveActions"
+        android:visibility="gone"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/rerecordButton"
+            style="@style/Widget.Remuse.Button.Line"
+            android:layout_width="0dp"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="8dp"
+            android:text="@string/confirm_redo"
+            app:icon="@drawable/ic_redo"
+            app:iconSize="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveButton"
+            style="@style/Widget.Remuse.Button"
+            android:layout_width="0dp"
+            android:layout_weight="1.5"
+            android:text="@string/confirm_save" />
+    </LinearLayout>
 </LinearLayout>

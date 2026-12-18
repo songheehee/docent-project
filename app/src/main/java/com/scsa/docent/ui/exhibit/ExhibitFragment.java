@@ -23,6 +23,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Memory;
@@ -32,6 +33,7 @@ import com.scsa.docent.databinding.FragmentExhibitBinding;
 import com.scsa.docent.databinding.ItemSubjectBinding;
 import com.scsa.docent.ui.common.CoachMarks;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.ui.common.GuideSample;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.ui.common.MiniPlayer;
@@ -93,11 +95,18 @@ public class ExhibitFragment extends Fragment {
             Exhibit exhibit = viewModel.getExhibit().getValue();
             if (exhibit != null && !exhibit.isLocked()) showSubjects(exhibit);
         });
+        meViewModel.photosReady().observe(getViewLifecycleOwner(), hall -> {
+            Exhibit current = viewModel.getExhibit().getValue();
+            if (current != null && !current.isLocked() && hall.equals(current.getHallId())) {
+                showSubjects(current);
+            }
+        });
         meViewModel.loadIfNeeded();
         viewModel.getMemories().observe(getViewLifecycleOwner(), this::showMemories);
         viewModel.getDeleted().observe(getViewLifecycleOwner(), done -> nav.popBackStack());
+        LoadFeedback.observe(this, viewModel.getLoadError(), () -> viewModel.load(exhibitId));
         viewModel.getError().observe(getViewLifecycleOwner(), message ->
-                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show());
+                UiUtil.toast(requireContext(), message));
         if (GuideSample.is(exhibitId)) {
             CoachMarks.continueTour(this, CoachMarks.Screen.EXHIBIT, guideTargets());
         }
@@ -118,7 +127,7 @@ public class ExhibitFragment extends Fragment {
 
     /** 다른 사진의 추억을 듣는 중에도 여기서 멈출 수 있게, 다른 화면처럼 맨 아래에 재생 바를 둔다 */
     private void setUpMiniPlayer() {
-        MiniPlayer.attach(binding.mini, getViewLifecycleOwner(), playing -> {
+        MiniPlayer.attach(binding.mini, getViewLifecycleOwner(), meViewModel, playing -> {
             if (binding == null) return;
             binding.mini.getRoot().setVisibility(playing ? View.VISIBLE : View.GONE);
             padBottom();
@@ -277,7 +286,8 @@ public class ExhibitFragment extends Fragment {
         for (Exhibit.SubjectRef s : e.getSubjects()) {
             ItemSubjectBinding item = ItemSubjectBinding.inflate(
                     getLayoutInflater(), binding.subjects, true);
-            item.initialText.setText(Formats.initial(s.getName()));
+            ImageUtil.loadAvatar(item.profileAvatar, Exhibit.SubjectRef.TYPE_USER.equals(s.getType())
+                    ? meViewModel.photoFor(e.getHallId(), s.getId(), false) : null);
             boolean isMe = me != null && Exhibit.SubjectRef.TYPE_USER.equals(s.getType())
                     && me.getId().equals(s.getId());
             item.nameText.setText(Formats.nickname(requireContext(), s.getName(), isMe));

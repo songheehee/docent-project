@@ -25,6 +25,7 @@ public class MyHallsViewModel extends ViewModel {
     }
 
     void load() {
+        error.setValue(null);
         ServiceLocator.hallRepository().getMyHalls(new LiveDataCallback<>(halls, error));
     }
 }

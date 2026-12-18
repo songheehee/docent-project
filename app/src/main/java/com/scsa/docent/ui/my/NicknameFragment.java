@@ -18,6 +18,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.DraftExit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.data.model.User;
 import com.scsa.docent.databinding.DialogHallNicknameBinding;
@@ -62,11 +63,16 @@ public class NicknameFragment extends Fragment {
         meViewModel = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
         filled = savedInstanceState != null;   // 화면을 돌렸으면 입력 중인 글자를 그대로 둔다
 
-        binding.buttonBack.setOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
+        DraftExit.bind(this, binding.buttonBack, viewModel::isBusy);
         binding.buttonPhotoChange.setOnClickListener(v -> pickPhoto.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build()));
-        binding.buttonPhotoDelete.setOnClickListener(v -> viewModel.deletePhoto());
+        binding.buttonPhotoDelete.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.delete_profile_photo)
+                .setMessage(R.string.delete_profile_photo_body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (dialog, which) -> viewModel.deletePhoto())
+                .show());
         binding.buttonSave.setOnClickListener(v -> save());
 
         TextWatcher watcher = new TextWatcher() {

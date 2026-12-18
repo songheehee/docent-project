@@ -14,6 +14,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.FragmentCapsuleBinding;
@@ -48,6 +49,7 @@ public class CapsuleFragment extends Fragment {
         viewModel.getExhibit().observe(getViewLifecycleOwner(), this::show);
         viewModel.getMemories().observe(getViewLifecycleOwner(), this::showMemories);
         viewModel.getDeleted().observe(getViewLifecycleOwner(), done -> nav.popBackStack());
+        LoadFeedback.observe(this, viewModel.getLoadError(), () -> viewModel.load(exhibitId));
         viewModel.getError().observe(getViewLifecycleOwner(), message ->
                 UiUtil.toast(requireContext(), message));
     }

@@ -18,6 +18,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.audio.Playback;
 import com.scsa.docent.data.model.Memory;
 import com.scsa.docent.databinding.DialogMemoryTitleBinding;
@@ -61,6 +62,14 @@ public class MyMemoriesFragment extends Fragment implements MyMemoryAdapter.List
             showMemories(binding, adapter);
         });
         viewModel.getMemories().observe(getViewLifecycleOwner(), items -> showMemories(binding, adapter));
+        LoadFeedback.observe(this, filter.getError(), () -> {
+            filter.load();
+            viewModel.load();
+        });
+        LoadFeedback.observe(this, viewModel.getLoadError(), () -> {
+            filter.load();
+            viewModel.load();
+        });
         filter.load();
         viewModel.getError().observe(getViewLifecycleOwner(), message -> {
             if (message == null) return;

@@ -87,6 +87,7 @@ public class HallViewModel extends ViewModel {
     }
 
     public void load(String hallId) {
+        error.setValue(null);
         if (GuideSample.is(hallId)) {
             hall.setValue(GuideSample.hall());
             exhibits.setValue(GuideSample.exhibits());

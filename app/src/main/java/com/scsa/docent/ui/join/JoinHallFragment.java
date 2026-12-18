@@ -14,9 +14,11 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.DraftExit;
 import com.scsa.docent.data.model.HallRequests.InvitePreview;
 import com.scsa.docent.databinding.FragmentJoinHallBinding;
 import com.scsa.docent.ui.common.Formats;
+import com.scsa.docent.util.ImageUtil;
 import com.scsa.docent.ui.common.MeViewModel;
 import com.scsa.docent.util.UiUtil;
 
@@ -35,7 +37,6 @@ public class JoinHallFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(JoinHallViewModel.class);
         NavController nav = NavHostFragment.findNavController(this);
 
-        binding.backButton.setOnClickListener(v -> nav.popBackStack());
         binding.codeInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -54,16 +55,19 @@ public class JoinHallFragment extends Fragment {
         showCode(binding.codeInput.getText().toString());
 
         MeViewModel me = new ViewModelProvider(requireActivity()).get(MeViewModel.class);
+        UiUtil.nextInput(binding.codeInput, binding.nicknameInput);
+        DraftExit.bind(this, binding.backButton, () -> Boolean.TRUE.equals(viewModel.getJoining().getValue()));
         binding.joinButton.setOnClickListener(v ->
                 viewModel.join(me.hallNickname(UiUtil.text(binding.nicknameInput))));
         me.getMe().observe(getViewLifecycleOwner(), user -> {
             if (user == null) return;
             String name = Formats.displayName(user);
-            binding.initialText.setText(Formats.initial(name));
+            ImageUtil.loadAvatar(binding.profileAvatar, user.getPhotoUrl());
             if (binding.nicknameInput.length() == 0) binding.nicknameInput.setText(user.getNickname());
         });
         me.loadIfNeeded();
 
+        com.scsa.docent.ui.common.LoadFeedback.observe(this, viewModel.getLookupError(), viewModel::retryLookup);
         viewModel.getPreview().observe(getViewLifecycleOwner(), this::showPreview);
         viewModel.getJoining().observe(getViewLifecycleOwner(), joining -> updateButton());
         viewModel.getError().observe(getViewLifecycleOwner(), message -> {
@@ -86,7 +90,7 @@ public class JoinHallFragment extends Fragment {
     private void showPreview(@Nullable InvitePreview preview) {
         binding.hallRow.setVisibility(preview == null ? View.GONE : View.VISIBLE);
         if (preview != null) {
-            UiUtil.hideKeyboard(binding.codeInput);
+            if (binding.codeInput.hasFocus() && preview.isAlreadyMember()) UiUtil.hideKeyboard(binding.codeInput);
             binding.hallNameText.setText(preview.getHallName());
             binding.hallInfoText.setText(getString(R.string.hall_tag, preview.getMemberCount()));
         }
@@ -98,6 +102,7 @@ public class JoinHallFragment extends Fragment {
         boolean joining = Boolean.TRUE.equals(viewModel.getJoining().getValue());
         boolean enabled = preview != null && !joining;
         boolean member = preview != null && preview.isAlreadyMember();
+        binding.codeInput.setEnabled(!joining);
         binding.joinButton.setEnabled(enabled);
         binding.joinButton.setAlpha(enabled ? 1f : 0.5f);
         // 이미 참여한 전시관의 호칭은 내 호칭 화면에서 바꾼다

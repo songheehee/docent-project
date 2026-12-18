@@ -228,6 +228,6 @@ public class VisitorFragment extends Fragment {
         binding.nameInput.setEnabled(!sending);
         binding.titleInput.setEnabled(!sending);
         binding.sendProgress.setVisibility(sending ? View.VISIBLE : View.GONE);
-        binding.reviewActions.setVisibility(recorded ? View.VISIBLE : View.INVISIBLE);
+        binding.reviewActions.setVisibility(recorded ? View.VISIBLE : View.GONE);
     }
 }

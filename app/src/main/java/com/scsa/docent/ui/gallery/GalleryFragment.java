@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.scsa.docent.R;
+import com.scsa.docent.ui.common.LoadFeedback;
 import com.scsa.docent.data.model.Exhibit;
 import com.scsa.docent.data.model.Hall;
 import com.scsa.docent.databinding.FragmentGalleryBinding;
@@ -41,7 +42,7 @@ public class GalleryFragment extends Fragment {
         binding.exhibitList.setAdapter(adapter);
 
         viewModel.getContent().observe(getViewLifecycleOwner(), this::show);
-        viewModel.getError().observe(getViewLifecycleOwner(), this::showMessage);
+        LoadFeedback.observe(this, viewModel.getError(), viewModel::load);
     }
 
     /** 전시품을 올리거나 지우고 돌아왔을 수 있어 다시 불러온다. */

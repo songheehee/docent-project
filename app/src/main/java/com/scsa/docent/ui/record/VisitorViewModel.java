@@ -162,7 +162,7 @@ public class VisitorViewModel extends AndroidViewModel {
 
     /** 확인한 녹음을 전달한다. 전달하지 못한 녹음이 있으면 그것을 다시 보낸다. */
     void send(String exhibitId, String visitorName, String title) {
-        if (recording == null) return;
+        if (recording == null || (step.getValue() != Step.REVIEW && step.getValue() != Step.UNSENT)) return;
         player.release();
         playingId.setValue(null);
         error.setValue(null);

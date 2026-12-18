@@ -66,7 +66,8 @@
                 android:id="@+id/nameInput"
                 style="@style/Widget.Remuse.Input"
                 android:hint="@string/create_name_hint"
-                android:imeOptions="actionDone"
+                android:imeOptions="actionNext"
+                android:nextFocusForward="@id/nicknameInput"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:maxLength="30" />
@@ -132,16 +133,14 @@
                 android:textAppearance="@style/Text.Remuse.Sub"
                 android:textColor="@color/daechu"
                 android:visibility="gone" />
-
-            <Space
-                android:layout_width="1dp"
-                android:layout_height="20dp"
-                android:layout_weight="1" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/saveButton"
-                style="@style/Widget.Remuse.Button"
-                android:text="@string/create_save" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/saveButton"
+        style="@style/Widget.Remuse.Button"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/create_save" />
 </LinearLayout>

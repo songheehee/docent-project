@@ -30,6 +30,7 @@
 
     <TextView
         android:id="@+id/nameText"
+        android:drawablePadding="9dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_padding"
@@ -64,6 +65,9 @@
 
             <TextView
                 android:id="@+id/tagText"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/muk"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"

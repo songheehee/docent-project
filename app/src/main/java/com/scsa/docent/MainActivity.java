@@ -6,7 +6,13 @@ import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.os.Build;
 import android.os.Bundle;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.EditText;
+
+import com.scsa.docent.util.UiUtil;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -73,6 +79,9 @@ public class MainActivity extends AppCompatActivity {
     /** 로그인이 만료되기 전에 확인하던 태그의 전시품. 다시 로그인해서 홈에 오면 이어서 연다. */
     private String pendingExhibitId;
     private boolean night;
+    private float downX;
+    private float downY;
+    private int lastIme;
     private NavController nav;
     private NfcAdapter nfcAdapter;
     private volatile Consumer<Tag> tagHandler;
@@ -153,7 +162,8 @@ public class MainActivity extends AppCompatActivity {
     // ---- 작은 재생 바 ----
 
     private void setUpMiniPlayer() {
-        miniPlayer = MiniPlayer.attach(binding.mini, this, playing -> showMiniPlayer());
+        miniPlayer = MiniPlayer.attach(binding.mini, this,
+                new ViewModelProvider(this).get(MeViewModel.class), playing -> showMiniPlayer());
         Playback.get().getError().observe(this, event -> {
             String message = event.getIfNotHandled();
             if (message != null) Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
@@ -269,9 +279,32 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            downX = event.getRawX();
+            downY = event.getRawY();
+        }
+        View field = getCurrentFocus();
+        boolean handled = super.dispatchTouchEvent(event);
+        if (action == MotionEvent.ACTION_UP && field instanceof EditText
+                && field == getCurrentFocus() && field.isAttachedToWindow()
+                && Math.hypot(event.getRawX() - downX, event.getRawY() - downY)
+                <= ViewConfiguration.get(this).getScaledTouchSlop()) {
+            Rect bounds = new Rect();
+            field.getGlobalVisibleRect(bounds);
+            if (!bounds.contains((int) event.getRawX(), (int) event.getRawY())) {
+                UiUtil.hideKeyboard(field);
+            }
+        }
+        return handled;
+    }
+
     /** 아래 여백은 탭바가 보이면 탭바가, 아니면 화면 전체가 갖는다. */
     private void applyInsets(WindowInsetsCompat insets) {
         if (night) {
+            lastIme = 0;
             binding.main.setPadding(0, 0, 0, 0);
             return;
         }
@@ -282,5 +315,14 @@ public class MainActivity extends AppCompatActivity {
         binding.bottomNav.setPadding(0, 0, 0, tabs ? bars.bottom : 0);
         binding.main.setPadding(bars.left, bars.top, bars.right,
                 tabs ? 0 : Math.max(bars.bottom, ime));
+        if (ime > lastIme) {
+            binding.main.post(() -> {
+                View field = getCurrentFocus();
+                if (!(field instanceof EditText)) return;
+                int gap = getResources().getDimensionPixelSize(R.dimen.space_s);
+                field.requestRectangleOnScreen(new Rect(0, -gap, field.getWidth(), field.getHeight() + gap));
+            });
+        }
+        lastIme = ime;
     }
 }
